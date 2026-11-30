@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+  <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+</head>
+<body>
+  <header class="top"><div class="wrap nav"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a><a href="{{ site.Params.telegram }}">تيليقرام</a></div></header>
+  <main class="wrap">{{ block "main" . }}{{ end }}</main>
+  <footer class="wrap">{{ site.Params.author }} · <bdi lang="en">English with teacher Amer Alhelali</bdi></footer>
+</body>
+</html>
