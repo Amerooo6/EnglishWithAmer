@@ -26,3 +26,7 @@ video{width:100%}
 .actions{display:flex;flex-wrap:wrap;gap:1rem}
 footer{margin-block:3rem 1rem;border-block-start:1px solid var(--line);padding-block:1rem}
 @media(max-width:38rem){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}}
+
+/* Isolate numbered English exercises from the surrounding Arabic lesson. */
+.detail ol:not([dir]), .detail ul:has(bdi[lang="en"]) { direction:ltr; text-align:left; unicode-bidi:isolate; }
+.detail ol li { unicode-bidi:isolate; }
