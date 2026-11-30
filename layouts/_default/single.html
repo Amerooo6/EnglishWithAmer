@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="detail">
+  <a href="{{ site.Home.RelPermalink }}#catalog">العودة إلى الفهرس</a>
+  <p class="meta">{{ .Params.kind }}{{ with .Params.book }} · <bdi>{{ . }}</bdi>{{ end }}{{ with .Params.pages }} · ص {{ . }}{{ end }}</p>
+  <h1><bdi>{{ .Title }}</bdi></h1>
+  <p>{{ .Description }}</p>
+  {{ .Content }}
+  {{ with .Resources.GetMatch "resource.pdf" }}
+  <div class="actions"><a href="{{ .RelPermalink }}">عرض PDF</a><a href="{{ .RelPermalink }}" download>تنزيل PDF</a></div>
+  {{ end }}
+  {{ with .Resources.GetMatch "resource.mp4" }}
+  <video controls playsinline preload="metadata" src="{{ .RelPermalink }}"></video>
+  {{ end }}
+  {{ with .Params.external_url }}<p><a href="{{ . }}">فتح المورد</a></p>{{ end }}
+</article>
+{{ end }}
