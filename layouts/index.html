@@ -10,13 +10,15 @@
   <div class="filters" hidden>
     <label>ابحث في المكتبة<input type="search" id="search" placeholder="مثال: Weather أو مراجعة"></label>
     <label>الصف<select id="grade"><option value="">كل الصفوف</option><option value="4">الرابع</option><option value="5">الخامس</option><option value="6">السادس</option><option value="all">مشترك</option></select></label>
-    <label>نوع المورد<select id="kind"><option value="">كل الأنواع</option>{{ range slice "درس" "مقطع تعليمي" "نشاط" "مراجعة" "موهبة وإثراء" }}<option>{{ . }}</option>{{ end }}</select></label>
+    <label>نوع المورد<select id="kind"><option value="">كل الأنواع</option>{{ range slice "درس" "مقطع تعليمي" "نشاط" "مراجعة" "موهبة وإثراء" "الخواطر التربوية" }}<option>{{ . }}</option>{{ end }}</select></label>
   </div>
   <p id="result" role="status"></p>
   <div class="cards">
     {{ range (where site.RegularPages "Section" "resources").ByDate.Reverse }}
-    <article data-grade="{{ .Params.grade }}" data-kind="{{ .Params.kind }}">
-      <p class="meta">{{ .Params.kind }}{{ with .Params.book }} · <bdi>{{ . }}</bdi>{{ end }}{{ with .Params.pages }} · ص {{ . }}{{ end }}</p>
+    {{ $kind := cond (eq .Params.kind "مقال تربوي") "الخواطر التربوية" .Params.kind }}
+    {{ $icons := dict "درس" "📖" "مقطع تعليمي" "▶️" "نشاط" "✏️" "مراجعة" "🔄" "موهبة وإثراء" "💡" "الخواطر التربوية" "🖋️" }}
+    <article data-grade="{{ .Params.grade }}" data-kind="{{ $kind }}">
+      <p class="meta"><span aria-hidden="true">{{ index $icons $kind | default "📄" }}</span> {{ $kind }}{{ with .Params.book }} · <bdi>{{ . }}</bdi>{{ end }}{{ with .Params.pages }} · ص {{ . }}{{ end }}</p>
       <h3><a href="{{ .RelPermalink }}"><bdi>{{ .Title }}</bdi></a></h3>
       <p>{{ .Description }}</p>
     </article>
