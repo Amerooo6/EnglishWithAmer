@@ -1,5 +1,5 @@
 +++
-title = "Past Tenses"
+title = "Top Goal 3 | الصف السادس الابتدائي | صفحة 48"
 description = "مراجعة أزمنة الماضي."
 date = 2026-11-30
 grade = "6"
