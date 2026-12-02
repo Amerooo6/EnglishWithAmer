@@ -1,5 +1,5 @@
 +++
-title = "Page 49 Chant"
+title = "Top Goal 2 | الصف الخامس الابتدائي | صفحة 49"
 description = "أنشودة الدرس."
 date = 2026-11-30
 grade = "5"
