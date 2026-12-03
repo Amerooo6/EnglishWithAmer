@@ -26,12 +26,5 @@
   <video controls playsinline preload="metadata" src="{{ .RelPermalink }}"></video>
   {{ end }}
   {{ with .Params.external_url }}<p><a href="{{ . }}">فتح المورد</a></p>{{ end }}
-  {{ if eq .Params.kind "مقطع تعليمي" }}
-  <details><summary>إدارة المقطع</summary>
-    <p>لتغيير الاسم الظاهر في المكتبة، عدّل النص بين علامتي الاقتباس في سطر <code>title</code> ثم اضغط <bdi>Commit changes</bdi> لحفظه بحسابك في GitHub.</p>
-    <a href="https://github.com/Amerooo6/EnglishWithAmer/edit/main/content/{{ .File.Path }}">تعديل عنوان المقطع في الموقع</a>
-  </details>
-  {{ end }}
 </article>
 {{ end }}
-
