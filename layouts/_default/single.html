@@ -1,10 +1,24 @@
 {{ define "main" }}
-<article class="detail">
-  <a href="{{ site.Home.RelPermalink }}#catalog">العودة إلى الفهرس</a>
+{{ $essay := eq .Params.kind "مقال تربوي" }}
+<article class="detail{{ if $essay }} essay{{ end }}">
+  <a href="{{ site.Home.RelPermalink }}{{ if $essay }}?section=essays{{ else if eq .Params.kind "موهبة وإثراء" }}?section=gifted{{ else }}?grade={{ .Params.grade }}{{ end }}#catalog">{{ if $essay }}العودة إلى الخواطر{{ else }}العودة إلى الفهرس{{ end }}</a>
   <p class="meta">{{ if eq .Params.kind "مقال تربوي" }}الخواطر التربوية{{ else }}{{ .Params.kind }}{{ end }}{{ with .Params.book }} · <bdi>{{ . }}</bdi>{{ end }}{{ with .Params.pages }} · ص {{ . }}{{ end }}</p>
   <h1><bdi>{{ .Title }}</bdi></h1>
   <p>{{ .Description }}</p>
+  {{ if eq .File.ContentBaseName "wildlife-word-detectives" }}
+  <p>نشاط ثنائي للصف الرابع · خمس دقائق</p>
+  <fieldset class="animals"><legend>أيّ بطاقة ستُخرج من المجموعة؟</legend>
+    {{ range $i, $name := slice "lion" "panda" "parrot" "polar bear" }}<label><input type="radio" name="animal" value="{{ $name }}"><span aria-hidden="true">{{ index (slice "🦁" "🐼" "🦜" "🐻‍❄️") $i }}</span><bdi lang="en">{{ $name }}</bdi></label>{{ end }}
+    <p class="reason">ما الذي يجمع الحيوانات الثلاثة الباقية؟ اشرح قاعدتك لزميلك.</p>
+  </fieldset>
+  <p lang="en" dir="ltr">I choose ____ because ____.</p>
+  <details><summary>أحتاج إلى تلميح</summary><p>تأمّل ما يغطي جسم كلّ حيوان. ثم اقرأ أسماء الحيوانات وانظر إلى الحرف الأول.</p></details>
+  <details><summary>قارن تفسيرك بعد المحاولة</summary><p>يمكنك استبعاد الببغاء لأن له ريشًا وللثلاثة الأخرى فراء. ويمكنك استبعاد الأسد لأن أسماء الثلاثة الأخرى تبدأ بحرف <bdi>p</bdi>.</p></details>
+  <h2>تحدّي الموهبة</h2><p>تبادل الأدوار مع زميلك. هذه المرة اختر <bdi lang="en">polar bear</bdi>. أيّ قاعدة تجمع بطاقاتك الثلاث؟</p>
+  <details><summary>اكتشف قاعدة ممكنة</summary><p>اسم الدب القطبي مكتوب بكلمتين، وأسماء الحيوانات الثلاثة الأخرى مكتوبة بكلمة واحدة. تُقبل أي قاعدة تفسّر اختيارك وتنطبق على المجموعة كلها.</p></details>
+  {{ else }}
   {{ .Content | replaceRE `<(ol|ul|li)>` `<$1 dir="auto" style="text-align:start">` | safeHTML }}
+  {{ end }}
   {{ with .Resources.GetMatch "resource.pdf" }}
   <div class="actions"><a href="{{ .RelPermalink }}">عرض PDF</a><a href="{{ .RelPermalink }}" download>تنزيل PDF</a></div>
   {{ end }}
