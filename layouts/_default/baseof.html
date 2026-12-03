@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="{{ "style.css" | relURL }}">
 </head>
 <body>
-  <header class="top"><div class="wrap nav"><a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a><a href="{{ site.Params.telegram }}">تيليقرام</a></div></header>
+  <header class="top"><div class="wrap nav"><a href="{{ site.Home.RelPermalink }}" class="brand"><svg viewBox="0 0 106 90" aria-hidden="true" width="53" height="45"><path fill="#004527" fill-rule="evenodd" d="M13 66L43 4Q44 2 47 2H60Q63 2 64 5L94 66H71L64 53H42L35 66ZM48 38H59L53 22Z"/><path fill="#89952b" stroke="#fff9e8" stroke-width="2" d="M9 53Q36 52 53 76Q70 52 97 53L103 66Q76 64 53 85Q30 64 3 66Z"/><path fill="#004527" stroke="#fff9e8" stroke-width="2" d="M2 65Q28 60 53 82Q77 60 104 65V83Q75 78 56 89H50Q31 78 2 83Z"/></svg>{{ site.Title }}</a><a href="{{ site.Params.telegram }}">تيليقرام</a></div></header>
   <main class="wrap">{{ block "main" . }}{{ end }}</main>
   <footer class="wrap">{{ site.Params.author }} · <bdi lang="en">English with teacher Amer Alhelali</bdi></footer>
 </body>
