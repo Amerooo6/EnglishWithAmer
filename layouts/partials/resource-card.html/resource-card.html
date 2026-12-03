@@ -1,0 +1,15 @@
+{{- $type := .Params.childType | default "activity" -}}
+{{- if eq .Params.kind "مقطع تعليمي" }}{{ $type = "video" }}{{ end -}}
+{{- if eq .Params.kind "مراجعة" }}{{ $type = "review" }}{{ end -}}
+{{- if in (slice "find-the-pattern" "wildlife-word-detectives" "top-goal-3-conditionals") .File.ContentBaseName }}{{ $type = "challenge" }}{{ end -}}
+{{- $icons := dict "video" "▶️" "activity" "🎮" "review" "🔄" "challenge" "🧠" -}}
+{{- $labels := dict "video" "شاهد الشرح" "activity" "ابدأ النشاط" "review" "ابدأ المراجعة" "challenge" "جرّب التحدّي" -}}
+<article class="rc rc--{{ $type }} rc--g{{ .Params.grade }}" data-type="{{ $type }}" data-grade="{{ .Params.grade }}" data-id="{{ .RelPermalink }}">
+  <span class="rc__star" aria-label="أنجزته" title="أنجزته">⭐</span>
+  <span class="rc__rate" aria-hidden="true"></span>
+  {{ if .Params.isNew }}<span class="rc__new">جديد ✨</span>{{ end }}
+  <p class="rc__meta"><span aria-hidden="true">{{ index $icons $type }}</span> {{ with .Params.book }}<bdi lang="en" dir="ltr">{{ . }}</bdi>{{ end }}{{ with .Params.pages }} · <bdi>{{ . }}</bdi>{{ end }}</p>
+  <h3 class="rc__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{ with .Description }}<p class="rc__blurb">{{ . }}</p>{{ end }}
+  <a class="rc__btn" href="{{ .RelPermalink }}">{{ index $labels $type }} <span aria-hidden="true">←</span></a>
+</article>
