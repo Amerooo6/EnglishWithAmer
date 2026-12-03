@@ -1,14 +1,11 @@
 {{ define "main" }}
-<section class="hero">
-  <p class="author">{{ site.Params.author }}</p>
-  <h1>{{ site.Title }}</h1>
-  <p>دروس اللغة الإنجليزية وأنشطتها للصفوف الرابع والخامس والسادس، ومواد الموهبة والإثراء.</p>
-  <a href="#catalog">تصفّح الموارد ↓</a>
-</section>
+<section class="shelf"><h1>المقررات الدراسية</h1>
+<nav class="books" aria-label="اختر مقررك">{{ range $i, $grade := slice "الرابع" "الخامس" "السادس" }}<a class="book" href="?grade={{ add $i 4 }}#catalog"><strong>الصف {{ $grade }}</strong><bdi lang="en">Top Goal <b>{{ add $i 1 }}</b></bdi></a>{{ end }}</nav>
+<nav class="paths" aria-label="أقسام المكتبة"><a href="?section=gifted#catalog">💡 موهبة وإثراء</a><a href="?section=essays#catalog">🖋 خواطر تربوية</a><a href="{{ site.Home.RelPermalink }}#catalog">كل الموارد</a></nav></section>
 <section id="catalog">
-  <h2>فهرس الموارد</h2>
+  <h2 id="catalog-heading">فهرس الموارد</h2>
   <div class="filters" hidden>
-    <label>ابحث في المكتبة<input type="search" id="search" placeholder="مثال: Weather أو مراجعة"></label>
+    <label>ابحث في المكتبة<input type="search" id="search" placeholder="رقم الصفحة أو اسم الدرس"></label>
     <label>الصف<select id="grade"><option value="">كل الصفوف</option><option value="4">الرابع</option><option value="5">الخامس</option><option value="6">السادس</option><option value="all">مشترك</option></select></label>
     <label>نوع المورد<select id="kind"><option value="">كل الأنواع</option>{{ range slice "درس" "مقطع تعليمي" "نشاط" "مراجعة" "موهبة وإثراء" "الخواطر التربوية" }}<option>{{ . }}</option>{{ end }}</select></label>
   </div>
@@ -20,7 +17,8 @@
     <article data-grade="{{ .Params.grade }}" data-kind="{{ $kind }}">
       <p class="meta"><span aria-hidden="true">{{ index $icons $kind | default "📄" }}</span> {{ $kind }}{{ with .Params.book }} · <bdi>{{ . }}</bdi>{{ end }}{{ with .Params.pages }} · ص {{ . }}{{ end }}</p>
       <h3><a href="{{ .RelPermalink }}"><bdi>{{ .Title }}</bdi></a></h3>
-      <p>{{ .Description }}</p>
+      {{ if eq $kind "الخواطر التربوية" }}<p>{{ .Plain | truncate 100 }}</p>{{ else }}<p>{{ .Description }}</p>{{ end }}
+{{ if eq $kind "مقطع تعليمي" }}<a class="action-link" href="{{ .RelPermalink }}">شاهد الشرح ←</a>{{ else if eq $kind "موهبة وإثراء" }}<a class="action-link" href="{{ .RelPermalink }}">جرّب التحدّي ←</a>{{ end }}
     </article>
     {{ end }}
   </div>
