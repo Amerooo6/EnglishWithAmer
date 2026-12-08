@@ -1,17 +1,33 @@
 {{ define "main" }}
-{{ $essay := eq .Params.kind "مقال تربوي" }}
-<article class="detail{{ if $essay }} essay{{ end }}">
-  <a href="{{ site.Home.RelPermalink }}{{ if $essay }}?section=essays{{ else if eq .Params.kind "موهبة وإثراء" }}?section=gifted{{ else }}?grade={{ .Params.grade }}{{ end }}#catalog">{{ if $essay }}العودة إلى الخواطر{{ else }}العودة إلى الفهرس{{ end }}</a>
-  <p class="meta">{{ if eq .Params.kind "مقال تربوي" }}الخواطر التربوية{{ else }}{{ .Params.kind }}{{ end }}{{ with .Params.book }} · <bdi>{{ . }}</bdi>{{ end }}{{ with .Params.pages }} · ص {{ . }}{{ end }}</p>
-  <h1><bdi>{{ .Title }}</bdi></h1>
-  <p>{{ .Description }}</p>
+{{ $kind := .Params.kind }}
+{{ $grade := index (dict "4" "الرابع" "5" "الخامس" "6" "السادس") (string .Params.grade) }}
+{{ $essay := eq $kind "مقال تربوي" }}
+{{ $clip := eq $kind "مقطع تعليمي" }}
+{{ $style := index (dict "موهبة وإثراء" "challenge" "مقطع تعليمي" "video" "مقال تربوي" "essay" "مراجعة" "review" "نشاط" "activity") $kind | default "lesson" }}
+{{ $icon := index (dict "challenge" "🧩" "video" "▶" "review" "↻" "lesson" "📖" "activity" "✏️") $style }}
+{{ $section := "الفهرس" }}
+{{ $filter := "s=all" }}
+{{ if $essay }}{{ $section = "خواطر تربوية" }}{{ $filter = "s=essay" }}
+{{ else if $grade }}{{ $section = printf "الصف %s" $grade }}{{ $filter = printf "grade=%s" .Params.grade }}
+{{ else if eq $style "challenge" }}{{ $section = "موهبة وإثراء" }}{{ $filter = "s=gift" }}{{ end }}
+<article class="resource resource-{{ $style }}">
+  <nav class="trail" aria-label="مسار التصفّح"><a href="{{ site.Home.RelPermalink }}">الرئيسية</a><span aria-hidden="true">‹</span><a href="{{ printf "%s?%s#catalog" site.Home.RelPermalink $filter | safeURL }}">{{ $section }}</a></nav>
+  <div class="resource-intro">
+    <div class="intro-copy">
+      <p class="resource-meta">{{ if $essay }}خواطر تربوية{{ else }}{{ $kind }}{{ with .Params.book }}<span aria-hidden="true"> · </span><bdi lang="en">{{ . }}</bdi>{{ end }}{{ end }}</p>
+      <h1>{{ if and $clip .Params.pages }}{{ if findRE "[–—-]" .Params.pages }}الصفحتان{{ else }}صفحة{{ end }} <bdi>{{ .Params.pages }}</bdi>{{ else }}<bdi>{{ .Title }}</bdi>{{ end }}</h1>
+      {{ if and .Description (not $clip) }}<p class="resource-description">{{ .Description }}</p>{{ end }}
+    </div>
+    {{ if not $essay }}<span class="resource-symbol" aria-hidden="true">{{ $icon }}</span>{{ end }}
+  </div>
+  <div class="resource-content{{ if $essay }} essay-prose{{ end }}">
   {{ if eq .File.ContentBaseName "wildlife-word-detectives" }}
-  <p>نشاط ثنائي للصف الرابع · خمس دقائق</p>
+  <p class="activity-caption">نشاط ثنائي · خمس دقائق</p>
   <fieldset class="animals"><legend>أيّ بطاقة ستُخرج من المجموعة؟</legend>
     {{ range $i, $name := slice "lion" "panda" "parrot" "polar bear" }}<label><input type="radio" name="animal" value="{{ $name }}"><span aria-hidden="true">{{ index (slice "🦁" "🐼" "🦜" "🐻‍❄️") $i }}</span><bdi lang="en">{{ $name }}</bdi></label>{{ end }}
     <p class="reason">ما الذي يجمع الحيوانات الثلاثة الباقية؟ اشرح قاعدتك لزميلك.</p>
   </fieldset>
-  <p lang="en" dir="ltr">I choose ____ because ____.</p>
+  <p class="english-example" lang="en" dir="ltr">I choose ____ because ____.</p>
   <details><summary>أحتاج إلى تلميح</summary><p>تأمّل ما يغطي جسم كلّ حيوان. ثم اقرأ أسماء الحيوانات وانظر إلى الحرف الأول.</p></details>
   <details><summary>قارن تفسيرك بعد المحاولة</summary><p>يمكنك استبعاد الببغاء لأن له ريشًا وللثلاثة الأخرى فراء. ويمكنك استبعاد الأسد لأن أسماء الثلاثة الأخرى تبدأ بحرف <bdi>p</bdi>.</p></details>
   <h2>تحدّي الموهبة</h2><p>تبادل الأدوار مع زميلك. هذه المرة اختر <bdi lang="en">polar bear</bdi>. أيّ قاعدة تجمع بطاقاتك الثلاث؟</p>
@@ -26,5 +42,13 @@
   <video controls playsinline preload="metadata" src="{{ .RelPermalink }}"></video>
   {{ end }}
   {{ with .Params.external_url }}<p><a href="{{ . }}">فتح المورد</a></p>{{ end }}
+  </div>
+  <nav class="resource-exit" aria-label="متابعة التصفّح"><a href="{{ printf "%s?%s#catalog" site.Home.RelPermalink $filter | safeURL }}"><span aria-hidden="true">→</span> {{ if $essay }}العودة إلى الخواطر{{ else if $grade }}موارد الصف {{ $grade }}{{ else }}العودة إلى {{ $section }}{{ end }}</a>
+    {{ if $grade }}
+      {{ $questionURL := printf "%s?grade=%s&ask=1" site.Home.RelPermalink .Params.grade }}
+      {{ with .Params.pages }}{{ range first 1 (findRE "[0-9]+" .) }}{{ $questionURL = printf "%s&p=%s" $questionURL . }}{{ end }}{{ end }}
+      <a class="ask-azzam" href="{{ $questionURL | safeURL }}"><span aria-hidden="true">🦅</span> اسأل عزّام</a>
+    {{ end }}
+  </nav>
 </article>
 {{ end }}
