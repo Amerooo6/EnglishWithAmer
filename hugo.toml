@@ -3,5 +3,4 @@ locale = "ar"
 defaultContentLanguage = "ar"
 disableKinds = ["section", "taxonomy", "term", "RSS"]
 [params]
-  author = "عامر إبراهيم الهلالي"
   telegram = "https://t.me/Amer_EduReq"
