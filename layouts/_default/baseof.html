@@ -5,10 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
   <link rel="stylesheet" href="{{ "style.css" | relURL }}?v=2">
+  <style>
+    .channel-links {display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-block-end:1.25rem;text-align:start}
+    .channel-links a {display:flex;align-items:center;gap:.65rem;min-height:44px;color:#174c39}
+    .channel-links svg {flex:none;width:24px;height:24px}
+    .channel-links small {display:block;color:#435a50}
+  </style>
 </head>
 <body>
   <header class="top"><div class="wrap nav"><a href="{{ site.Home.RelPermalink }}" class="brand"><svg viewBox="0 0 106 90" aria-hidden="true" width="53" height="45"><path fill="#004527" fill-rule="evenodd" d="M13 66L43 4Q44 2 47 2H60Q63 2 64 5L94 66H71L64 53H42L35 66ZM48 38H59L53 22Z"/><path fill="#89952b" stroke="#fff9e8" stroke-width="2" d="M9 53Q36 52 53 76Q70 52 97 53L103 66Q76 64 53 85Q30 64 3 66Z"/><path fill="#004527" stroke="#fff9e8" stroke-width="2" d="M2 65Q28 60 53 82Q77 60 104 65V83Q75 78 56 89H50Q31 78 2 83Z"/></svg>{{ site.Title }}</a><a href="{{ site.Params.telegram }}">تيليقرام</a></div></header>
   <main class="wrap">{{ block "main" . }}{{ end }}</main>
-  <footer class="wrap">{{ site.Params.author }} · <bdi lang="en">English with teacher Amer Alhelali</bdi></footer>
+  <footer class="wrap">
+    <nav class="channel-links" aria-label="التواصل والدعم عبر تيليجرام">
+      <div><a href="https://t.me/Amer_EduReq?direct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 0 1-10 9l-6 2 1.3-4.2A9 9 0 1 1 21 11Z M7 9h10 M7 13h6"/></svg>ملاحظات واقتراحات</a><small>للاقتراح أو الإبلاغ عن خطأ في المحتوى، راسلنا عبر أيقونة الرسائل في القناة.</small></div>
+      <div><a href="https://t.me/Amer_EduReq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9 M12 8v13 M12 8C5 8 5 2 8 2c2 0 4 3 4 6Zm0 0c7 0 7-6 4-6-2 0-4 3-4 6Z"/></svg>دعم المحتوى التعليمي بالنجوم</a><small>افتح القناة واضغط أيقونة الهدية لإرسال هدية بنجوم تيليجرام.</small></div>
+    </nav>
+    {{ site.Params.author }} · <bdi lang="en">English with teacher Amer Alhelali</bdi></footer>
 </body>
 </html>
+
