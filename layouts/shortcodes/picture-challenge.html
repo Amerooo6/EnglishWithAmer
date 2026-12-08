@@ -1,8 +1,43 @@
-<style>.vpuzzle{max-width:34rem;margin:1rem auto}.vpuzzle fieldset{margin:1rem 0;border:1px solid #d3dfd5;border-radius:18px;padding:1rem;background:#fbfcf8}.vpuzzle legend{padding:0 .5rem;color:#355947;font-weight:700}.vpuzzle .clue{text-align:center;font-size:clamp(1.6rem,6vw,2.6rem);padding:.7rem;background:#eaf2e9;border-radius:12px;line-height:1.6}.vpuzzle .choices{display:flex;gap:.6rem;justify-content:center;margin-top:.9rem}.vpuzzle label{flex:1;position:relative;display:grid;place-items:center;border:2px solid #c9d8ce;border-radius:12px;background:white;min-height:76px;padding:.4rem;cursor:pointer}.vpuzzle label:focus-within{outline:3px solid #835816}.vpuzzle label:has(:checked){border-color:#58745d}.vpuzzle input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.vpuzzle .pic{font-size:2rem}.vpuzzle small{font-size:.95rem}.vpuzzle output{display:none}.vpuzzle input:checked~output{display:block;font-weight:bold}.vpuzzle .yes{color:#19633c}.vpuzzle .no{color:#873f31}</style>
-{{ if eq (.Get 0) "travel" }}
-<section class="vpuzzle"><fieldset><legend>١</legend><div class="clue" dir="ltr" role="img" aria-label="قميص وبنطال، أين تضعهما للسفر؟">👕 ＋ 👖 → ❓</div><div class="choices"><label><input type="radio" name="١" aria-label="ticket"><span class="pic" aria-hidden="true">🎫</span><small lang="en" dir="ltr">ticket</small><output class="no" aria-live="polite">↻ جرّب ثانية</output></label><label><input type="radio" name="١" aria-label="suitcase"><span class="pic" aria-hidden="true">🧳</span><small lang="en" dir="ltr">suitcase</small><output class="yes" aria-live="polite">✓ صحيح</output></label><label><input type="radio" name="١" aria-label="passport"><span class="pic" aria-hidden="true">🛂</span><small lang="en" dir="ltr">passport</small><output class="no" aria-live="polite">↻ جرّب ثانية</output></label></div></fieldset>
-<fieldset><legend>٢</legend><div class="clue" dir="ltr" role="img" aria-label="رحلة دولية وفحص الهوية، أي وثيقة تُبرز؟">🌍 ＋ 🛂 → ❓</div><div class="choices"><label><input type="radio" name="٢" aria-label="passport"><span class="pic" aria-hidden="true">📘</span><small lang="en" dir="ltr">passport</small><output class="yes" aria-live="polite">✓ صحيح</output></label><label><input type="radio" name="٢" aria-label="suitcase"><span class="pic" aria-hidden="true">🧳</span><small lang="en" dir="ltr">suitcase</small><output class="no" aria-live="polite">↻ جرّب ثانية</output></label><label><input type="radio" name="٢" aria-label="map"><span class="pic" aria-hidden="true">🗺️</span><small lang="en" dir="ltr">map</small><output class="no" aria-live="polite">↻ جرّب ثانية</output></label></div></fieldset></section>
-{{ else }}
-<section class="vpuzzle"><fieldset><legend>١</legend><div class="clue" dir="ltr" role="img" aria-label="إذا أشرقت الشمس نذهب إلى الحديقة، وإذا أمطرت نبقى في البيت. اليوم ممطر.">☀️ → 🌳　·　🌧️ → 🏠<br>🌧️ → ❓</div><div class="choices"><label><input type="radio" name="١" aria-label="park"><span class="pic" aria-hidden="true">🌳</span><small lang="en" dir="ltr">park</small><output class="no" aria-live="polite">↻ جرّب ثانية</output></label><label><input type="radio" name="١" aria-label="home"><span class="pic" aria-hidden="true">🏠</span><small lang="en" dir="ltr">home</small><output class="yes" aria-live="polite">✓ صحيح</output></label></div></fieldset>
-<fieldset><legend>٢</legend><div class="clue" dir="ltr" role="img" aria-label="إذا أشرقت الشمس نذهب إلى الحديقة، وإذا ذهبنا إليها نأخذ الكرة. ماذا نأخذ في يوم مشمس؟">☀️ → 🌳　·　🌳 → ⚽<br>☀️ → ❓</div><div class="choices"><label><input type="radio" name="٢" aria-label="ball"><span class="pic" aria-hidden="true">⚽</span><small lang="en" dir="ltr">ball</small><output class="yes" aria-live="polite">✓ صحيح</output></label><label><input type="radio" name="٢" aria-label="umbrella"><span class="pic" aria-hidden="true">☂️</span><small lang="en" dir="ltr">umbrella</small><output class="no" aria-live="polite">↻ جرّب ثانية</output></label></div></fieldset></section>
+{{ $type := .Get 0 }}
+{{ $rounds := slice }}
+{{ if eq $type "travel" }}
+  {{ $rounds = slice
+    (dict "alt" "قميص وبنطال. أين تضعهما للسفر؟" "rows" (slice "👕|+|👖|→|؟") "opts" (slice "🎫|ticket" "🧳|suitcase" "🛂|passport") "answer" 1 "hint" "أين تضع ملابسك؟")
+    (dict "alt" "رحلة دولية وفحص الهوية. أي وثيقة تُبرز؟" "rows" (slice "🌍|+|🛂|→|؟") "opts" (slice "📘|passport" "🧳|suitcase" "🗺️|map") "answer" 0 "hint" "اختر وثيقة السفر.") }}
+{{ else if eq $type "route" }}
+  {{ $rounds = slice
+    (dict "alt" "الشمس تقود إلى الحديقة والمطر إلى البيت. أين تذهب في يوم ممطر؟" "rows" (slice "☀️|→|🌳" "🌧️|→|🏠" "🌧️|→|؟") "opts" (slice "🌳|park" "🏠|home") "answer" 1 "hint" "تتبّع سهم المطر.")
+    (dict "alt" "الشمس تقود إلى الحديقة والحديقة إلى الكرة. ماذا نأخذ معنا؟" "rows" (slice "☀️|→|🌳" "🌳|→|⚽" "☀️|→|🌳|→|؟") "opts" (slice "⚽|ball" "☂️|umbrella") "answer" 0 "hint" "تتبّع السهم بعد الحديقة.") }}
+{{ else if eq $type "pattern" }}
+  {{ $rounds = slice
+    (dict "alt" "٣، ٦، ١٠، ١٥. ما العدد التالي؟" "rows" (slice "3|·|6|·|10|·|15|·|؟") "opts" (slice "20" "21" "22") "answer" 1 "hint" "زاد العدد ٣ ثم ٤ ثم ٥. كم نضيف الآن؟")
+    (dict "alt" "٦، ١٠، ١٥، ٢١. ما العدد التالي؟" "rows" (slice "6|·|10|·|15|·|21|·|؟") "opts" (slice "28" "27" "30") "answer" 0 "hint" "أضفت ٦ في الخطوة السابقة. جرّب إضافة ٧.") }}
 {{ end }}
+<div class="picture-puzzle" data-puzzle>
+  {{ range $i, $r := $rounds }}
+    <fieldset class="puzzle-round" data-hint="{{ $r.hint }}">
+      <legend tabindex="-1">الجولة {{ index (slice "الأولى" "الثانية") $i }}</legend>
+      <div class="clue-board" role="img" aria-label="{{ $r.alt }}">
+        {{ range $r.rows }}<div class="clue-row" dir="ltr" aria-hidden="true">{{ range split . "|" }}<span{{ if in (slice "+" "→" "؟" "·") . }} class="mark"{{ end }}>{{ . }}</span>{{ end }}</div>{{ end }}
+      </div>
+      <div class="answer-options" style="--choices:{{ len $r.opts }}">
+        {{ range $j, $option := $r.opts }}
+          {{ $parts := split $option "|" }}{{ $word := index $parts (sub (len $parts) 1) }}
+          <label class="answer-option">
+            <input type="radio" name="answer-{{ $.Ordinal }}-{{ $i }}" value="{{ $word }}" aria-label="{{ $word }}" {{ if eq $r.answer $j }}data-right{{ end }}>
+            {{ if gt (len $parts) 1 }}<span class="choice-image" aria-hidden="true">{{ index $parts 0 }}</span>{{ end }}
+            <bdi lang="en" dir="ltr">{{ $word }}</bdi>
+          </label>
+        {{ end }}
+      </div>
+      <p class="puzzle-feedback" role="status"></p>
+      <button class="puzzle-action" type="button" data-next hidden>{{ if eq $i (sub (len $rounds) 1) }}إنهاء التحدّي{{ else }}الجولة التالية{{ end }}</button>
+      <noscript><details><summary>تحقّق من اختيارك</summary><bdi lang="en">{{ index (last 1 (split (index $r.opts $r.answer) "|")) 0 }}</bdi></details></noscript>
+    </fieldset>
+  {{ end }}
+  <div class="puzzle-finish" hidden>
+    <span aria-hidden="true" class="finish-icon">🏆</span><h2 tabindex="-1">أكملت التحدّي!</h2>
+    {{ if eq $type "pattern" }}<p>يزيد الفرق بين كل عددين بمقدار واحد. هل تستطيع متابعة النمط؟</p>{{ end }}
+    <button type="button" class="puzzle-action" data-restart>جرّب من جديد</button>
+  </div>
+</div>
