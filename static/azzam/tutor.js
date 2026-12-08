@@ -2,6 +2,15 @@
   'use strict';
   // Original explanations and practice items, keyed to the printed student-book page.
   const lessons = [
+    [4,12,'كم مرة؟','how often|frequency|always|sometimes|التكرار','نسأل بـ How often لنعرف كم مرة يتكرر الفعل. نستخدم always لما يحدث دائمًا وsometimes لما يحدث أحيانًا.','How often do you walk to school? I sometimes walk to school.','تخيّل عادة تفعلها كل يوم. يمكنك وصفها بكلمة always.','I do this every single time. I ___ do it.',['sometimes','always'],1,'في كل مرة تعني always.'],
+    [4,72,'الواجب والنصيحة','must|have to|should|الواجب|النصيحة|الالزام','نستخدم must وhave to لما يلزم فعله، ونستخدم should لنقدّم نصيحة. بعد هذه الكلمات نضع الفعل بصيغته الأساسية.','You must stop at a red light. You should take a break.','فكّر في الفرق بين قاعدة عليك اتباعها ونصيحة يقدمها لك صديق.','Which word makes this a rule? You ___ stop at a red light.',['must','might'],0,'الوقوف هنا واجب، فاختر must.'],
+    [4,96,'توقّع الطقس','going to|توقع|توقع الطقس','للتوقّع نستخدم am أو is أو are، ثم going to وأصل الفعل.','Look at those clouds! It is going to rain.','انظر إلى الغيوم وتوقّع شيئًا سيحدث بعد قليل. بعد going to استخدم rain.','It is going to ___ soon.',['raining','rain'],1,'بعد going to نستخدم أصل الفعل.'],
+    [5,17,'أفعال الحالة والحركة','state verbs|action verbs|افعال الحالة|افعال الحركة','فعل الحالة مثل like يصف شعورًا أو رأيًا. أما فعل الحركة مثل run فيمكن وصف حدوثه الآن باستخدام صيغة ing.','I like sports. I am running now.','هل تصف شعورك أم تخبر عمّا تفعله الآن؟ like يخبر عن شعورك.','Which word describes a feeling?',['run','like'],1,'يدل like على شعور، ويدل run على حركة.'],
+    [5,72,'حدث مستمر وحدث قصير','past progressive|past continuous|while|الماضي المستمر','نستخدم was أو were مع فعل ينتهي بـ ing لنصف ما كان يحدث. ويمكن أن يأتي حدث قصير في الماضي أثناءه.','I was reading when the phone rang.','تخيّل القراءة مستمرة، ثم تسمع رنينًا قصيرًا. القراءة هي الحدث الأطول.','We ___ walking when it started to rain.',['were','was'],0,'مع We نستخدم were.'],
+    [5,96,'السؤال بالمضارع التام','present perfect|المضارع التام','ابدأ السؤال بـ Have أو Has، ثم الفاعل، ثم التصريف الثالث للفعل. مع she أو he اختر Has.','Has she finished her drawing? Yes, she has.','عند السؤال عن شخص واحد بـ she نبدأ بـ Has ثم نستعمل finished.','___ he finished the project?',['Has','Have'],0,'مع he يبدأ السؤال بـ Has.'],
+    [6,12,'المبني للمجهول','passive|passive voice|active and passive|المبني للمجهول|مبني للمجهول','عندما نركّز على الشيء الذي يقع عليه الفعل في المضارع، نضعه أولًا ثم is أو are والتصريف الثالث للفعل.','The plants are watered every morning.','ابدأ بالنباتات. لأنها جمع نضع are، ثم watered لنوضّح ما يحدث لها.','The doors ___ closed every evening.',['is','are'],1,'doors جمع، لذلك نختار are.'],
+    [6,77,'التعبير عن الاحتمال','might|may|could|احتمال|الاحتمال','إذا كان حدوث الشيء ممكنًا، استخدم may أو might أو could ثم أصل الفعل.','It might rain this evening.','أنت تتوقع المطر دون جزم. بعد might ضع rain كما هي.','The sky is dark. It might ___.',['rains','rain'],1,'بعد might نستخدم أصل الفعل.'],
+    [6,96,'أحداث قريبة بالمضارع التام','present perfect|already|yet|just|ever|المضارع التام','نستخدم have أو has والتصريف الثالث. تعني just أن الفعل حدث للتو، ونستخدم yet في السؤال أو النفي عن شيء ننتظره.','I have just finished my drawing. Have you finished yours yet?','انتهيت قبل لحظات؟ ضع just بين have وfinished.','I have ___ finished. I put my pencil down a second ago.',['just','yet'],0,'قبل لحظات تعني just.'],
     [4,48,'السؤال بـ Did','did|didnt|السؤال في الماضي|النفي في الماضي','في السؤال عن الماضي نبدأ بـ Did ثم الفاعل ثم أصل الفعل. بعد didn’t نستخدم الأصل أيضًا.','Did Sara go? — She didn’t go.','تحمل Did علامة الماضي، لذلك نعود من went إلى go.','Did Ali ___ home?',['went','go'],1,'بعد Did نختار أصل الفعل go.'],
     [4,48,'أفعال الماضي','past|went|played|الماضي البسيط|ماضي','في جملة الإثبات نضيف غالبًا ed للفعل المنتظم. بعض الأفعال يتغيّر شكلها، مثل go الذي يصبح went.','I played on Monday. I went home early.','تخيّل أن الرحلة انتهت أمس. عند الإخبار عنها نقول went.','Yesterday, we ___ to the park.',['went','go'],0,'الجملة تخبر عن رحلة حدثت أمس، وماضي go هو went.'],
     [4,52,'كيف حدث الفعل؟','quickly|slowly|quietly|loudly|carefully|ظروف|بسرعة|ببطء|بهدوء','كلمة quickly تعني بسرعة، وslowly تعني ببطء. ونصف الصوت بـ quietly للهدوء أو loudly للصوت المرتفع.','Nora speaks quietly in the library.','تخيّل سلحفاة تمشي. كلمة slowly تصف طريقة مشيها.','The turtle walks ___. 🐢',['quickly','slowly'],1,'نختار slowly لوصف مشية السلحفاة البطيئة.'],
@@ -29,13 +38,49 @@
     [6,'fire station','محطة إطفاء','مركز شرطة','The truck is at the fire station.'],
     [6,'ambulance','سيارة إسعاف','سيارة إطفاء','The ambulance is at the hospital.']
   ];
-  function wordLesson([grade, word, meaning, other, example]) {
+  function wordLesson([grade, word, meaning, other, example], page=52) {
     const answers = word.length % 2 ? [meaning,other] : [other,meaning];
-    return [grade,52,word,word,'معنى '+word+' في هذا الدرس: '+meaning+'.',example,
+    return [grade,page,word,word,'معنى '+word+' في هذا الدرس: '+meaning+'.',example,
       'اربط الكلمة بمعناها ثم اقرأ المثال بصوتك: '+word+' — '+meaning+'.',
       'ما معنى '+word+' في المثال؟',answers,answers.indexOf(meaning),'معنى '+word+' هنا هو '+meaning+'.'];
   }
 
+  const indexBase = new URL(".", document.currentScript.src);
+  const bookWords = [["cousin", "ابن العم أو الخال أو ابنتهما", "جار", "My cousin is visiting us."],
+    ["aunt", "عمّة أو خالة", "جدّة", "My aunt lives near our house."],
+    ["chores", "أعمال منزلية", "ألعاب", "We share the chores at home."],
+    ["cave", "كهف", "تل", "The cave is dark inside."],
+    ["waterfall", "شلّال", "بحيرة", "Water falls over the rocks in a waterfall."],
+    ["toothache", "ألم في الأسنان", "ألم في الأذن", "I have a toothache."],
+    ["kangaroo", "كنغر", "ببغاء", "A kangaroo can jump high."],
+    ["rainbow", "قوس قزح", "غيمة", "We saw a rainbow after the rain."],
+    ["weather", "الطقس", "الفصل الدراسي", "The weather is sunny today."],
+    ["pilot", "طيّار", "مهندس", "The pilot flies the plane."],
+    ["airport", "مطار", "ميناء", "We go to the airport to catch a plane."],
+    ["architect", "مهندس معماري", "مصوّر", "An architect designs buildings."],
+    ["passport", "جواز سفر", "حقيبة سفر", "I put my passport in my bag before the flight."],
+    ["suitcase", "حقيبة سفر", "تذكرة", "My suitcase is full of clothes."],
+    ["bracelet", "سوار", "قلادة", "She wears a bracelet on her wrist."],
+    ["camping", "التخييم", "التسوق", "We go camping in a tent."],
+    ["hiking", "المشي في الطبيعة", "السباحة", "We go hiking in the hills."],
+    ["butterfly", "فراشة", "خنفساء", "The butterfly has colorful wings."],
+    ["beetle", "خنفساء", "فراشة", "A beetle has six legs."],
+    ["helmet", "خوذة", "قفّاز", "Wear a helmet when you ride your bike."],
+    ["satellite", "قمر صناعي", "صاروخ", "The satellite moves around Earth."],
+    ["whistle", "صفّارة", "مضرب", "The referee blows a whistle."],
+    ["stream", "جدول ماء", "محيط", "A small stream runs under the bridge."],
+    ["semester", "فصل دراسي", "اختبار", "Our new semester starts soon."],
+    ["journalist", "صحفي", "طيار", "A journalist writes news stories."],
+    ["violin", "كمان", "طبلة", "She plays the violin."],
+    ["photographer", "مصوّر", "مغنٍّ", "The photographer takes pictures."],
+    ["bridge", "جسر", "قلعة", "We crossed the river on a bridge."],
+    ["ingredients", "مكوّنات", "أدوات", "Flour and eggs are ingredients in this cake."],
+    ["panda", "باندا", "نمر", "A panda eats bamboo."],
+    ["island", "جزيرة", "غابة", "Water surrounds the island."],
+    ["forest", "غابة", "صحراء", "Many trees grow in the forest."],
+    ["headache", "صداع", "سعال", "I have a headache."],
+    ["cough", "سعال", "زكام", "I have a cough."],
+    ["windy", "عاصف", "مشمس", "It is windy. Hold your hat!"]];
   const byId = id => document.getElementById(id);
   const messages = byId('msgs'), choices = byId('qs'), form = byId('f'), input = byId('q');
   const grades = {4:'الرابع',5:'الخامس',6:'السادس'};
@@ -59,12 +104,13 @@
       const button = document.createElement('button');
       button.textContent = label;
       button.dir = 'auto';
-      button.onclick = () => { say(label,'u'); action(); };
+      button.onclick = () => { turn++; say(label,'u'); action(); };
       choices.append(button);
     }
   }
 
   function chooseGrade() {
+    turn++;
     grade = current = null;
     messages.replaceChildren();
     say('أهلًا، أنا عزّام 🦅 في أيّ صف تدرس؟');
@@ -78,9 +124,10 @@
   }
 
   function newQuestion() {
+    turn++;
     current = null;
     say('ما سؤالك من Top Goal ' + (grade-3) + '؟ اكتب كلمة أو رقم صفحة، أو اختر درسًا.');
-    options([...topics(lessons.filter(r=>r[0]===grade)), ['تغيير الصف',chooseGrade]],true);
+    options([['تصفّح كتابي',()=>openBook()], ...topics(lessons.filter(r=>r[0]===grade)), ['تغيير الصف',chooseGrade]],true);
   }
 
   function explain(row, repeat=false) {
@@ -94,7 +141,7 @@
     link.textContent = 'كتاب الطالب · Top Goal '+(grade-3)+' · ص '+row[1];
     item.append(link);
     say('هل تجرّب سؤالًا على هذه الفكرة؟');
-    options([['جرّبني',quiz],['أعد الشرح',()=>explain(row,true)],['سؤال جديد',newQuestion]]);
+    options([['جرّبني',quiz],['أعد الشرح',()=>explain(row,true)],['تصفّح الكتاب',()=>openBook(row[1])],['سؤال جديد',newQuestion]]);
   }
 
   function quiz() {
@@ -111,28 +158,161 @@
     return t.toLowerCase().replace(/[أإآ]/g,'ا').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   }
 
+  const units = {
+    4: ['Family Events','Chores','Stories','After-School Fun','Outdoor Fun','House Accidents','Wildlife','Weather'],
+    5: ['Personal Interests','House Designs','Job Paths','Glorious Food','Storylines','Outdoor Activities','Trips','Outfits'],
+    6: ['Living Things','Lifestyles','Interests','Professions','World Sports','Environments','Styles','Recent Events']
+  };
+  const skills = {grammar:'القواعد',vocabulary:'المفردات',reading:'القراءة',story:'القصة',listening:'الاستماع',speaking:'المحادثة',writing:'الكتابة',project:'المشروع','word work':'دراسة الكلمات',skills:'المهارات'};
+  const ignore = new Set('what is are does do did the a an mean means in of for my how to me explain meaning please page book about word translate كيف ما هو هي في من عن لي اشرح اشرحلي معني معنى كلمه كلمة الكلمات شرح صفحه صفحة الصفحه الصفحة درس الدرس ماذا يعني تعني اين اجد كتاب الكتاب اريد ممكن سؤال'.split(' ').map(norm));
+  const bookCache = new Map();
+  let turn = 0;
+  function getBook(g) {
+    if (!bookCache.has(g)) {
+      const request = fetch(new URL('book-'+g+'.json',indexBase)).then(response => {
+        if (!response.ok) throw new Error('book index unavailable');
+        return response.json();
+      }).catch(error => { bookCache.delete(g); throw error; });
+      bookCache.set(g,request);
+    }
+    return bookCache.get(g);
+  }
+
+  function openBook(page) {
+    const link = byId('book-'+grade), dialog = byId('reader');
+    if (!dialog || typeof dialog.showModal !== 'function') { window.open(link.href,'_blank','noopener'); return; }
+    byId('reader-title').textContent = 'Top Goal '+(grade-3)+' · كتاب الصف '+grades[grade];
+    byId('reader-page').textContent = page ? 'ص '+page+' في الكتاب تقابل الصفحة '+(page+4)+' في عدّاد ملف PDF.' : '';
+    byId('reader-external').href = link.href;
+    const frame = document.createElement('iframe');
+    frame.title = 'معاينة كتاب الصف '+grades[grade];
+    frame.src = link.href.replace(/\/view(?:[?#].*)?$/, '/preview');
+    byId('reader-frame').replaceChildren(frame);
+    dialog.showModal();
+  }
+  if (byId('reader')) {
+    byId('reader-close').onclick = () => byId('reader').close();
+    byId('reader').onclose = () => byId('reader-frame').replaceChildren();
+  }
+  function bookActions(page) {
+    return [[page ? 'تصفّح الكتاب · ص '+page : 'تصفّح كتابي',()=>openBook(page)],['سؤال جديد',newQuestion],['تغيير الصف',chooseGrade]];
+  }
+  function section(p) {
+    if (p < 10) return 'Welcome!';
+    if (p < 106) return units[grade][Math.floor((p-10)/12)];
+    if (p < 112) return 'Goodbye!';
+    if (p < 114) return 'Vocabulary';
+    if (p < 117) return 'Audio Scripts';
+    return 'Workbook';
+  }
+  function contains(text, word) {
+    return (' '+norm(text)+' ').includes(' '+norm(word)+' ');
+  }
+  function label(page) {
+    return 'ص '+page.p+' · '+(skills[page.s] || section(page.p));
+  }
+  function showPage(page, words=[]) {
+    say('من كتاب الصف '+grades[grade]+' · ص '+page.p+(skills[page.s]?' · '+skills[page.s]:''));
+    say(section(page.p),'b','en');
+    const terms = page.v.filter(w => /^[a-z][a-z '-]*$/.test(w));
+    const relevant = [...new Set([...words.filter(w => contains(page.w,w) || terms.includes(w)), ...terms])].slice(0,5);
+    if (relevant.length) {
+      say('ابحث في الصفحة عن هذه الكلمات:');
+      say(relevant.join(' · '),'b','en');
+    }
+    const wordChoices = bookWords.filter(([w]) => relevant.includes(w)).slice(0,2)
+      .map(entry => ['معنى '+entry[0],()=>explain(wordLesson([grade,...entry],page.p))]);
+    const lessonChoices = topics(lessons.filter(row=>row[0]===grade && row[1]===page.p));
+    const practice = relevant.find(w=>/^[a-z]{3,}$/.test(w) && /[aeiou]/.test(w));
+    const check = practice ? [['جرّب تهجئة كلمة',()=>spelling(page,practice)]] : [];
+    options([...lessonChoices,...wordChoices,...check,...bookActions(page.p)],true);
+  }
+  function spelling(page,word) {
+    const pos = word.search(/[aeiou]/), missing = word[pos], other = missing==='a'?'o':'a';
+    const letters = pos%2 ? [missing,other] : [other,missing];
+    say('أي حرف يُكمل هذه الكلمة من الصفحة؟');
+    say(word.slice(0,pos)+'_'+word.slice(pos+1),'b','en');
+    options(letters.map(letter=>[letter,()=>{
+      say(letter===missing?'أحسنت! الكلمة كاملة:':'تأمّل الحرف الناقص في الكلمة الكاملة:');
+      say(word,'b','en');
+      options([['مراجعة الصفحة',()=>showPage(page)],...bookActions(page.p)]);
+    }]));
+  }
+  function searchTerms(text) {
+    const english = text.split(' ').filter(w=>/^[a-z]+$/.test(w) && !ignore.has(w));
+    return [...new Set(english)];
+  }
+  async function searchBook(text, pageNumber, ticket) {
+    const g = grade;
+    let pages;
+    try { pages = await getBook(g); }
+    catch {
+      if (turn!==ticket || grade!==g) return;
+      say('تعذّر تحميل فهرس الكتاب. يمكنك فتح الكتاب أو إعادة إرسال سؤالك.');
+      options(bookActions(),true); return;
+    }
+    if (turn!==ticket || grade!==g) return;
+    const terms = searchTerms(text);
+    const definitions = bookWords.filter(([w,ar]) => contains(text,w) || norm(ar).length>2 && (contains(text,ar)||contains(text,'ال'+ar)));
+    const query = [...new Set([...terms,...definitions.map(d=>d[0])])];
+    const skill = Object.keys(skills).find(key=>contains(text,key)||contains(text,skills[key]));
+    const scope = pageNumber===null ? pages : pages.filter(page=>page.p===pageNumber);
+    if (pageNumber!==null && !scope.length) {
+      say('لم أجد هذا الرقم بين الصفحات المطبوعة المفهرسة لصفّك. تأكّد من الرقم أسفل صفحة الكتاب.');
+      options(bookActions(),true); return;
+    }
+    const scored = scope.map(page=>{
+      const source = new Set(page.w.split(' '));
+      const score = query.reduce((sum,w) => sum+(page.v.includes(w)?8:0)+(source.has(w)?3:0)+(contains(section(page.p),w)?1:0),0)+(skill && page.s===skill ? 4:0);
+      return {page,score};
+    }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.page.p-b.page.p);
+    const word = definitions.length===1 && definitions[0];
+    if (word) {
+      const hit = scored.find(({page})=>page.v.includes(word[0]) || contains(page.w,word[0]));
+      if (hit) return explain(wordLesson([grade,...word],hit.page.p));
+    }
+    if (pageNumber!==null) return showPage(scope[0],query);
+    if (scored.length) {
+      const choices = scored.slice(0,4);
+      if (choices.length===1) return showPage(choices[0].page,query);
+      say('وجدت هذه الصفحات في كتابك. أيّ صفحة تدرس؟');
+      options([...choices.map(({page})=>[label(page),()=>showPage(page,query)]),...bookActions()],true);
+    } else {
+      say('لم أجد موضعًا مطابقًا في كتاب صفّك. اكتب رقم الصفحة أو الكلمة الإنجليزية كما تظهر في الدرس.');
+      options(bookActions(),true);
+    }
+  }
+
   form.onsubmit = event => {
     event.preventDefault();
     const query = input.value.trim();
     if (!query || form.hidden) return;
     input.value = ''; say(query,'u');
-    const t = ' '+norm(query)+' ';
-    const page = t.match(/\b(\d{1,3})\b/);
+    const ticket = ++turn;
+    const cleaned = norm(query).replace(/top goal [123]\b/g,'').trim();
+    const t = ' '+cleaned+' ';
+    const page = cleaned.match(/(?:صفحة|صفحه|الصفحة|الصفحه|ص|page|\bp)\s*(\d{1,3})\b/) || cleaned.match(/^(\d{1,3})$/);
+    const pageNumber = page ? Number(page[1]) : null;
     const pool = lessons.filter(r=>r[0]===grade && (!page || r[1]===Number(page[1])));
     const exactWords = vocabulary.filter(([g,w])=>g===grade && (!page || Number(page[1])===52) && t.includes(' '+w+' '));
     if (exactWords.length===1) return explain(wordLesson(exactWords[0]));
     if (exactWords.length>1) {
       say('بأيّ كلمة نبدأ؟');
-      return options(topics(exactWords.map(wordLesson)),true);
+      return options(topics(exactWords.map(word => wordLesson(word))),true);
     }
     const matched = pool.filter(row=>[row[2],...row[3].split('|')].some(word=>t.includes(' '+norm(word)+' ')));
-    const found = matched.length ? matched : page ? pool : [];
-    if (found.length===1) return explain(found[0]);
-    say(found.length?'أي فكرة تقصد؟':'لم أجد شرحًا مطابقًا لسؤالك في الدروس المجهزة. يمكنك فتح كتاب صفّك أو اختيار درس آخر.');
-    if (!found.length) {
-      const link = document.createElement('a'); link.href=byId('book-'+grade).href; link.textContent='فتح كتاب الصف '+grades[grade]; link.target='_blank'; link.rel='noopener'; say('').append(link);
+    if (matched.length===1) return explain(matched[0]);
+    if (matched.length) {
+      say('أي فكرة تقصد؟');
+      return options([...topics(matched),...bookActions(pageNumber)],true);
     }
-    options([...topics(found.length?found:lessons.filter(r=>r[0]===grade)),['تغيير الصف',chooseGrade]],true);
+    const justPage = /^(?:(?:اشرح|افتح|اعرض)\s*(?:لي\s*)?)?(?:(?:ال)?صفح[ةه]|ص|page|p)?\s*\d{1,3}$/.test(cleaned);
+    if (justPage && pool.length===1) return explain(pool[0]);
+    if (justPage && pool.length>1) {
+      say('بأي فكرة من هذه الصفحة نبدأ؟');
+      return options([...topics(pool),...bookActions(pageNumber)],true);
+    }
+    return searchBook(cleaned,pageNumber,ticket);
   };
 
   const panel=byId('bot'), launcher=byId('fab');
