@@ -325,4 +325,18 @@
   byId('x').onclick=()=>openPanel(false);
   panel.onkeydown=e=>{if(e.key==='Escape')openPanel(false);};
   chooseGrade();
+  const entry = new URLSearchParams(location.search);
+  const resourceGrade = Number(entry.get('grade'));
+  if (entry.get('ask') === '1' && Object.hasOwn(grades, resourceGrade)) {
+    grade = resourceGrade;
+    messages.replaceChildren();
+    say('أهلًا بك في كتاب الصف ' + grades[grade] + '.');
+    newQuestion();
+    openPanel(true);
+    const page = entry.get('p');
+    if (/^\d{1,3}$/.test(page || '')) {
+      input.value = 'صفحة ' + page;
+      form.requestSubmit();
+    }
+  }
 })();
