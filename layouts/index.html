@@ -5,7 +5,9 @@
   {{- $grade := index (dict "4" 1 "5" 2 "6" 3) (string .Params.grade) | default 0 -}}
   {{- $title := .Title -}}
   {{- if and (eq $type "clip") .Params.pages -}}{{- $title = printf "صفحة %v" .Params.pages -}}{{- end -}}
-  {{- $rows = $rows | append (dict "kind" $type "grade" $grade "title" $title "description" .Description "url" .RelPermalink) -}}
+  {{- $description := .Description -}}
+  {{- if and (eq $type "essay") (not $description) -}}{{- $description = .Plain | truncate 95 -}}{{- end -}}
+  {{- $rows = $rows | append (dict "kind" $type "grade" $grade "title" $title "description" $description "url" .RelPermalink) -}}
 {{- end -}}
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -86,6 +88,25 @@ footer{text-align:center;color:var(--mute);margin:40px 0 90px;font-size:.9rem}fo
 @media(max-width:600px){.hero{padding:16px;gap:8px}.owl{width:76px}.bubble,.fl{display:none}.grades{grid-template-columns:1fr}.grade{padding:12px 18px}.grade .em{float:left;font-size:2rem}.grade i{margin-top:2px}.daily div{min-width:0}.grid{grid-template-columns:1fr}#bot{max-height:72dvh}}
 #f[hidden]{display:none}.qs{max-height:23dvh;overflow-y:auto}.qs button{min-height:44px}.m a{text-decoration:underline}.m[lang=en]{text-align:left}.book-sources{margin-block:1.6rem}.book-sources summary{cursor:pointer;font-weight:800;padding:.7rem}.book-sources nav{margin-top:.5rem}#msgs{min-height:5rem}.m{flex:none}#bot{max-height:min(37rem,76dvh)}
 footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:.2em}#reader{width:min(64rem,96vw);max-width:96vw;padding:.75rem;border:0;border-radius:1rem;color:inherit}#reader::backdrop{background:#16283dd9}#reader header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}#reader header>*{margin:.25rem}#reader iframe{width:100%;height:68vh;height:68dvh;border:0}#reader button{font:inherit;cursor:pointer;padding:.55rem .8rem}
+/* Compact resource previews and the focused list reached by “المزيد”. */
+.wrap [hidden]{display:none!important}
+.catalog{margin-block:1.6rem}.catalog-head,.shelf-head,.catalog-nav{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+.catalog-head h2{margin:.25rem 0 .65rem;scroll-margin-block-start:10px}
+.catalog-head a,.catalog-nav a,.shelf-more{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:var(--ink);text-decoration:underline;text-underline-offset:.24em}
+.catalog-head a,.shelf-more,.catalog-nav a{font-size:.88rem}
+.catalog .chips{margin-block:.6rem .65rem}
+.shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.resource-shelf{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-inline-start:4px solid var(--c);border-radius:16px;background:var(--card);padding:.5rem 1rem .75rem}
+.shelf-head h3{font-size:1.02rem;margin:0;line-height:1.5}.shelf-head h3 span{margin-inline-end:.3em}
+.shelf-sample{display:block;position:relative;min-height:44px;overflow-wrap:anywhere;color:var(--ink)}
+.shelf-sample strong,.shelf-sample small{display:block}.shelf-sample strong{font-size:.97rem}.shelf-sample small{font-size:.84rem;color:var(--mute);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.shelf-sample:hover strong,.shelf-sample:focus-visible strong{text-decoration:underline}.shelf-sample.done::after{position:static;font-size:.75rem}
+.catalog-nav{justify-content:center;margin-block:.75rem}.catalog-nav a{padding-inline:.75rem}
+.book-sources>summary{display:flex;justify-content:space-between;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:15px;background:var(--card)}
+.book-sources>summary::-webkit-details-marker{display:none}.book-more{font-size:.88rem;text-decoration:underline}.book-sources[open] .book-more{display:none}
+@media(max-width:650px){.shelves{grid-template-columns:1fr}.resource-shelf{padding:.35rem .85rem .55rem}.catalog .chips{gap:5px}.catalog .chip{padding-inline:.8rem}
+  .grades{gap:.6rem}.grade{min-height:0;padding:.65rem 1rem}.grade b{font-size:1.2rem}.grade .em{font-size:1.7rem}.grade br{display:none}.grade i{margin:0 .5rem 0 0;padding:1px 12px;font-size:.84rem}.grade .n{font-size:4.5rem}
+}
 </style>
 <link rel="icon" type="image/webp" href="{{ "amer-book-mark.webp" | relURL }}">
 <link rel="stylesheet" href="{{ "library-ui.css" | relURL }}?v={{ substr (sha256 (readFile "static/library-ui.css")) 0 12 }}">
@@ -94,6 +115,7 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 <div class="wrap">
 {{ partial "library-header.html" . }}
 
+<div id="home-intro">
 <section class="hero">
 <span class="fl" style="top:8px;inset-inline-start:30%" aria-hidden="true">ABC</span><span class="fl" style="bottom:6px;inset-inline-start:8%;animation-delay:1s" aria-hidden="true">Hello!</span><span class="fl" style="top:50%;inset-inline-start:2%;animation-delay:2s" aria-hidden="true">123</span>
 <div class="txt"><h1>مرحبًا يا بطل! 👋<br>هيّا نتعلّم الإنجليزية</h1><p>شروحات قصيرة وتحدّيات ممتعة. افتح الدروس واجمع النجوم ⭐ لتصبح نجم الإنجليزية!</p><a class="btn" href="#grades">اختر صفّك ←</a></div>
@@ -108,24 +130,21 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 <a class="grade g3" href="?grade=3#catalog"><span class="n">3</span><span class="em">🚀</span><b>الصف السادس</b><small>Top Goal 3</small><br><i lang="en" dir="ltr">Let’s go!</i></a>
 </div>
 
+</div>
+<section class="catalog" aria-labelledby="catalog">
+  <div class="catalog-head"><h2 id="catalog" tabindex="-1">مختارات من المكتبة</h2><a id="to-grades" href="?s=all#grades" hidden>اختيار صف آخر</a></div>
+  <label for="find">ابحث باسم الدرس أو رقم الصفحة</label><input type="search" id="find" dir="auto">
+  <div class="chips" id="chips" role="group" aria-label="تصفية الموارد"></div>
+  <div id="grid" class="shelves"></div>
+  <nav id="catalog-nav" class="catalog-nav" aria-label="تصفّح بقية الموارد"></nav>
+</section>
+<details class="book-sources"><summary><span>📚 كتب الطالب · <bdi lang="en">Top Goal</bdi></span><span class="book-more">المزيد</span></summary><nav class="tiles" aria-label="مصادر المقررات"><a class="tile" id="book-4" href="https://drive.google.com/file/d/18md3uRRSQEQj6OQELYqv0wkVx2g9VOuf/view" target="_blank" rel="noopener"><span>الصف الرابع · <bdi lang="en">Top Goal 1</bdi></span></a><a class="tile" id="book-5" href="https://drive.google.com/file/d/1RcsYi_wmxe4FjJfsE7GxJHLef7u_YQdY/view" target="_blank" rel="noopener"><span>الصف الخامس · <bdi lang="en">Top Goal 2</bdi></span></a><a class="tile" id="book-6" href="https://drive.google.com/file/d/1flPTnO-T6lXO-mbx0OFN0zytPoxXCRWi/view" target="_blank" rel="noopener"><span>الصف السادس · <bdi lang="en">Top Goal 3</bdi></span></a></nav></details>
+<div id="home-extras">
 <h2>🏆 رحلتك</h2>
 <div class="prog"><b id="lvl"></b><div class="bar"><i id="bar" style="width:0"></i></div><small id="nxt"></small></div>
 
 <h2>🌟 تحدّي اليوم</h2><div class="daily" id="daily"></div>
-
-<h2>🧭 استكشف أكثر</h2>
-<div class="tiles">
-<a class="tile" href="?s=gift#catalog"><span class="e">💡</span><span><b>موهبة وإثراء</b><small>تحدّيات تفكير للمبدعين</small></span></a>
-<a class="tile" href="?s=essay#catalog"><span class="e">🖋️</span><span><b>خواطر تربوية</b><small>لأولياء الأمور</small></span></a>
-<a class="tile" href="?s=all#catalog"><span class="e">🗂️</span><span><b>كل الموارد</b><small>تصفّح الفهرس كاملًا</small></span></a>
 </div>
-
-<h2 id="catalog">🔎 فهرس الموارد</h2>
-<label for="find">ابحث باسم الدرس أو رقم الصفحة</label><input type="search" id="find" dir="auto">
-<div class="chips" id="chips" role="group" aria-label="تصفية الموارد"></div>
-<div class="grid" id="grid"></div>
-
-<details class="book-sources"><summary>📚 كتب الطالب · Top Goal</summary><nav class="tiles" aria-label="مصادر المقررات"><a class="tile" id="book-4" href="https://drive.google.com/file/d/18md3uRRSQEQj6OQELYqv0wkVx2g9VOuf/view" target="_blank" rel="noopener"><span>الصف الرابع · <bdi lang="en">Top Goal 1</bdi></span></a><a class="tile" id="book-5" href="https://drive.google.com/file/d/1RcsYi_wmxe4FjJfsE7GxJHLef7u_YQdY/view" target="_blank" rel="noopener"><span>الصف الخامس · <bdi lang="en">Top Goal 2</bdi></span></a><a class="tile" id="book-6" href="https://drive.google.com/file/d/1flPTnO-T6lXO-mbx0OFN0zytPoxXCRWi/view" target="_blank" rel="noopener"><span>الصف السادس · <bdi lang="en">Top Goal 3</bdi></span></a></nav></details>
 <footer><p><a href="https://t.me/Amer_EduReq?direct">💬 ملاحظات واقتراحات وإبلاغ عن خطأ</a></p><p><a class="support-link" href="#support-choices" data-support-chooser>للمساهمة في دعم المحتوى التعليمي الرقمي</a></p><bdi lang="en">English with teacher Amer Alhelali</bdi></footer>
 </div>
 
@@ -141,10 +160,7 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 // ===== الإعدادات =====
 
 
-var T={clip:["▶️ شرح","شاهد الشرح ←","#2f80ed"],gift:["💡 تحدّي","جرّب التحدّي ←","#9b51e0"],essay:["🖋️ خواطر تربوية","اقرأ ←","#0f8b8d"],lesson:["📖 درس","ابدأ الدرس ←","#e0457b"],act:["✏️ نشاط","ابدأ النشاط ←","#f2994a"],rev:["🔄 مراجعة","ابدأ المراجعة ←","#27ae60"]};
-var GN={1:"Top Goal 1 · الرابع",2:"Top Goal 2 · الخامس",3:"Top Goal 3 · السادس"};
-var R=({{ $rows }}).map(r=>[r.kind,r.grade,r.title,r.description,r.url]);
-var F=[["all","الكل"],["1","الرابع"],["2","الخامس"],["3","السادس"],["gift","💡 موهبة وإثراء"],["essay","🖋️ خواطر تربوية"]];
+const libraryResources = {{ $rows }};
 var LV=[[0,"🌱 مستكشف جديد"],[3,"🔍 مستكشف"],[8,"🏅 بطل الإنجليزية"],[15,"👑 نجم الإنجليزية"]];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var done=[];try{done=JSON.parse(localStorage.getItem("ewa_done")||"[]")}catch(e){}
@@ -154,21 +170,12 @@ function prog(){var n=done.length,l=LV[0],nx=null;LV.forEach(function(v){if(n>=v
  document.getElementById("stars").textContent="⭐ "+n;document.getElementById("lvl").textContent=l[1];
  document.getElementById("bar").style.width=(nx?Math.round((n-l[0])/(nx[0]-l[0])*100):100)+"%";
  document.getElementById("nxt").textContent=nx?"باقي "+(nx[0]-n)+" نجوم لتصل إلى «"+nx[1].replace(/^\S+\s/,"")+"»":"أنت في القمة! 🎊"}
-var cur="all",q=new URLSearchParams(location.search);
-cur=q.get("grade")||q.get("g")||q.get("section")||q.get("s")||"all";
-if(["4","5","6"].includes(cur))cur=String(Number(cur)-3);
-if(cur==="gifted")cur="gift";if(cur==="essays")cur="essay";
-function ok(r,f){return f==="all"||(f==="gift"||f==="essay"?r[0]===f:(r[0]!=="essay"&&(r[1]==f||r[1]==0)))}
-function draw(){var c=document.getElementById("chips");c.innerHTML="";
- F.forEach(function(f){var b=document.createElement("button");b.className="chip";b.textContent=f[1];b.setAttribute("aria-pressed",String(cur===f[0]));b.onclick=function(){cur=f[0];var url=new URL(location.href);["s","g","grade","section"].forEach(function(key){url.searchParams.delete(key)});url.searchParams.set("s",cur);history.replaceState(null,"",url);draw()};c.appendChild(b)});
- var term=document.getElementById("find").value.trim().toLowerCase().replace(/[٠-٩]/g,n=>"٠١٢٣٤٥٦٧٨٩".indexOf(n));var L=R.filter(function(r){return ok(r,cur)&&(r[2]+" "+r[3]+" "+(GN[r[1]]||"")).toLowerCase().includes(term)});
- document.getElementById("grid").innerHTML=L.length?L.map(function(r){var t=T[r[0]],g=r[1]?GN[r[1]]:"لجميع الصفوف",c=r[0]==="clip";
-  return '<a class="card'+(done.indexOf(r[4])>-1?" done":"")+'" data-s="'+r[4]+'" style="--c:'+t[2]+'" href="'+esc(r[4])+'"><span class="tag">'+t[0]+'</span><h3>'+esc(c?g.split(" ·")[0]+" · "+r[2]:r[2])+'</h3><p>'+esc(c?g+(r[3]?" — "+r[3]:""):r[3])+'</p><span class="cta">'+t[1]+'</span></a>'}).join(""):'<p class="empty" role="status">لا توجد موارد هنا بعد 🌱</p>'}
-document.getElementById("grid").addEventListener("click",function(e){var a=e.target.closest(".card");if(a&&done.indexOf(a.dataset.s)<0){done.push(a.dataset.s);save();confetti()}});
-var gs=R.filter(function(r){return r[0]==="gift"}),d=gs[Math.floor(Date.now()/864e5)%gs.length];
-if(d)document.getElementById("daily").innerHTML='<span class="e">🏆</span><div><small>تحدّي اليوم</small><b>'+esc(d[2])+'</b><span>'+esc(d[3])+'</span></div><a class="go" href="'+esc(d[4])+'">جرّب الآن</a>';
+document.getElementById("grid").addEventListener("click",function(e){var a=e.target.closest("a[data-s]");if(a&&done.indexOf(a.dataset.s)<0){done.push(a.dataset.s);save();prog();confetti()}});
+var activities=libraryResources.filter(r=>r.kind==="gift"),daily=activities[Math.floor(Date.now()/864e5)%activities.length];
+if(daily)document.getElementById("daily").innerHTML='<span class="e">🏆</span><div><b>'+esc(daily.title)+'</b><span>'+esc(daily.description)+'</span></div><a class="go" href="'+esc(daily.url)+'">جرّب الآن</a>';
 var bs=["Hello!","Let's learn!","Great job! ⭐","Ask me! 🦅"],bi=0;setInterval(function(){document.getElementById("bub").textContent=bs[++bi%4]},3000);
-document.getElementById("find").addEventListener("input",draw);draw();prog();
+prog();
 </script>
+<script src="{{ "resource-shelves.js" | relURL }}?v={{ substr (sha256 (readFile "static/resource-shelves.js")) 0 12 }}"></script>
 <script defer src="{{ "azzam/tutor.js" | relURL }}?v=resource-help"></script>
 </body></html>
