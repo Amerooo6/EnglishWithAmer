@@ -6,7 +6,7 @@
   <title>{{ .Title }} | {{ site.Title }}</title>
   <link rel="icon" href="{{ "amer-book-mark.webp" | relURL }}" type="image/webp">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="{{ "library-ui.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "library-ui.css" | relURL }}?v={{ substr (sha256 (readFile "static/library-ui.css")) 0 12 }}">
   <script defer src="{{ "resource-ui.js" | relURL }}"></script>
 </head>
 <body class="resource-page{{ if eq .Params.kind "مقال تربوي" }} reading-page{{ end }}">
