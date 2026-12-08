@@ -13,7 +13,7 @@
   {{ partial "library-header.html" . }}
   <main class="resource-wrap">{{ block "main" . }}{{ end }}</main>
   <footer class="resource-footer">
-    <a href="https://t.me/Amer_EduReq?direct">ملاحظات واقتراحات وإبلاغ عن خطأ</a>
+    <a href="{{ printf "%s?direct" site.Params.telegram }}">ملاحظات واقتراحات وإبلاغ عن خطأ</a>
     <bdi lang="en">English with teacher Amer Alhelali</bdi>
   </footer>
 </body></html>
