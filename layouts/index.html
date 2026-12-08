@@ -1,5 +1,4 @@
 {{- $rows := slice -}}
-{{- $supportURL := "https://ko-fi.com/englishwithamer" -}}
 {{- $types := dict "درس" "lesson" "موهبة وإثراء" "gift" "مقال تربوي" "essay" "نشاط" "act" "مقطع تعليمي" "clip" "مراجعة" "rev" -}}
 {{- range (where site.RegularPages "Section" "resources").ByDate.Reverse -}}
   {{- $type := index $types .Params.kind | default "lesson" -}}
@@ -127,7 +126,7 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 <div class="grid" id="grid"></div>
 
 <details class="book-sources"><summary>📚 كتب الطالب · Top Goal</summary><nav class="tiles" aria-label="مصادر المقررات"><a class="tile" id="book-4" href="https://drive.google.com/file/d/18md3uRRSQEQj6OQELYqv0wkVx2g9VOuf/view" target="_blank" rel="noopener"><span>الصف الرابع · <bdi lang="en">Top Goal 1</bdi></span></a><a class="tile" id="book-5" href="https://drive.google.com/file/d/1RcsYi_wmxe4FjJfsE7GxJHLef7u_YQdY/view" target="_blank" rel="noopener"><span>الصف الخامس · <bdi lang="en">Top Goal 2</bdi></span></a><a class="tile" id="book-6" href="https://drive.google.com/file/d/1flPTnO-T6lXO-mbx0OFN0zytPoxXCRWi/view" target="_blank" rel="noopener"><span>الصف السادس · <bdi lang="en">Top Goal 3</bdi></span></a></nav></details>
-<footer><p><a href="https://t.me/Amer_EduReq?direct">💬 ملاحظات واقتراحات وإبلاغ عن خطأ</a></p><p><a class="support-link" href="{{ $supportURL }}" target="_blank" rel="noopener noreferrer">للمساهمة في دعم المحتوى التعليمي الرقمي</a></p><bdi lang="en">English with teacher Amer Alhelali</bdi></footer>
+<footer><p><a href="https://t.me/Amer_EduReq?direct">💬 ملاحظات واقتراحات وإبلاغ عن خطأ</a></p><p><a class="support-link" href="#support-choices" data-support-chooser>للمساهمة في دعم المحتوى التعليمي الرقمي</a></p><bdi lang="en">English with teacher Amer Alhelali</bdi></footer>
 </div>
 
 <dialog id="reader" aria-labelledby="reader-title"><header><strong id="reader-title">كتاب الطالب</strong><button type="button" id="reader-close">إغلاق الكتاب</button></header><p id="reader-page"></p><p><a id="reader-external" target="_blank" rel="noopener">فتح الكتاب في Google Drive ↗</a></p><div id="reader-frame"></div></dialog>
