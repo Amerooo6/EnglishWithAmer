@@ -1,27 +1,169 @@
-{{ define "main" }}
-<section class="shelf"><h1>اختر صفّك</h1>
-<nav class="books" aria-label="اختر مقررك">{{ range $i, $grade := slice "الرابع" "الخامس" "السادس" }}<a class="book" href="?grade={{ add $i 4 }}#catalog"><strong>الصف {{ $grade }}</strong><bdi lang="en">Top Goal <b>{{ add $i 1 }}</b></bdi></a>{{ end }}</nav>
-<nav class="paths" aria-label="أقسام المكتبة"><a href="?section=gifted#catalog">💡 موهبة وإثراء</a><a href="?section=essays#catalog">🖋 خواطر تربوية للأهل</a><a href="{{ site.Home.RelPermalink }}#catalog">كل الموارد</a></nav></section>
-<section id="catalog">
-  <h2 id="catalog-heading">فهرس الموارد</h2>
-  <div class="filters" hidden>
-    <label>ابحث في المكتبة<input type="search" id="search" placeholder="اكتب رقم الصفحة أو اسم الدرس"></label>
-    <label>الصف<select id="grade"><option value="">كل الصفوف</option><option value="4">الرابع</option><option value="5">الخامس</option><option value="6">السادس</option><option value="all">مشترك</option></select></label>
-    <label>نوع المورد<select id="kind"><option value="">كل الأنواع</option>{{ range slice "درس" "مقطع تعليمي" "نشاط" "مراجعة" "موهبة وإثراء" "الخواطر التربوية" }}<option>{{ . }}</option>{{ end }}</select></label>
-  </div>
-  <p id="result" role="status"></p>
-  <div class="cards">
-    {{ range (where site.RegularPages "Section" "resources").ByDate.Reverse }}
-    {{ $kind := cond (eq .Params.kind "مقال تربوي") "الخواطر التربوية" .Params.kind }}
-    {{ $icons := dict "درس" "📖" "مقطع تعليمي" "▶️" "نشاط" "✏️" "مراجعة" "🔄" "موهبة وإثراء" "💡" "الخواطر التربوية" "🖋️" }}
-    <article data-grade="{{ .Params.grade }}" data-kind="{{ $kind }}">
-      <p class="meta"><span aria-hidden="true">{{ index $icons $kind | default "📄" }}</span> {{ $kind }}{{ with .Params.book }} · <bdi>{{ . }}</bdi>{{ end }}{{ with .Params.pages }} · ص {{ . }}{{ end }}</p>
-      <h3><a href="{{ .RelPermalink }}"><bdi>{{ .Title }}</bdi></a></h3>
-      {{ if eq $kind "الخواطر التربوية" }}<p>{{ .Plain | truncate 100 }}</p>{{ else }}<p>{{ .Description }}</p>{{ end }}
-{{ if eq $kind "مقطع تعليمي" }}<a class="action-link" href="{{ .RelPermalink }}">شاهد الشرح ←</a>{{ else if eq $kind "موهبة وإثراء" }}<a class="action-link" href="{{ .RelPermalink }}">جرّب التحدّي ←</a>{{ end }}
-    </article>
-    {{ end }}
-  </div>
+{{- $rows := slice -}}
+{{- $types := dict "درس" "lesson" "موهبة وإثراء" "gift" "مقال تربوي" "essay" "نشاط" "act" "مقطع تعليمي" "clip" "مراجعة" "rev" -}}
+{{- range (where site.RegularPages "Section" "resources").ByDate.Reverse -}}
+  {{- $type := index $types .Params.kind | default "lesson" -}}
+  {{- $grade := index (dict "4" 1 "5" 2 "6" 3) (string .Params.grade) | default 0 -}}
+  {{- $title := .Title -}}
+  {{- if and (eq $type "clip") .Params.pages -}}{{- $title = printf "صفحة %v" .Params.pages -}}{{- end -}}
+  {{- $rows = $rows | append (dict "kind" $type "grade" $grade "title" $title "description" .Description "url" .RelPermalink) -}}
+{{- end -}}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مكتبة عامر الهلالي التعليمية</title>
+<meta name="claude:search" content="Playful Arabic homepage for an English-learning library for elementary grades 4 to 6 (Top Goal). An owl mascot, star rewards and badges, confetti, a daily challenge, colorful grade cards, filters, and a lessons-only chat helper for students.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#1f2a44;--mute:#5d6785;--line:#f0e2c8;--sh:0 6px 0 rgba(31,42,68,.1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151a2b;--card:#212842;--ink:#f4f1ea;--mute:#aab3d0;--line:#2f3860;--sh:0 6px 0 rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151a2b;--card:#212842;--ink:#f4f1ea;--mute:#aab3d0;--line:#2f3860;--sh:0 6px 0 rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",Tahoma,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}.wrap{max-width:1040px;margin:auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0}
+.brand{font-weight:900}.brand span{color:#2f80ed}
+.pill{background:#ffd23f;color:#3a2c00;font-weight:800;padding:6px 14px;border-radius:99px;font-size:.9rem;white-space:nowrap}
+.tg{background:#2f80ed;color:#fff;padding:6px 14px;border-radius:99px;font-weight:700;font-size:.9rem}
+.hero{background:linear-gradient(160deg,#4facfe,#7b5cf0 70%,#c158dc);color:#fff;border-radius:30px;padding:24px 20px;position:relative;overflow:hidden;box-shadow:var(--sh);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hero .txt{flex:1;min-width:230px;position:relative;z-index:1}
+.hero h1{margin:0 0 6px;font-size:clamp(1.6rem,5vw,2.4rem);font-weight:900;line-height:1.35}
+.hero p{margin:0 0 14px}
+.btn{display:inline-block;background:#ffd23f;color:#3a2c00;font-weight:900;padding:12px 26px;border-radius:99px;box-shadow:0 5px 0 #c9a100;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c9a100}
+.owl{width:150px;flex:none;position:relative;z-index:1;animation:bob 3s ease-in-out infinite}
+.bubble{position:absolute;top:-6px;inset-inline-end:100%;background:#fff;color:#1f2a44;font-weight:800;padding:6px 12px;border-radius:16px;font-size:.85rem;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.eye{transform-origin:center;transform-box:fill-box;animation:blink 4s infinite}
+.fl{position:absolute;font-weight:900;font-size:2.2rem;opacity:.25;animation:bob 5s ease-in-out infinite;direction:ltr}
+@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+h2{font-size:1.3rem;font-weight:900;margin:30px 0 12px}
+.grades{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grade{display:block;border-radius:26px;padding:18px 20px;color:#fff;box-shadow:var(--sh);transition:transform .2s;position:relative;overflow:hidden;min-height:150px}
+.grade:hover,.grade:focus-visible{transform:translateY(-6px) rotate(-1.5deg)}
+.grade .em{font-size:2.6rem;display:block}.grade .n{position:absolute;inset-inline-end:10px;top:-18px;font-size:7rem;font-weight:900;opacity:.18}
+.grade b{display:block;font-size:1.4rem;font-weight:900}.grade small{font-weight:600}
+.grade i{display:inline-block;margin-top:8px;background:rgba(255,255,255,.28);padding:4px 16px;border-radius:99px;font-style:normal;font-weight:800}
+.g1{background:linear-gradient(135deg,#2f80ed,#56ccf2)}.g2{background:linear-gradient(135deg,#27ae60,#6fcf97)}.g3{background:linear-gradient(135deg,#f2994a,#f2c94c)}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tile{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:var(--sh);transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}.tile .e{font-size:2rem}.tile b{display:block}.tile small{color:var(--mute)}
+.daily{background:var(--card);border:3px dashed #9b51e0;border-radius:24px;padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.daily .e{font-size:2.6rem}.daily div{flex:1;min-width:200px}.daily small{color:#9b51e0;font-weight:800}.daily b{display:block;font-size:1.15rem}
+.daily .go{background:#9b51e0;color:#fff;padding:10px 22px;border-radius:99px;font-weight:800}
+.prog{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px;box-shadow:var(--sh)}
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#f2994a);border-radius:99px;transition:width .6s}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.chip{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:8px 18px;border-radius:99px;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--mute);font-size:.9rem;margin:0 0 10px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border-radius:20px;border:2px solid var(--line);border-top:8px solid var(--c);padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;transition:transform .2s;box-shadow:var(--sh);position:relative}
+.card:hover,.card:focus-visible{transform:translateY(-4px) rotate(-.6deg)}
+.tag{align-self:flex-start;background:var(--c);color:#fff;font-size:.78rem;font-weight:800;padding:2px 12px;border-radius:99px}
+.card h3{margin:2px 0 0;font-size:1.05rem;font-weight:800}.card p{margin:0;color:var(--mute);font-size:.9rem}
+.card .cta{margin-top:auto;padding-top:8px;font-weight:800;color:var(--c)}
+.done::after{content:"✅";position:absolute;top:8px;inset-inline-start:10px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px}
+footer{text-align:center;color:var(--mute);margin:40px 0 90px;font-size:.9rem}footer a{color:#2f80ed;font-weight:700}
+.cf{position:fixed;top:-20px;font-size:1.4rem;pointer-events:none;z-index:99;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(540deg);opacity:.2}}
+#fab{position:fixed;inset-inline-start:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;background:#7b5cf0;color:#fff;border:0;border-radius:99px;font:inherit;font-weight:800;padding:12px 18px;box-shadow:0 5px 0 #4b32b8;cursor:pointer}
+#bot{position:fixed;inset-inline-start:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 24px));max-height:70vh;background:var(--card);border:3px solid #7b5cf0;border-radius:24px;display:none;flex-direction:column;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden}
+#bot.on{display:flex}
+#bot header{background:#7b5cf0;color:#fff;padding:10px 14px;font-weight:800}#bot header button{background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:160px}
+.m{padding:8px 12px;border-radius:16px;max-width:88%;white-space:pre-wrap}.m.b{background:var(--line);align-self:flex-start}.m.u{background:#2f80ed;color:#fff;align-self:flex-end}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}.qs button{border:2px solid #7b5cf0;background:none;color:var(--ink);border-radius:99px;font:inherit;font-size:.82rem;font-weight:700;padding:4px 12px;cursor:pointer}
+#f{display:flex;gap:6px;padding:8px;border-top:2px solid var(--line)}#f input{flex:1;min-width:0;border:2px solid var(--line);border-radius:99px;padding:8px 14px;font:inherit;background:var(--bg);color:var(--ink)}
+#f button{background:#7b5cf0;color:#fff;border:0;border-radius:99px;font:inherit;font-weight:800;padding:0 16px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#find{display:block;width:100%;padding:.7rem 1rem;margin:.4rem 0 1rem;border-radius:1rem;border:2px solid var(--line);color:var(--ink);background:var(--card);font:inherit}
+@media(max-width:600px){.hero{padding:16px;gap:8px}.owl{width:76px}.bubble,.fl{display:none}.grades{grid-template-columns:1fr}.grade{padding:12px 18px}.grade .em{float:left;font-size:2rem}.grade i{margin-top:2px}.daily div{min-width:0}.grid{grid-template-columns:1fr}#bot{max-height:72dvh}}
+#f[hidden]{display:none}.qs{max-height:23dvh;overflow-y:auto}.qs button{min-height:44px}.m a{text-decoration:underline}.m[lang=en]{text-align:left}.book-sources{margin-block:1.6rem}.book-sources summary{cursor:pointer;font-weight:800;padding:.7rem}.book-sources nav{margin-top:.5rem}#msgs{min-height:5rem}.m{flex:none}#bot{max-height:min(37rem,76dvh)}
+footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:.2em}</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="#">مكتبة <span>عامر الهلالي</span> التعليمية</a><span class="pill" id="stars">⭐ 0</span><a class="tg" href="https://t.me/Amer_EduReq">تيليجرام</a></header>
+
+<section class="hero">
+<span class="fl" style="top:8px;inset-inline-start:30%" aria-hidden="true">ABC</span><span class="fl" style="bottom:6px;inset-inline-start:8%;animation-delay:1s" aria-hidden="true">Hello!</span><span class="fl" style="top:50%;inset-inline-start:2%;animation-delay:2s" aria-hidden="true">123</span>
+<div class="txt"><h1>مرحبًا يا بطل! 👋<br>هيّا نتعلّم الإنجليزية بمتعة</h1><p>شروحات قصيرة وتحدّيات ممتعة. افتح الدروس واجمع النجوم ⭐ لتصبح نجم الإنجليزية!</p><a class="btn" href="#grades">اختر صفّك ←</a></div>
+<div class="owl"><span class="bubble" id="bub">Hello!</span>
+<svg viewBox="0 0 150 160" role="img" aria-label="عزّام الصقر"><path fill="#785032" d="M26 146q9-18 13-53Q42 31 83 20q26-7 44 12l-12 8q12 9 12 25l-13 16-3 44 11 26-41-8-31 5z"/><path fill="#f3e0b3" d="M73 53q24-15 47-4l-9 25-7 48-22 15-16-34z"/><path fill="#382e30" d="m80 49 43-7-11 13-10 28-11-6 3-20z"/><circle cx="105" cy="50" r="6" fill="#f9bc45"/><circle cx="106" cy="50" r="3"/><path fill="#eab245" d="m119 54 17 8-3 17-7-9-15-5z"/><path fill="#533e34" d="M30 141q7-57 44-77 0 49-24 69l8-25z"/><path fill="none" stroke="#98724b" stroke-width="4" stroke-linecap="round" d="m82 99 4 5 4-6m4 17 4 4 3-6"/></svg></div>
 </section>
-<script src="{{ "catalog.js" | relURL }}?v=2" defer></script>
-{{ end }}
+
+<h2 id="grades">📚 اختر صفّك</h2>
+<div class="grades">
+<a class="grade g1" href="?grade=1#catalog"><span class="n">1</span><span class="em">🧭</span><b>الصف الرابع</b><small>Top Goal 1</small><br><i id="n1"></i></a>
+<a class="grade g2" href="?grade=2#catalog"><span class="n">2</span><span class="em">🎒</span><b>الصف الخامس</b><small>Top Goal 2</small><br><i id="n2"></i></a>
+<a class="grade g3" href="?grade=3#catalog"><span class="n">3</span><span class="em">🚀</span><b>الصف السادس</b><small>Top Goal 3</small><br><i id="n3"></i></a>
+</div>
+
+<h2>🏆 رحلتك</h2>
+<div class="prog"><b id="lvl"></b><div class="bar"><i id="bar" style="width:0"></i></div><small id="nxt"></small></div>
+
+<h2>🌟 تحدّي اليوم</h2><div class="daily" id="daily"></div>
+
+<h2>🧭 استكشف أكثر</h2>
+<div class="tiles">
+<a class="tile" href="?s=gift#catalog"><span class="e">💡</span><span><b>موهبة وإثراء</b><small>تحدّيات تفكير للمبدعين</small></span></a>
+<a class="tile" href="?s=essay#catalog"><span class="e">🖋️</span><span><b>خواطر تربوية</b><small>لأولياء الأمور</small></span></a>
+<a class="tile" href="?s=all#catalog"><span class="e">🗂️</span><span><b>كل الموارد</b><small>تصفّح الفهرس كاملًا</small></span></a>
+</div>
+
+<h2 id="catalog">🔎 فهرس الموارد</h2>
+<label for="find">ابحث باسم الدرس أو رقم الصفحة</label><input type="search" id="find" dir="auto">
+<div class="chips" id="chips" role="group" aria-label="تصفية الموارد"></div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+
+<details class="book-sources"><summary>📚 كتب الطالب · Top Goal</summary><nav class="tiles" aria-label="مصادر المقررات"><a class="tile" id="book-4" href="https://taqweem.app/book/top-goal-1-رابع-ابتدائي-ف1/" target="_blank" rel="noopener"><span>الصف الرابع · <bdi lang="en">Top Goal 1</bdi></span></a><a class="tile" id="book-5" href="https://taqweem.app/book/top-goal-2-خامس-ابتدائي-ف1/" target="_blank" rel="noopener"><span>الصف الخامس · <bdi lang="en">Top Goal 2</bdi></span></a><a class="tile" id="book-6" href="https://taqweem.app/book/top-goal-3-سادس-ابتدائي-ف1/" target="_blank" rel="noopener"><span>الصف السادس · <bdi lang="en">Top Goal 3</bdi></span></a></nav></details>
+<footer><p><a href="https://t.me/Amer_EduReq?direct">💬 ملاحظات واقتراحات وإبلاغ عن خطأ</a></p><p><a class="support-link" href="https://ko-fi.com/englishwithamer" target="_blank" rel="noopener noreferrer">للأهل · دعم المحتوى التعليمي عبر <bdi lang="en">Ko-fi</bdi></a></p>عامر إبراهيم الهلالي · English with teacher Amer Alhelali</footer>
+</div>
+
+<button id="fab" aria-expanded="false">🦅 اسأل عزّام</button>
+<div id="bot" role="dialog" aria-label="مساعد الدروس">
+<header style="display:flex;justify-content:space-between;align-items:center"><span>🦅 مساعد الدروس</span><button id="x" aria-label="إغلاق">✕</button></header>
+<div id="msgs" aria-live="polite"></div><div class="qs" id="qs"></div>
+<form id="f" onsubmit="return false"><input id="q" maxlength="200" placeholder="اكتب سؤالك عن الدرس…" autocomplete="off"><button id="send">إرسال</button></form>
+</div>
+
+<script>
+// ===== الإعدادات =====
+
+
+var T={clip:["▶️ شرح","شاهد الشرح ←","#2f80ed"],gift:["💡 تحدّي","جرّب التحدّي ←","#9b51e0"],essay:["🖋️ للأولياء","اقرأ ←","#0f8b8d"],lesson:["📖 درس","ابدأ الدرس ←","#e0457b"],act:["✏️ نشاط","ابدأ النشاط ←","#f2994a"],rev:["🔄 مراجعة","ابدأ المراجعة ←","#27ae60"]};
+var GN={1:"Top Goal 1 · الرابع",2:"Top Goal 2 · الخامس",3:"Top Goal 3 · السادس"};
+var R=({{ $rows }}).map(r=>[r.kind,r.grade,r.title,r.description,r.url]);
+var F=[["all","الكل"],["1","الرابع"],["2","الخامس"],["3","السادس"],["gift","💡 موهبة وإثراء"],["essay","🖋️ للأولياء"]];
+var LV=[[0,"🌱 مستكشف جديد"],[3,"🔍 مستكشف"],[8,"🏅 بطل الإنجليزية"],[15,"👑 نجم الإنجليزية"]];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var done=[];try{done=JSON.parse(localStorage.getItem("ewa_done")||"[]")}catch(e){}
+function save(){try{localStorage.setItem("ewa_done",JSON.stringify(done))}catch(e){}}
+function confetti(){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;var e=["⭐","🎉","✨","🎈","🌟"];for(var i=0;i<22;i++){var s=document.createElement("span");s.className="cf";s.textContent=e[i%5];s.style.insetInlineStart=Math.random()*100+"%";s.style.setProperty("--x",(Math.random()*120-60)+"px");s.style.animationDelay=Math.random()*.4+"s";document.body.appendChild(s);setTimeout(function(n){n.remove()}.bind(null,s),2200)}}
+function prog(){var n=done.length,l=LV[0],nx=null;LV.forEach(function(v){if(n>=v[0])l=v});nx=LV.filter(function(v){return v[0]>n})[0];
+ document.getElementById("stars").textContent="⭐ "+n;document.getElementById("lvl").textContent=l[1];
+ document.getElementById("bar").style.width=(nx?Math.round((n-l[0])/(nx[0]-l[0])*100):100)+"%";
+ document.getElementById("nxt").textContent=nx?"باقي "+(nx[0]-n)+" نجوم لتصل إلى «"+nx[1].replace(/^\S+\s/,"")+"»":"أنت في القمة! 🎊"}
+var cur="all",q=new URLSearchParams(location.search);
+cur=q.get("grade")||q.get("g")||q.get("section")||q.get("s")||"all";
+if(["4","5","6"].includes(cur))cur=String(Number(cur)-3);
+if(cur==="gifted")cur="gift";if(cur==="essays")cur="essay";
+function ok(r,f){return f==="all"||(f==="gift"||f==="essay"?r[0]===f:(r[0]!=="essay"&&(r[1]==f||r[1]==0)))}
+function draw(){var c=document.getElementById("chips");c.innerHTML="";
+ F.forEach(function(f){var b=document.createElement("button");b.className="chip";b.textContent=f[1];b.setAttribute("aria-pressed",String(cur===f[0]));b.onclick=function(){cur=f[0];draw()};c.appendChild(b)});
+ var term=document.getElementById("find").value.trim().toLowerCase().replace(/[٠-٩]/g,n=>"٠١٢٣٤٥٦٧٨٩".indexOf(n));var L=R.filter(function(r){return ok(r,cur)&&(r[2]+" "+r[3]+" "+(GN[r[1]]||"")).toLowerCase().includes(term)});document.getElementById("count").textContent="عرض "+L.length+" مورد";
+ document.getElementById("grid").innerHTML=L.length?L.map(function(r){var t=T[r[0]],g=r[1]?GN[r[1]]:"لجميع الصفوف",c=r[0]==="clip";
+  return '<a class="card'+(done.indexOf(r[4])>-1?" done":"")+'" data-s="'+r[4]+'" style="--c:'+t[2]+'" href="'+esc(r[4])+'"><span class="tag">'+t[0]+'</span><h3>'+esc(c?g.split(" ·")[0]+" · "+r[2]:r[2])+'</h3><p>'+esc(c?g+(r[3]?" — "+r[3]:""):r[3])+'</p><span class="cta">'+t[1]+'</span></a>'}).join(""):'<p class="empty">لا توجد موارد هنا بعد 🌱</p>'}
+document.getElementById("grid").addEventListener("click",function(e){var a=e.target.closest(".card");if(a&&done.indexOf(a.dataset.s)<0){done.push(a.dataset.s);save();confetti()}});
+[1,2,3].forEach(function(g){document.getElementById("n"+g).textContent="Let's go! · "+R.filter(function(r){return r[1]==g&&r[0]!=="essay"}).length+" موردًا"});
+var gs=R.filter(function(r){return r[0]==="gift"}),d=gs[Math.floor(Date.now()/864e5)%gs.length];
+if(d)document.getElementById("daily").innerHTML='<span class="e">🏆</span><div><small>تحدّي اليوم</small><b>'+esc(d[2])+'</b><span>'+esc(d[3])+'</span></div><a class="go" href="'+esc(d[4])+'">جرّب الآن</a>';
+var bs=["Hello!","Let's learn!","Great job! ⭐","Ask me! 🦅"],bi=0;setInterval(function(){document.getElementById("bub").textContent=bs[++bi%4]},3000);
+document.getElementById("find").addEventListener("input",draw);draw();prog();
+</script>
+<script defer src="{{ "azzam/tutor.js" | relURL }}"></script>
+</body></html>
