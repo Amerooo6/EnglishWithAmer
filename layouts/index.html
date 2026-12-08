@@ -88,7 +88,7 @@ footer{text-align:center;color:var(--mute);margin:40px 0 90px;font-size:.9rem}fo
 footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:.2em}#reader{width:min(64rem,96vw);max-width:96vw;padding:.75rem;border:0;border-radius:1rem;color:inherit}#reader::backdrop{background:#16283dd9}#reader header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}#reader header>*{margin:.25rem}#reader iframe{width:100%;height:68vh;height:68dvh;border:0}#reader button{font:inherit;cursor:pointer;padding:.55rem .8rem}
 </style>
 <link rel="icon" type="image/webp" href="{{ "amer-book-mark.webp" | relURL }}">
-<link rel="stylesheet" href="{{ "library-ui.css" | relURL }}">
+<link rel="stylesheet" href="{{ "library-ui.css" | relURL }}?v={{ substr (sha256 (readFile "static/library-ui.css")) 0 12 }}">
 </head>
 <body>
 <div class="wrap">
