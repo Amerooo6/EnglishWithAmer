@@ -90,11 +90,15 @@
 .resource-exit{justify-content:space-between;flex-wrap:wrap}
 .resource-exit .ask-azzam{padding-inline:.8rem;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
 
-/* Reserve the heart's place in the masthead while it stays within reach on scroll. */
+/* Keep the header layout stable while the heart follows progress down the page. */
 .support-slot { flex: 0 0 44px; width: 44px; height: 44px; }
 .support-dock {
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 15px);
+  --support-start: calc(env(safe-area-inset-top, 0px) + 15px);
+  --support-end: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  --support-viewport: 100vh;
+  top: var(--support-start);
+  transform: translateY(calc(var(--support-progress, 0) * max(0px, var(--support-viewport) - var(--support-start) - var(--support-end) - 44px)));
   inset-inline-end: max(12px, env(safe-area-inset-left, 0px), calc((100% - 63rem) / 2));
   z-index: 45;
   color: var(--ink, #202b46);
@@ -121,7 +125,7 @@
   inset-inline-end: 0;
   top: calc(100% + .35rem);
   width: min(17rem, calc(100vw - 2rem));
-  max-height: calc(100dvh - 5rem - env(safe-area-inset-top, 0px));
+  max-height: var(--menu-space, calc(var(--support-viewport) - 5rem));
   overflow-y: auto;
   padding: .85rem;
   border: 1px solid var(--line, #e8dfcc);
@@ -144,4 +148,6 @@
   font-weight: 700;
 }
 .support-choices small { display: block; margin: .1rem .3rem; color: var(--mute, #56617b); font-size: .8rem; }
-@media(max-width:37.5rem){.support-dock{top:calc(env(safe-area-inset-top, 0px) + 8px)}}
+@supports (height: 100dvh) { .support-dock { --support-viewport: 100dvh; } }
+@media(max-width:37.5rem){.support-dock{--support-start:calc(env(safe-area-inset-top, 0px) + 8px)}}
+.support-dock.opens-up .support-choices { top: auto; bottom: calc(100% + .35rem); }
