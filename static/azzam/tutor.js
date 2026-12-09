@@ -336,7 +336,8 @@
     const pageNumber = page ? Number(page[1]) : null;
     const pool = lessons.filter(r=>r[0]===grade && (!page || r[1]===Number(page[1])));
     const requestsExamples = /(?:^| )(?:قائمة|قايمه|قائمه|امثلة|امثله|جدول|list|examples)(?: |$)/.test(cleaned);
-    const asksAboutVerbTypes = pastVerbTerms.some(term => t.includes(' '+term+' '));
+    const verbQuery = t.replace(/ (?:و|ب|وب)(الافعال|الفعل|غير) /g, ' $1 ');
+    const asksAboutVerbTypes = pastVerbTerms.some(term => verbQuery.includes(' '+term+' '));
     if (asksAboutVerbTypes || requestsExamples && current?.[2] === 'أفعال الماضي') {
       const lesson = pool.find(row => row[2] === 'أفعال الماضي');
       if (lesson) return requestsExamples ? showPastVerbExamples(lesson) : explain(lesson);
