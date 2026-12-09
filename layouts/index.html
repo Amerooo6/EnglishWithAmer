@@ -1,5 +1,5 @@
 {{- $rows := slice -}}
-{{- $types := dict "درس" "lesson" "موهبة وإثراء" "gift" "مقال تربوي" "essay" "نشاط" "act" "مقطع تعليمي" "clip" "مراجعة" "rev" -}}
+{{- $types := dict "درس" "lesson" "موهبة وإثراء" "gift" "مقال تربوي" "essay" "نشاط" "act" "مقطع تعليمي" "clip" "مراجعة" "rev" "اختبار قصير" "quiz" -}}
 {{- range (where site.RegularPages "Section" "resources").ByDate.Reverse -}}
   {{- $type := index $types .Params.kind | default "lesson" -}}
   {{- $grade := index (dict "4" 1 "5" 2 "6" 3) (string .Params.grade) | default 0 -}}
@@ -7,7 +7,7 @@
   {{- if and (eq $type "clip") .Params.pages -}}{{- $title = printf "صفحة %v" .Params.pages -}}{{- end -}}
   {{- $description := .Description -}}
   {{- if and (eq $type "essay") (not $description) -}}{{- $description = .Plain | truncate 95 -}}{{- end -}}
-  {{- $rows = $rows | append (dict "kind" $type "grade" $grade "title" $title "description" $description "url" .RelPermalink) -}}
+  {{- $rows = $rows | append (dict "kind" $type "grade" $grade "unit" .Params.unit "title" $title "description" $description "url" .RelPermalink) -}}
 {{- end -}}
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
