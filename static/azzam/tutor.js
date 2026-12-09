@@ -165,9 +165,20 @@
         ? 'لماذا نقول Did you go?' : 'استكشف: '+related[2], () => explain(related)]]
       : [];
     const examples = row[0] === 4 && row[1] === 48 && row[2] === 'أفعال الماضي'
-      ? [['أمثلة من الكتاب', () => showPastVerbExamples(row)]] : [];
-    say('هل تجرّب سؤالًا على هذه الفكرة؟ يمكنك أيضًا كتابة سؤال متابعة.');
-    options([['جرّبني',quiz], ...examples, ...explore, ...videoActions(row[1]), ['تصفّح الكتاب',()=>openBook(row[1])], ['أعد الشرح',()=>explain(row,true)], ['سؤال جديد',newQuestion]], true);
+      ? [['أمثلة أكثر', () => showExtraPastExamples(row)], ['قائمة أفعال دروسي مع الصفحات', () => showPastVerbExamples(row)]] : [];
+    say(examples.length ? 'هل ترغب في أمثلة أكثر، أو قائمة بالأفعال من دروسك مع أرقام الصفحات؟'
+      : 'هل تجرّب سؤالًا على هذه الفكرة؟ يمكنك أيضًا كتابة سؤال متابعة.');
+    options([...examples, ['جرّبني',quiz], ...explore, ...videoActions(row[1]), ['تصفّح الكتاب',()=>openBook(row[1])], ['أعد الشرح',()=>explain(row,true)], ['سؤال جديد',newQuestion]], true);
+  }
+
+  function showExtraPastExamples(row) {
+    current = row;
+    say('أمثلة تدريبية إضافية');
+    say('منتظم');
+    say('Yesterday, I cleaned my room. (clean → cleaned)','b','en');
+    say('غير منتظم');
+    say('Yesterday, I ate lunch at home. (eat → ate)','b','en');
+    options([['قائمة أفعال دروسي مع الصفحات', () => showPastVerbExamples(row)], ['جرّبني',quiz], ...bookActions(row[1])], true);
   }
 
   function showPastVerbExamples(row) {
