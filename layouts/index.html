@@ -1,8 +1,14 @@
 {{- $rows := slice -}}
+{{- $practice := slice -}}
 {{- $types := dict "درس" "lesson" "موهبة وإثراء" "gift" "مقال تربوي" "essay" "نشاط" "act" "مقطع تعليمي" "clip" "مراجعة" "rev" "اختبار قصير" "quiz" -}}
 {{- range (where site.RegularPages "Section" "resources").ByDate.Reverse -}}
   {{- $type := index $types .Params.kind | default "lesson" -}}
   {{- $grade := index (dict "4" 1 "5" 2 "6" 3) (string .Params.grade) | default 0 -}}
+  {{- if eq $type "quiz" -}}
+    {{- range .Params.questions -}}
+      {{- $practice = $practice | append (merge . (dict "grade" (add $grade 3))) -}}
+    {{- end -}}
+  {{- end -}}
   {{- $title := .Title -}}
   {{- if and (eq $type "clip") .Params.pages -}}{{- $title = printf "صفحة %v" .Params.pages -}}{{- end -}}
   {{- $description := .Description -}}
@@ -125,7 +131,7 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 <svg viewBox="0 0 150 160" role="img" aria-label="عزّام الصقر"><path fill="#785032" d="M26 146q9-18 13-53Q42 31 83 20q26-7 44 12l-12 8q12 9 12 25l-13 16-3 44 11 26-41-8-31 5z"/><path fill="#f3e0b3" d="M73 53q24-15 47-4l-9 25-7 48-22 15-16-34z"/><path fill="#382e30" d="m80 49 43-7-11 13-10 28-11-6 3-20z"/><circle cx="105" cy="50" r="6" fill="#f9bc45"/><circle cx="106" cy="50" r="3"/><path fill="#eab245" d="m119 54 17 8-3 17-7-9-15-5z"/><path fill="#533e34" d="M30 141q7-57 44-77 0 49-24 69l8-25z"/><path fill="none" stroke="#98724b" stroke-width="4" stroke-linecap="round" d="m82 99 4 5 4-6m4 17 4 4 3-6"/></svg></div>
 </section>
 
-<h2 id="grades">📚 اختر صفّك</h2>
+<div class="catalog-head"><h2 id="grades">📚 اختر صفّك</h2><a href="?kind=quiz#catalog" aria-label="Quizzes · اختبارات الوحدات"><span aria-hidden="true">📝&nbsp;</span><bdi lang="en">Quizzes</bdi></a></div>
 <div class="grades">
 <a class="grade g1" href="?grade=1#catalog"><span class="n">1</span><span class="em">🧭</span><b>الصف الرابع</b><small>Top Goal 1</small><br><i lang="en" dir="ltr">Let’s go!</i></a>
 <a class="grade g2" href="?grade=2#catalog"><span class="n">2</span><span class="em">🎒</span><b>الصف الخامس</b><small>Top Goal 2</small><br><i lang="en" dir="ltr">Let’s go!</i></a>
@@ -179,5 +185,7 @@ var bs=["Hello!","Let's learn!","Great job! ⭐","Ask me! 🦅"],bi=0;setInterva
 prog();
 </script>
 <script src="{{ "resource-shelves.js" | relURL }}?v={{ substr (sha256 (readFile "static/resource-shelves.js")) 0 12 }}"></script>
-<script defer src="{{ "azzam/tutor.js" | relURL }}?v={{ substr (sha256 (readFile "static/azzam/tutor.js")) 0 12 }}"></script>
+{{- $practiceData := dict "units" $practice "grades" (transform.Unmarshal (readFile "static/azzam/page-practice.json")) -}}
+{{- $practiceFile := resources.FromString "azzam/lesson-practice.json" ($practiceData | jsonify (dict "noHTMLEscape" true)) | fingerprint -}}
+<script defer data-practice-url="{{ $practiceFile.RelPermalink }}" src="{{ "azzam/tutor.js" | relURL }}?v={{ substr (sha256 (readFile "static/azzam/tutor.js")) 0 12 }}"></script>
 </body></html>
