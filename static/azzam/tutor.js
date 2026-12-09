@@ -164,8 +164,20 @@
       ? [[row[2] === 'أفعال الماضي' && related[2] === 'السؤال بـ Did'
         ? 'لماذا نقول Did you go?' : 'استكشف: '+related[2], () => explain(related)]]
       : [];
+    const examples = row[0] === 4 && row[1] === 48 && row[2] === 'أفعال الماضي'
+      ? [['أمثلة من الكتاب', () => showPastVerbExamples(row)]] : [];
     say('هل تجرّب سؤالًا على هذه الفكرة؟ يمكنك أيضًا كتابة سؤال متابعة.');
-    options([['جرّبني',quiz], ...explore, ...videoActions(row[1]), ['تصفّح الكتاب',()=>openBook(row[1])], ['أعد الشرح',()=>explain(row,true)], ['سؤال جديد',newQuestion]], true);
+    options([['جرّبني',quiz], ...examples, ...explore, ...videoActions(row[1]), ['تصفّح الكتاب',()=>openBook(row[1])], ['أعد الشرح',()=>explain(row,true)], ['سؤال جديد',newQuestion]], true);
+  }
+
+  function showPastVerbExamples(row) {
+    current = row;
+    say('هذه أمثلة من صفحة ٤٨ من Top Goal 1.');
+    say('أفعال منتظمة');
+    say('play → played · watch → watched','b','en');
+    say('فعل غير منتظم');
+    say('go → went','b','en');
+    options([['جرّبني',quiz], ...videoActions(row[1]), ...bookActions(row[1])], true);
   }
 
   function quiz() {
@@ -323,9 +335,11 @@
     const page = cleaned.match(/(?:صفحة|صفحه|الصفحة|الصفحه|ص|page|\bp)\s*(\d{1,3})\b/) || cleaned.match(/^(\d{1,3})$/);
     const pageNumber = page ? Number(page[1]) : null;
     const pool = lessons.filter(r=>r[0]===grade && (!page || r[1]===Number(page[1])));
-    if (pastVerbTerms.some(term => t.includes(' '+term+' '))) {
+    const requestsExamples = /(?:^| )(?:قائمة|قايمه|قائمه|امثلة|امثله|جدول|list|examples)(?: |$)/.test(cleaned);
+    const asksAboutVerbTypes = pastVerbTerms.some(term => t.includes(' '+term+' '));
+    if (asksAboutVerbTypes || requestsExamples && current?.[2] === 'أفعال الماضي') {
       const lesson = pool.find(row => row[2] === 'أفعال الماضي');
-      if (lesson) return explain(lesson);
+      if (lesson) return requestsExamples ? showPastVerbExamples(lesson) : explain(lesson);
     }
     const exactWords = vocabulary.filter(([g,w,meaning])=>g===grade && (!page || pageNumber===52) && (contains(cleaned,w) || contains(cleaned,meaning)));
     if (exactWords.length===1) return explain(wordLesson(exactWords[0]));
