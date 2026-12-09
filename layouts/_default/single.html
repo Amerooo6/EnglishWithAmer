@@ -3,7 +3,7 @@
 {{ $grade := index (dict "4" "الرابع" "5" "الخامس" "6" "السادس") (string .Params.grade) }}
 {{ $essay := eq $kind "مقال تربوي" }}
 {{ $clip := eq $kind "مقطع تعليمي" }}
-{{ $style := index (dict "موهبة وإثراء" "challenge" "مقطع تعليمي" "video" "مقال تربوي" "essay" "مراجعة" "review" "نشاط" "activity") $kind | default "lesson" }}
+{{ $style := index (dict "موهبة وإثراء" "challenge" "مقطع تعليمي" "video" "مقال تربوي" "essay" "مراجعة" "review" "اختبار قصير" "review" "نشاط" "activity") $kind | default "lesson" }}
 {{ $icon := index (dict "challenge" "🧩" "video" "▶" "review" "↻" "lesson" "📖" "activity" "✏️") $style }}
 {{ $section := "الفهرس" }}
 {{ $filter := "s=all" }}
