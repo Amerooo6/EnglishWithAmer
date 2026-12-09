@@ -123,11 +123,30 @@
     return list.map(row => [row[2], () => explain(row)]);
   }
 
+  function lessonSuggestions() {
+    const available = lessons.filter(row => row[0] === grade);
+    const unitFour = available.filter(row => row[1] >= 46 && row[1] <= 57);
+    return [...topics(unitFour.slice(0, 2)), ['كل موضوعات صفّي', () => {
+      say('اختر موضوعًا أو اكتب الكلمة التي تريد فهمها.');
+      options([...topics(available), ...bookActions()], true);
+    }]];
+  }
+
+  function videoActions(page) {
+    if (!page || typeof libraryResources === 'undefined') return [];
+    const match = libraryResources.find(resource => {
+      if (resource.kind !== 'clip' || resource.grade !== grade-3) return false;
+      const range = resource.title.match(/^صفحة (\d+)(?:\s*[–-]\s*(\d+))?$/);
+      return range && page >= Number(range[1]) && page <= Number(range[2] || range[1]);
+    });
+    return match ? [['شاهد مقطع ص ' + page, () => { location.href = match.url; }]] : [];
+  }
+
   function newQuestion() {
     turn++;
     current = null;
-    say('ما سؤالك من Top Goal ' + (grade-3) + '؟ اكتب كلمة أو رقم صفحة، أو اختر درسًا.');
-    options([['تصفّح كتابي',()=>openBook()], ...topics(lessons.filter(r=>r[0]===grade)), ['تغيير الصف',chooseGrade]],true);
+    say('ما الذي لفت انتباهك في Top Goal ' + (grade-3) + '؟ اكتب كلمة بالعربية أو الإنجليزية، أو اختر فكرة لتبدأ.');
+    options([...lessonSuggestions(), ['تصفّح كتابي',()=>openBook()], ['تغيير الصف',chooseGrade]],true);
   }
 
   function explain(row, repeat=false) {
@@ -140,8 +159,13 @@
     link.target = '_blank'; link.rel = 'noopener';
     link.textContent = 'كتاب الطالب · Top Goal '+(grade-3)+' · ص '+row[1];
     item.append(link);
-    say('هل تجرّب سؤالًا على هذه الفكرة؟');
-    options([['جرّبني',quiz],['أعد الشرح',()=>explain(row,true)],['تصفّح الكتاب',()=>openBook(row[1])],['سؤال جديد',newQuestion]]);
+    const related = lessons.find(other => other[0] === grade && other[1] === row[1] && other !== row);
+    const explore = related
+      ? [[row[2] === 'أفعال الماضي' && related[2] === 'السؤال بـ Did'
+        ? 'لماذا نقول Did you go?' : 'استكشف: '+related[2], () => explain(related)]]
+      : [];
+    say('هل تجرّب سؤالًا على هذه الفكرة؟ يمكنك أيضًا كتابة سؤال متابعة.');
+    options([['جرّبني',quiz], ...explore, ...videoActions(row[1]), ['تصفّح الكتاب',()=>openBook(row[1])], ['أعد الشرح',()=>explain(row,true)], ['سؤال جديد',newQuestion]], true);
   }
 
   function quiz() {
@@ -150,7 +174,7 @@
     options(row[8].map((label,index)=>[label,()=>{
       say((index===row[9]?'أحسنت! ':'الإجابة المناسبة هي '+row[8][row[9]]+'. ')+row[10]);
       say('هل تريد الشرح بطريقة أخرى أم لديك سؤال جديد؟');
-      options([['أعد الشرح',()=>explain(row,true)],['سؤال جديد',newQuestion]]);
+      options([['أعد الشرح',()=>explain(row,true)],...videoActions(row[1]),['سؤال جديد',newQuestion]],true);
     }]));
   }
 
@@ -225,7 +249,7 @@
     const lessonChoices = topics(lessons.filter(row=>row[0]===grade && row[1]===page.p));
     const practice = relevant.find(w=>/^[a-z]{3,}$/.test(w) && /[aeiou]/.test(w));
     const check = practice ? [['جرّب تهجئة كلمة',()=>spelling(page,practice)]] : [];
-    options([...lessonChoices,...wordChoices,...check,...bookActions(page.p)],true);
+    options([...lessonChoices,...wordChoices,...check,...videoActions(page.p), ...bookActions(page.p)],true);
   }
   function spelling(page,word) {
     const pos = word.search(/[aeiou]/), missing = word[pos], other = missing==='a'?'o':'a';
@@ -280,8 +304,8 @@
       say('وجدت هذه الصفحات في كتابك. أيّ صفحة تدرس؟');
       options([...choices.map(({page})=>[label(page),()=>showPage(page,query)]),...bookActions()],true);
     } else {
-      say('لم أجد موضعًا مطابقًا في كتاب صفّك. اكتب رقم الصفحة أو الكلمة الإنجليزية كما تظهر في الدرس.');
-      options(bookActions(),true);
+      say('لم أتمكّن من تحديد الدرس من هذه الصياغة. اكتب كلمة من المثال أو رقم الصفحة. ويمكنك بدء الاستكشاف بإحدى أفكار صفّك أدناه.');
+      options([...lessonSuggestions(), ...bookActions()],true);
     }
   }
 
@@ -291,6 +315,9 @@
     if (!query || form.hidden) return;
     input.value = ''; say(query,'u');
     const ticket = ++turn;
+    if (current && /^(ليش|لماذا|ليه|كيف)( (ذلك|كذا|هذا))?$/.test(norm(query))) {
+      return explain(current, true);
+    }
     const cleaned = norm(query).replace(/top goal [123]\b/g,'').trim();
     const t = ' '+cleaned+' ';
     const page = cleaned.match(/(?:صفحة|صفحه|الصفحة|الصفحه|ص|page|\bp)\s*(\d{1,3})\b/) || cleaned.match(/^(\d{1,3})$/);
@@ -300,17 +327,21 @@
       const lesson = pool.find(row => row[2] === 'أفعال الماضي');
       if (lesson) return explain(lesson);
     }
-    const exactWords = vocabulary.filter(([g,w])=>g===grade && (!page || Number(page[1])===52) && t.includes(' '+w+' '));
+    const exactWords = vocabulary.filter(([g,w,meaning])=>g===grade && (!page || pageNumber===52) && (contains(cleaned,w) || contains(cleaned,meaning)));
     if (exactWords.length===1) return explain(wordLesson(exactWords[0]));
     if (exactWords.length>1) {
       say('بأيّ كلمة نبدأ؟');
       return options(topics(exactWords.map(word => wordLesson(word))),true);
     }
-    const matched = pool.filter(row=>[row[2],...row[3].split('|')].some(word=>t.includes(' '+norm(word)+' ')));
+    const ranked = pool.map(row => {
+      const matches = [row[2], ...row[3].split('|')].map(norm).filter(term => t.includes(' '+term+' '));
+      return {row, score: Math.max(0, ...matches.map(term => term.split(' ').length))};
+    }).filter(match => match.score).sort((a,b) => b.score-a.score);
+    const matched = ranked.filter(match => match.score === ranked[0].score).map(match => match.row);
     if (matched.length===1) return explain(matched[0]);
     if (matched.length) {
       say('أي فكرة تقصد؟');
-      return options([...topics(matched),...bookActions(pageNumber)],true);
+      return options([...topics(matched.slice(0, 2)),...bookActions(pageNumber)],true);
     }
     const justPage = /^(?:(?:اشرح|افتح|اعرض)\s*(?:لي\s*)?)?(?:(?:ال)?صفح[ةه]|ص|page|p)?\s*\d{1,3}$/.test(cleaned);
     if (justPage && pool.length===1) return explain(pool[0]);
