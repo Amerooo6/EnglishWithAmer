@@ -177,5 +177,5 @@ var bs=["Hello!","Let's learn!","Great job! ⭐","Ask me! 🦅"],bi=0;setInterva
 prog();
 </script>
 <script src="{{ "resource-shelves.js" | relURL }}?v={{ substr (sha256 (readFile "static/resource-shelves.js")) 0 12 }}"></script>
-<script defer src="{{ "azzam/tutor.js" | relURL }}?v=resource-help"></script>
+<script defer src="{{ "azzam/tutor.js" | relURL }}?v={{ substr (sha256 (readFile "static/azzam/tutor.js")) 0 12 }}"></script>
 </body></html>
