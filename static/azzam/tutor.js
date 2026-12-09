@@ -12,7 +12,7 @@
     [6,77,'التعبير عن الاحتمال','might|may|could|احتمال|الاحتمال','إذا كان حدوث الشيء ممكنًا، استخدم may أو might أو could ثم أصل الفعل.','It might rain this evening.','أنت تتوقع المطر دون جزم. بعد might ضع rain كما هي.','The sky is dark. It might ___.',['rains','rain'],1,'بعد might نستخدم أصل الفعل.'],
     [6,96,'أحداث قريبة بالمضارع التام','present perfect|already|yet|just|ever|المضارع التام','نستخدم have أو has والتصريف الثالث. تعني just أن الفعل حدث للتو، ونستخدم yet في السؤال أو النفي عن شيء ننتظره.','I have just finished my drawing. Have you finished yours yet?','انتهيت قبل لحظات؟ ضع just بين have وfinished.','I have ___ finished. I put my pencil down a second ago.',['just','yet'],0,'قبل لحظات تعني just.'],
     [4,48,'السؤال بـ Did','did|didnt|السؤال في الماضي|النفي في الماضي','في السؤال عن الماضي نبدأ بـ Did ثم الفاعل ثم أصل الفعل. بعد didn’t نستخدم الأصل أيضًا.','Did Sara go? — She didn’t go.','تحمل Did علامة الماضي، لذلك نعود من went إلى go.','Did Ali ___ home?',['went','go'],1,'بعد Did نختار أصل الفعل go.'],
-    [4,48,'أفعال الماضي','past|went|played|الماضي البسيط|ماضي','في جملة الإثبات نضيف غالبًا ed للفعل المنتظم. بعض الأفعال يتغيّر شكلها، مثل go الذي يصبح went.','I played on Monday. I went home early.','تخيّل أن الرحلة انتهت أمس. عند الإخبار عنها نقول went.','Yesterday, we ___ to the park.',['went','go'],0,'الجملة تخبر عن رحلة حدثت أمس، وماضي go هو went.'],
+    [4,48,'أفعال الماضي','past|went|played|الماضي البسيط|ماضي','في جملة الإثبات في الماضي البسيط، نضيف غالبًا -ed للفعل المنتظم، مثل play الذي يصبح played. أمّا الفعل غير المنتظم فله صيغة ماضٍ نتعلّمها، مثل go الذي يصبح went.','I played on Monday. I went home early.','تخيّل أن الرحلة انتهت أمس. عند الإخبار عنها نقول went.','Yesterday, we ___ to the park.',['went','go'],0,'الجملة تخبر عن رحلة حدثت أمس، وماضي go هو went.'],
     [4,52,'كيف حدث الفعل؟','quickly|slowly|quietly|loudly|carefully|ظروف|بسرعة|ببطء|بهدوء','كلمة quickly تعني بسرعة، وslowly تعني ببطء. ونصف الصوت بـ quietly للهدوء أو loudly للصوت المرتفع.','Nora speaks quietly in the library.','تخيّل سلحفاة تمشي. كلمة slowly تصف طريقة مشيها.','The turtle walks ___. 🐢',['quickly','slowly'],1,'نختار slowly لوصف مشية السلحفاة البطيئة.'],
     [4,53,'السبب والنتيجة','because|so|السبب|النتيجة','نضع السبب بعد because، ونضع النتيجة بعد so.','I stayed home because I was tired.','اسأل نفسك: لماذا بقيت في البيت؟ الجواب هو السبب ويأتي بعد because.','I took my coat ___ it was cold.',['because','so'],0,'البرد هو سبب أخذ المعطف.'],
     [4,53,'الربط بين فكرتين','but|and|when|الربط|روابط','تجمع and فكرتين، وتدلّ but على اختلاف بينهما، وتربط when الفعل بوقت حدوثه.','I can swim, but I can’t dive.','لاحظ الفرق بين ما أستطيع فعله وما يصعب عليّ. أستخدم but بينهما.','I like running, ___ my sister prefers walking.',['when','but'],1,'نقارن بين تفضيلين مختلفين فنستخدم but.'],
@@ -238,6 +238,8 @@
       options([['مراجعة الصفحة',()=>showPage(page)],...bookActions(page.p)]);
     }]));
   }
+  const pastVerbTerms = 'الأفعال المنتظمة|الأفعال غير المنتظمة|الفعل المنتظم|الفعل غير المنتظم|غير المنتظمة|الأفعال الشاذة|regular verbs|irregular verbs|regular and irregular verbs'.split('|').map(norm);
+
   function searchTerms(text) {
     const english = text.split(' ').filter(w=>/^[a-z]+$/.test(w) && !ignore.has(w));
     return [...new Set(english)];
@@ -294,6 +296,10 @@
     const page = cleaned.match(/(?:صفحة|صفحه|الصفحة|الصفحه|ص|page|\bp)\s*(\d{1,3})\b/) || cleaned.match(/^(\d{1,3})$/);
     const pageNumber = page ? Number(page[1]) : null;
     const pool = lessons.filter(r=>r[0]===grade && (!page || r[1]===Number(page[1])));
+    if (pastVerbTerms.some(term => t.includes(' '+term+' '))) {
+      const lesson = pool.find(row => row[2] === 'أفعال الماضي');
+      if (lesson) return explain(lesson);
+    }
     const exactWords = vocabulary.filter(([g,w])=>g===grade && (!page || Number(page[1])===52) && t.includes(' '+w+' '));
     if (exactWords.length===1) return explain(wordLesson(exactWords[0]));
     if (exactWords.length>1) {
