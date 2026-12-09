@@ -1,0 +1,138 @@
+"""Exercise the student-facing tutor on Hugo's built site before deployment."""
+import functools
+import os
+import re
+import shutil
+import tempfile
+import threading
+import unittest
+from contextlib import ExitStack
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+
+class SiteFiles(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+class AzzamTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        stack = ExitStack()
+        cls.addClassCleanup(stack.close)
+        public = Path(__file__).resolve().parents[1] / "public"
+        if not (public / "index.html").is_file():
+            raise RuntimeError("Build the Hugo site before running these tests.")
+        base = os.environ.get("PAGES_BASE_URL", "https://amerooo6.github.io/EnglishWithAmer/")
+        path = urlsplit(base).path.strip("/")
+        root = public
+        if path:
+            root = Path(stack.enter_context(tempfile.TemporaryDirectory()))
+            mount = root / path
+            mount.parent.mkdir(parents=True, exist_ok=True)
+            mount.symlink_to(public, target_is_directory=True)
+
+        handler = functools.partial(SiteFiles, directory=str(root))
+        server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        stack.callback(server.server_close)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        stack.callback(server.shutdown)
+        cls.origin = f"http://127.0.0.1:{server.server_port}"
+        cls.site = cls.origin + "/" + (path + "/" if path else "")
+
+        playwright = stack.enter_context(sync_playwright())
+        chrome = os.environ.get("CHROME_BIN") or shutil.which("google-chrome")
+        cls.browser = playwright.chromium.launch(executable_path=chrome)
+        stack.callback(cls.browser.close)
+
+    def setUp(self):
+        context = self.browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True)
+        self.addCleanup(context.close)
+        # External fonts and book previews are not required to test the local curriculum.
+        context.route("**/*", lambda route: route.continue_()
+                      if route.request.url.startswith(self.origin + "/") else route.abort())
+        self.page = context.new_page()
+        self.page.set_default_timeout(8000)
+        self.messages = self.page.locator("#msgs .m.b")
+        self.choices = self.page.locator("#qs")
+        self.input = self.page.locator("#q")
+
+    def ask(self, question):
+        self.input.fill(question)
+        self.page.get_by_role("button", name="إرسال", exact=True).click()
+
+    def choose(self, name):
+        self.choices.get_by_role("button", name=name, exact=True).click()
+
+    def see(self, text):
+        expect(self.messages.filter(has_text=text).last).to_be_visible()
+
+    def book_link(self, grade, page):
+        link = self.page.locator("#msgs").get_by_role("link", name=re.compile(rf"Top Goal {grade-3}.*ص {page}$")).last
+        expect(link).to_be_visible()
+        source = self.page.locator(f"#book-{grade}").get_attribute("href")
+        self.assertTrue(source and source.startswith("https://"))
+        expect(link).to_have_attribute("href", source)
+        return link
+
+    def test_fourth_grade_verb_list(self):
+        self.page.goto(self.site)
+        self.page.locator("#fab").click()
+        for grade in ["الرابع", "الخامس", "السادس"]:
+            expect(self.choices.get_by_role("button", name=grade, exact=True)).to_be_visible()
+        self.choose("الرابع")
+        self.ask("أستاذنا ذكر الأفعال المنتظمة وغير المنتظمة، ما الفرق بينهما؟")
+        self.see("went")
+        self.choose("قائمة أفعال دروسي مع الصفحات")
+        self.see("play → played")
+        self.see("see → saw")
+        self.book_link(4, 48)
+        self.book_link(4, 50)
+
+    def test_fifth_grade_practice_and_sources(self):
+        self.page.goto(self.site + "?grade=5&ask=1")
+        self.ask("ما الفرق بين stir وpour؟")
+        examples = self.page.locator("#msgs .m.b[lang=en]")
+        initial_example = examples.last.inner_text()
+        self.choose("أمثلة أكثر")
+        expect(examples.last).to_contain_text(re.compile(r"\b(stir|pour)\b", re.I))
+        self.assertNotEqual(examples.last.inner_text(), initial_example)
+        self.choose("من كتابي مع الصفحات")
+        self.see("measure")
+        self.book_link(5, 52).click()
+        expect(self.page.locator("#reader-page")).to_contain_text("ص 52")
+        self.page.locator("#reader-close").click()
+        video = self.page.locator("#msgs").get_by_role("link", name="شاهد درس الصفحة").last
+        video.click()
+        self.assertEqual(self.page.url, self.site + "resources/top-goal-2-page-52/")
+        expect(self.page.locator("h1").first).to_contain_text("52")
+
+    def test_sixth_grade_clarification_and_quiz(self):
+        self.page.goto(self.site + "?grade=6&ask=1")
+        self.ask("متى أستخدم if؟")
+        expect(self.choices.get_by_role("button")).to_have_count(2)
+        expect(self.choices.get_by_text("الشرط الصفري", exact=True)).to_be_visible()
+        self.choose("الشرط الأول")
+        self.book_link(6, 24)
+        self.choose("جرّبني")
+        self.choose("will call")
+        self.see("أحسنت")
+        self.choose("أعد الشرح")
+        self.see(re.compile(r"\bif\b.+\bwill\b", re.I))
+
+    def test_unknown_question_and_reading_page(self):
+        self.page.goto(self.site + "?grade=4&ask=1")
+        self.ask("كلامغامض")
+        self.see("رقم الصفحة")
+        expect(self.choices.get_by_role("button")).to_have_count(1)
+        self.ask("صفحة ٤٤")
+        self.see("اقرأ السؤال")
+        self.book_link(4, 44)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
