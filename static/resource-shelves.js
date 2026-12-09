@@ -4,6 +4,7 @@
   // The catalog is supplied by Hugo in newest-first order.
   const kinds = {
     clip:   {label:'مقاطع الدروس', icon:'▶️', color:'#2f80ed'},
+    quiz:   {label:'اختبارات الوحدات', icon:'📝', color:'#216c62'},
     gift:   {label:'موهبة وإثراء', icon:'🧩', color:'#9051c5'},
     lesson: {label:'الدروس', icon:'📖', color:'#d1517e'},
     act:    {label:'الأنشطة', icon:'✏️', color:'#c98228'},
@@ -67,8 +68,12 @@
     return '<a class="card'+visited+'"'+attr+' style="--c:'+type.color+'"><span class="tag">'+type.icon+' '+type.label+grade+'</span><h3>'+displayTitle(resource)+'</h3>'+
       (text ? '<p>'+esc(text)+'</p>' : '')+'</a>';
   }
+  function byUnit(a,b) {
+    return a.grade-b.grade || a.unit-b.unit;
+  }
   function renderShelf(key) {
     const rows = scoped.filter(row=>row.kind===key);
+    if (key==='quiz') rows.sort(byUnit);
     if (!rows.length) return '';
     const type = kinds[key];
     let sample = rows[0];
@@ -112,6 +117,7 @@
       return words.every(word=>searchable.includes(word));
     });
     // In the video collection, use the same order as the books.
+    if (kind==='quiz') rows.sort(byUnit);
     if (kind==='clip') rows.sort((a,b)=>a.grade-b.grade || a.title.localeCompare(b.title,'en',{numeric:true}));
     const last = Math.max(1,Math.ceil(rows.length/pageSize));
     const page = Math.min(last,Math.max(1,parseInt(requestedPage,10)||1));
