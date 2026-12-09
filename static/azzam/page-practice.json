@@ -131,8 +131,8 @@
       "pages": [44],
       "passage": "A young writer lived near a river. He watched the boats and wrote funny stories about them.",
       "items": [
-        ["Where did the writer live?", "Near a river.", "On a boat.", "كلمة near تعني بالقرب من. كان يشاهد القوارب من قرب النهر."],
-        ["What did he write about?", "Boats.", "His school.", "الضمير them يعود إلى boats في الجملة نفسها."],
+        ["Where did the writer live?", "Near a river.", "On a boat.", "يحدّد التعبير near a river (بالقرب من نهر) مكان سكن الكاتب. أمّا القوارب فكان يشاهدها."],
+        ["What did he write about?", "Boats.", "His school.", "يعود الضمير them إلى boats (القوارب). شاهد الكاتب القوارب ثم كتب قصصًا عنها."],
         ["Which title fits best?", "A Writer by the River", "A Day at School", "يجمع العنوان الأول بين الشخصية والمكان اللذين يدور حولهما النص."]
       ]
     },
@@ -153,7 +153,7 @@
     {
       "pages": [47],
       "items": [
-        ["You use a controller and play on a screen. What do you do?", "Play video games.", "Play board games.", "المتحكّم والشاشة يدلان على لعبة فيديو. لعبة اللوح تُلعب على لوحة."],
+        ["You use a controller and play on a screen. What do you do?", "Play video games.", "Play board games.", "المتحكّم والشاشة هما الدليل على video games (ألعاب الفيديو)."],
         ["Which question asks about your friend's favorite game?", "What game do you like?", "Where is your bag?", "تسأل What game عن اللعبة، وتسأل Where عن المكان."]
       ]
     },
@@ -161,8 +161,8 @@
       "pages": [50],
       "passage": "On my way home, I saw a little cat behind the bookstore. I stopped because it was following me.",
       "items": [
-        ["Where was the cat?", "Behind the bookstore.", "Inside the bookstore.", "تحدّد behind مكان القط خلف المكتبة."],
-        ["Why did the speaker stop?", "The cat was following the speaker.", "The bookstore was closed.", "الكلمات بعد because تبيّن سبب التوقّف."],
+        ["Where was the cat?", "Behind the bookstore.", "Inside the bookstore.", "تخبرك كلمة behind (خلف) أين كان القط بالنسبة إلى متجر الكتب."],
+        ["Why did the speaker stop?", "The cat was following the speaker.", "The bookstore was closed.", "اقرأ ما بعد because (لأنّ). توقّف المتحدّث عندما لاحظ أن القط يتبعه."],
         ["What happened first?", "The speaker saw a cat.", "The speaker stopped.", "وردت رؤية القط في الجملة الأولى ثم جاء التوقّف."]
       ]
     },
@@ -170,8 +170,8 @@
       "pages": [51],
       "passage": "I like gardening after school. My friend likes games. We decide to try both activities.",
       "items": [
-        ["What does the speaker like?", "Gardening.", "Games.", "العبارة I like gardening تخبرنا برأي المتحدث نفسه."],
-        ["How do the friends respect both choices?", "They try both activities.", "Only one friend chooses.", "كلمة both تعني كليهما، فلكل صديق فرصة لتجربة ما يحب."],
+        ["What does the speaker like?", "Gardening.", "Games.", "يقول المتحدّث إنه يحب gardening (البستنة)، أمّا صديقه فيحب الألعاب."],
+        ["How do the friends respect both choices?", "They try both activities.", "Only one friend chooses.", "اختار الصديقان both activities (النشاطين معًا)، فلكلّ واحد منهما فرصة لتجربة ما يحب."],
         ["Which question asks for your friend's opinion?", "What do you think?", "What time is it?", "نسأل What do you think لمعرفة رأي الشخص."]
       ]
     },
@@ -248,7 +248,7 @@
     {
       "pages": [14],
       "items": [
-        ["Two friends invite a new student to play. How do they include her?", "They ask her to join.", "They play without her.", "الفعل invite يدلّ على دعوتها للمشاركة."],
+        ["Two friends invite a new student to play. How do they include her?", "They ask her to join.", "They play without her.", "الفعل invite (يدعو) يبيّن كيف أشرك الصديقان الطالبة الجديدة في اللعب."],
         ["Which sentence would help a new friend feel welcome?", "Come and play with us.", "I lost my notebook.", "الدعوة إلى اللعب تبيّن للزميلة الجديدة أنها مرحّب بها."]
       ]
     },
@@ -261,7 +261,7 @@
     {
       "pages": [20],
       "items": [
-        ["People make bright designs with yarn. What material do they use?", "Thread for knitting.", "Pieces of glass.", "كلمة yarn تعني الخيوط المستخدمة في الحياكة."],
+        ["People make bright designs with yarn. What material do they use?", "Thread for knitting.", "Pieces of glass.", "المادة التي صنعوا بها التصاميم هي yarn (خيوط الحياكة)."],
         ["A hobby is unusual. What does unusual mean?", "Not common.", "Very common.", "تدل unusual على شيء غير معتاد."]
       ]
     },
@@ -336,7 +336,7 @@
     {
       "pages": [44],
       "items": [
-        ["A new job requires computer skills. What must an applicant be able to do?", "Use a computer.", "Play the violin.", "تشير requires إلى مهارة يتطلبها العمل المذكور."],
+        ["A new job requires computer skills. What must an applicant be able to do?", "Use a computer.", "Play the violin.", "وردت عبارة computer skills (مهارات الحاسوب) بعد requires، فهذه هي المهارات التي يتطلّبها العمل."],
         ["Which question asks about the skills a job needs?", "What must I be able to do?", "Where is the office?", "المهارة هي ما تستطيع أداءه، أما Where فتسأل عن المكان."]
       ]
     },
@@ -359,17 +359,17 @@
       "pages": [50],
       "passage": "We tried a new cookie recipe with carrots. At first my friend looked surprised. After one bite, she asked for another cookie.",
       "items": [
-        ["What was new about the recipe?", "It used carrots.", "It used no vegetables.", "تذكر الجملة الأولى الجزر بوصفه جزءًا من الوصفة الجديدة."],
-        ["How can you tell the friend liked the cookie?", "She asked for another one.", "She looked surprised at first.", "طلب قطعة أخرى بعد التذوّق هو الدليل على أنها أعجبتها."],
-        ["What happened before the friend asked for another cookie?", "She tasted one.", "She wrote a recipe.", "توضح عبارة After one bite أنها تذوّقت قطعة أولًا."]
+        ["What was new about the recipe?", "It used carrots.", "It used no vegetables.", "الدليل في الجملة الأولى هو carrots (الجزر)، وهو المكوّن الجديد في وصفة البسكويت."],
+        ["How can you tell the friend liked the cookie?", "She asked for another one.", "She looked surprised at first.", "طلبت الصديقة another cookie (قطعة بسكويت أخرى) بعد أن تذوّقت الأولى. هذا ما يدلّ على أنها أعجبتها."],
+        ["What happened before the friend asked for another cookie?", "She tasted one.", "She wrote a recipe.", "تخبرنا عبارة After one bite (بعد لقمة واحدة) أنها تذوّقت البسكويت قبل أن تطلب المزيد."]
       ]
     },
     {
       "pages": [51],
       "passage": "Doctor: How are you feeling?\nStudent: I feel tired. I didn't eat breakfast today.",
       "items": [
-        ["How does the student feel?", "Tired.", "Excited.", "يصف الطالب شعوره بالكلمة tired، أي متعب."],
-        ["Which meal did the student miss?", "Breakfast.", "Dinner.", "يقول الطالب إنه لم يتناول breakfast، أي الإفطار."],
+        ["How does the student feel?", "Tired.", "Excited.", "قال الطالب I feel tired (أشعر بالتعب) عندما سأله الطبيب عن حاله."],
+        ["Which meal did the student miss?", "Breakfast.", "Dinner.", "تحدّد كلمة breakfast (وجبة الإفطار) الوجبة التي فاتت الطالب."],
         ["Which question asks about a usual habit?", "What do you usually eat for breakfast?", "What did you eat yesterday?", "تدلّ usually على عادة متكررة، بينما yesterday يحدّد يومًا مضى."]
       ]
     },
@@ -449,7 +449,7 @@
       "pages": [15],
       "items": [
         ["A zoologist studies animals. What does this person study?", "Animals.", "Buildings.", "تشرح الجملة أن مجال هذا العالم هو الحيوانات."],
-        ["‘I look after the monkeys.’ What does look after mean?", "Take care of.", "Look away from.", "تعني look after الاعتناء بشيء أو بكائن حي."]
+        ["‘I look after the monkeys.’ What does look after mean?", "Take care of.", "Look away from.", "في هذا المثال يقول المتحدّث I look after the monkeys (أعتني بالقرود)، فهو يصف عمله في رعايتها."]
       ]
     },
     {
@@ -482,7 +482,7 @@
     {
       "pages": [34, 35, 38, 39, 40, 42, 44, 45],
       "items": [
-        ["Someone invites you to a concert. What can you expect?", "People playing music.", "People fixing cars.", "كلمة concert تعني حفلة موسيقية."]
+        ["Someone invites you to a concert. What can you expect?", "People playing music.", "People fixing cars.", "عندما يدعوك شخص إلى concert (حفلة موسيقية)، تتوقّع أن تسمع الموسيقى."]
       ]
     },
     {
@@ -528,8 +528,8 @@
     {
       "pages": [47],
       "items": [
-        ["Who travels into space?", "An astronaut.", "A firefighter.", "رائد الفضاء astronaut يسافر إلى الفضاء."],
-        ["Which vehicle can travel into space?", "A rocket.", "An ambulance.", "الصاروخ rocket وسيلة للسفر إلى الفضاء، وسيارة الإسعاف تسير على الأرض."]
+        ["Who travels into space?", "An astronaut.", "A firefighter.", "الشخص الذي يسافر إلى الفضاء بحكم مهنته هو astronaut (رائد فضاء)."],
+        ["Which vehicle can travel into space?", "A rocket.", "An ambulance.", "نختار rocket (صاروخ) لأنه مركبة تسافر إلى الفضاء."]
       ]
     },
     {
@@ -543,15 +543,15 @@
       "pages": [49],
       "items": [
         ["While the team was working, a message ___.", "arrived", "arrive", "يحكي المتحدث عن حدث قصير وقع أثناء عمل الفريق، فيستخدم الماضي arrived."],
-        ["Which action continued for a while? We were watching the rocket when a message arrived.", "Watching the rocket.", "The message arriving.", "تصف were watching الحدث المستمر."]
+        ["Which action continued for a while? We were watching the rocket when a message arrived.", "Watching the rocket.", "The message arriving.", "تصف عبارة We were watching (كنّا نشاهد) ما كان مستمرًا لحظة وصول الرسالة."]
       ]
     },
     {
       "pages": [50],
       "passage": "A visitor told our class about her job. She protects information online. My friend wants to hear about this job again.",
       "items": [
-        ["What does the visitor protect?", "Information online.", "School buildings.", "الجملة الثانية تحدّد الشيء الذي تحميه الزائرة."],
-        ["Who wants to hear more?", "The speaker's friend.", "The visitor.", "تبدأ الجملة الأخيرة بـ My friend، وهو الشخص الذي يريد معرفة المزيد."],
+        ["What does the visitor protect?", "Information online.", "School buildings.", "تذكر الزائرة في الجملة الثانية ما تحميه في عملها، وهو information online (المعلومات على الإنترنت)."],
+        ["Who wants to hear more?", "The speaker's friend.", "The visitor.", "تبدأ الجملة الأخيرة بعبارة My friend (صديقي)، ومنها نعرف مَن يريد أن يسمع المزيد."],
         ["Which title fits this passage best?", "Learning About a Job", "A New School Building", "يتحدث النص عن مهنة الزائرة وما تعلّمه الطلاب عنها."]
       ]
     },
@@ -559,8 +559,8 @@
       "pages": [51],
       "passage": "Host: What do you like about your job?\nGuest: I get to try new things. I write about them so other people can choose.",
       "items": [
-        ["What does the guest enjoy?", "Trying new things.", "Reading old letters.", "جاء الجواب بعد سؤال المذيع مباشرة بعبارة try new things."],
-        ["Why does the guest write?", "To help people choose.", "To invite people to a show.", "توضح عبارة so other people can choose الهدف من الكتابة."],
+        ["What does the guest enjoy?", "Trying new things.", "Reading old letters.", "يقول الضيف إنه يستطيع أن يجرّب new things (أشياء جديدة)، وهذا ما يعجبه في عمله."],
+        ["Why does the guest write?", "To help people choose.", "To invite people to a show.", "اقرأ عبارة so other people can choose (لكي يتمكّن الآخرون من الاختيار). هذه هي غاية الضيف من الكتابة."],
         ["Which question asks for an opinion about a job?", "What do you like about it?", "When did you start?", "السؤال الأول يطلب ما يعجب الشخص، أما When فتسأل عن الوقت."]
       ]
     },

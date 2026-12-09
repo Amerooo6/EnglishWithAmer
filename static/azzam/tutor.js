@@ -40,9 +40,10 @@
   ];
   function wordLesson([grade, word, meaning, other, example], page=52) {
     const answers = word.length % 2 ? [meaning,other] : [other,meaning];
-    return [grade,page,word,word,'معنى '+word+' في هذا الدرس: '+meaning+'.',example,
-      'اربط الكلمة بمعناها ثم اقرأ المثال بصوتك: '+word+' — '+meaning+'.',
-      'ما معنى '+word+' في المثال؟',answers,answers.indexOf(meaning),'معنى '+word+' هنا هو '+meaning+'.'];
+    const pair = word+' ('+meaning+')';
+    return [grade,page,word,word,'كلمة الدرس هي '+pair+'.',example,
+      'اقرأ '+pair+'، ثم اقرأ الجملة الإنجليزية بصوتك.',
+      'ما معنى '+word+' في المثال؟',answers,answers.indexOf(meaning),'المقصود في هذه الجملة هو '+pair+'.'];
   }
 
   const indexBase = new URL(".", document.currentScript.src);
@@ -140,7 +141,28 @@
     item.className = 'm ' + who;
     item.lang = lang;
     item.dir = lang === 'en' ? 'ltr' : 'auto';
-    item.textContent = text;
+    if (who==='b' && lang==='ar' && text.includes(' (')) {
+      // Keep a gloss in English-first reading order even inside an Arabic sentence.
+      const pairs = /([A-Za-z]+(?:['’-][A-Za-z]+)*(?: [A-Za-z]+(?:['’-][A-Za-z]+)*)*) \(([\p{Script=Arabic}][^()\n]*)\)/gu;
+      let start = 0;
+      for (const match of text.matchAll(pairs)) {
+        const pair = document.createElement('bdi');
+        pair.dir = 'ltr';
+        pair.lang = 'en';
+        pair.style.display = 'inline-block';
+        pair.style.maxInlineSize = '100%';
+        const meaning = document.createElement('bdi');
+        meaning.dir = 'rtl';
+        meaning.lang = 'ar';
+        meaning.textContent = match[2];
+        pair.append(match[1]+' (',meaning,')');
+        item.append(text.slice(start,match.index),pair);
+        start = match.index+match[0].length;
+      }
+      item.append(text.slice(start));
+    } else {
+      item.textContent = text;
+    }
     messages.append(item);
     messages.scrollTop = messages.scrollHeight;
     return item;
@@ -503,7 +525,7 @@
     const words = known.filter(([word])=>appearsOn(page,word))
       .sort((a,b)=>Number(page.v.includes(b[0]))-Number(page.v.includes(a[0])));
     for (const [word,answer,other,example] of words) {
-      bank.push({prompt:'ما معنى '+word+' في هذه الجملة؟',passage:example,answer,other,why:'معنى '+word+' هنا «'+answer+'».'});
+      bank.push({prompt:'ما معنى '+word+' في هذه الجملة؟',passage:example,answer,other,why:'المقصود في هذه الجملة هو '+word+' ('+answer+').'});
     }
     return bank;
   }
