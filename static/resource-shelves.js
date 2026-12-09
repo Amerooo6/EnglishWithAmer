@@ -137,7 +137,8 @@
     chip.className = 'chip';
     chip.textContent = filters[filter];
     chip.setAttribute('aria-pressed',String(scope===filter));
-    chip.onclick = () => location.assign(urlFor({filter,query:input.value.trim()}));
+    const type = kind==='quiz' && (filter==='all' || gradeNames[filter]) ? 'quiz' : '';
+    chip.onclick = () => location.assign(urlFor({filter,type,query:input.value.trim()}));
     chips.append(chip);
   }
   input.addEventListener('input', () => {
