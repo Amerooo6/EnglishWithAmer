@@ -25,6 +25,13 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 https://github.com/gohugoio/hugo/releases/download/v0.170.1/hugo_0.170.1_linux-amd64.tar.gz | tar -xz hugo
       - name: Build
         run: ./hugo --minify --panicOnWarning --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Check Azzam's student journeys
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/azzam-check"
+          "$RUNNER_TEMP/azzam-check/bin/pip" install --disable-pip-version-check playwright==1.56.0
+          "$RUNNER_TEMP/azzam-check/bin/python" tests/test_azzam.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
