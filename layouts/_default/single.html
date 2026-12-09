@@ -42,6 +42,14 @@
   <video controls playsinline preload="metadata" src="{{ .RelPermalink }}"></video>
   {{ end }}
   {{ with .Params.external_url }}<p><a href="{{ . }}">فتح المورد</a></p>{{ end }}
+  {{ if and $clip $grade .Params.pages }}
+    {{ $pages := findRE "[0-9]+" .Params.pages }}
+    {{ with $pages }}
+      {{ $quizURL := printf "%s?grade=%s&ask=1&mode=quiz&p=%s" site.Home.RelPermalink $.Params.grade (index . 0) }}
+      {{ if gt (len .) 1 }}{{ $quizURL = printf "%s&end=%s" $quizURL (index . 1) }}{{ end }}
+      <div class="actions"><a href="{{ $quizURL | safeURL }}"><span aria-hidden="true">🦅</span> اختبرني يا عزّام في هذا الدرس</a></div>
+    {{ end }}
+  {{ end }}
   </div>
   <nav class="resource-exit" aria-label="متابعة التصفّح"><a href="{{ printf "%s?%s#catalog" site.Home.RelPermalink $filter | safeURL }}"><span aria-hidden="true">→</span> {{ if $essay }}العودة إلى الخواطر{{ else if $grade }}موارد الصف {{ $grade }}{{ else }}العودة إلى {{ $section }}{{ end }}</a>
     {{ if $grade }}
