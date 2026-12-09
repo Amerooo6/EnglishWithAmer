@@ -1,0 +1,618 @@
+{
+  "4": [
+    {
+      "pages": [10, 11, 14, 18, 19],
+      "items": [
+        ["My mother's brother is my ___.", "uncle", "grandfather", "أخو الأم هو الخال، وكلمة uncle تشمل الخال والعم."],
+        ["My grandparents are my father's ___.", "parents", "children", "والدا الأب هما جدّاك، لذلك تنظر إليهما من جهة الأب بوصفهما والديه."]
+      ]
+    },
+    {
+      "pages": [13],
+      "items": [
+        ["I do this once or twice a year. I ___ do it.", "rarely", "always", "حدوث الشيء مرة أو مرتين في السنة يدل على الندرة."]
+      ]
+    },
+    {
+      "pages": [15],
+      "items": [
+        ["‘I sometimes go fishing at the weekend.’ Does the speaker go every weekend?", "Only some weekends.", "Every weekend.", "تدل sometimes على حدوث النشاط في بعض المرات."],
+        ["Which question asks how often a person goes cycling?", "How often do you go cycling?", "Where is your bike?", "تسأل How often عن تكرار النشاط."]
+      ]
+    },
+    {
+      "pages": [17],
+      "items": [
+        ["Whose bike is this? It belongs to me. It's ___.", "mine", "yours", "يقول المتحدث إنها تخصه، فيستخدم mine من غير اسم بعدها."]
+      ]
+    },
+    {
+      "pages": [20],
+      "items": [
+        ["Families visit an old town to learn about its past. Why do they go?", "To learn its history.", "To buy school uniforms.", "توضح عبارة to learn about its past أن هدف الزيارة التعرّف إلى تاريخ المكان."],
+        ["Which word describes a building from a long time ago?", "Ancient.", "Modern.", "تدل ancient على القِدم، وتدل modern على الحداثة."]
+      ]
+    },
+    {
+      "pages": [21],
+      "items": [
+        ["Your family portrait is ready. Which sentence introduces someone in it?", "This is my uncle.", "I go to school by bus.", "تستخدم This is لتُعرّف من يشاهد الصورة بأحد أفراد عائلتك."]
+      ]
+    },
+    {
+      "pages": [22, 23, 25, 27, 30],
+      "items": [
+        ["Which comes first on a school morning?", "Get up.", "Get on the school bus.", "تبدأ يومك بالنهوض من السرير، ثم تركب الحافلة."],
+        ["I step onto the school bus. I ___ the bus.", "get on", "get off", "الصعود إلى الحافلة هو get on والنزول منها هو get off."]
+      ]
+    },
+    {
+      "pages": [24, 25],
+      "items": [
+        ["Look! Omar ___ a comic book right now.", "is reading", "reads", "عبارة right now تصف ما يحدث الآن، فنستخدم is reading."]
+      ]
+    },
+    {
+      "pages": [26],
+      "items": [
+        ["Grandpa is working in the yard. I help him with the flowers. Where are we?", "Outside the house.", "At the bus stop.", "تحدّد كلمة yard مكان العمل في فناء المنزل."],
+        ["Which sentence shows someone helping at home?", "I water the flowers for Grandpa.", "I wait for my bus.", "سقي الزهور مساعدة في رعاية الحديقة."]
+      ]
+    },
+    {
+      "pages": [28, 30],
+      "items": [
+        ["The plates and cups are clean. Let's ___ for dinner.", "set the table", "wash the car", "ترتيب الأطباق والأكواب استعدادًا للعشاء هو set the table."],
+        ["There is dust on the floor. Which chore will help?", "Sweep the floor.", "Feed the animals.", "الكنس يزيل الغبار عن الأرض."]
+      ]
+    },
+    {
+      "pages": [29],
+      "items": [
+        ["Which sentence asks someone for help?", "Can you take out the trash, please?", "I take out the trash every day.", "صيغة Can you مع please تطلب المساعدة بأدب."],
+        ["Which sentence offers help?", "Can I wash the car for you?", "Can you wash the car for me?", "في Can I يعرض المتحدث أن يقوم هو بالمهمة."]
+      ]
+    },
+    {
+      "pages": [31],
+      "items": [
+        ["In 'We catch the bus', what does catch describe?", "An action.", "A thing.", "تخبر catch عمّا نفعله للحاق بالحافلة، فهي فعل هنا."],
+        ["In 'That was a good catch!', which word names the catch?", "catch", "good", "هنا catch اسم لما تم عند إمساك الكرة، وgood تصفه."]
+      ]
+    },
+    {
+      "pages": [32],
+      "items": [
+        ["There is dust on my desk. What can I do?", "Wipe the desk.", "Draw on the desk.", "الفعل wipe يعني أمسح، وهو المناسب لإزالة الغبار."]
+      ]
+    },
+    {
+      "pages": [33],
+      "items": [
+        ["Which sentence can go on a chart of daily chores?", "I sweep the floor after school.", "My bus is blue.", "تسمّي الجملة الأولى مهمة منزلية وتحدّد وقتها."],
+        ["Which question helps you plan a chore?", "When will I do it?", "What color are my shoes?", "معرفة وقت أداء المهمة تساعدك على وضع خطة لها."]
+      ]
+    },
+    {
+      "pages": [34, 35, 38],
+      "items": [
+        ["The story is funny. What might you do?", "Laugh.", "Cry.", "تدل funny على شيء مضحك، والضحك بالإنجليزية laugh."],
+        ["The boy moves up a tree. Which verb describes this?", "Climb.", "Drop.", "الصعود على الشجرة هو التسلّق، وdrop يعني يُسقط شيئًا."]
+      ]
+    },
+    {
+      "pages": [36, 37, 40, 41, 49],
+      "items": [
+        ["Yesterday I ___ my friend after school.", "visited", "visit", "تدل Yesterday على الماضي. نضيف ed إلى visit في الخبر."],
+        ["Did you ___ the game?", "play", "played", "في السؤال تحمل Did علامة الماضي ويأتي بعدها أصل الفعل."]
+      ]
+    },
+    {
+      "pages": [39],
+      "items": [
+        ["‘I liked the story because the ending surprised me.’ Which words give the reason?", "The ending surprised me.", "I liked the story.", "ما بعد because يبيّن سبب إعجاب القارئ."],
+        ["Which sentence gives a reader's opinion?", "I liked the story.", "The story has two mice.", "تعبّر liked عن رأي القارئ. الجملة الأخرى تصف شخصيات القصة."]
+      ]
+    },
+    {
+      "pages": [42],
+      "items": [
+        ["A visitor says, ‘This is my first time here.’ What does a guide say?", "Welcome to our country!", "I missed the bus.", "الرد الأول يرحّب بالزائر عندما يصل إلى مكان جديد."]
+      ]
+    },
+    {
+      "pages": [43],
+      "items": [
+        ["In a play, which word tells us where the story happens?", "Setting.", "Character.", "المكان جزء من setting. أما character فهي شخصية في القصة."],
+        ["Which line is dialogue?", "‘Can you help me?’", "The boy stood up.", "الحوار كلام تقوله الشخصيات، بينما الجملة الثانية تصف حركة."]
+      ]
+    },
+    {
+      "pages": [44],
+      "passage": "A young writer lived near a river. He watched the boats and wrote funny stories about them.",
+      "items": [
+        ["Where did the writer live?", "Near a river.", "On a boat.", "كلمة near تعني بالقرب من. كان يشاهد القوارب من قرب النهر."],
+        ["What did he write about?", "Boats.", "His school.", "الضمير them يعود إلى boats في الجملة نفسها."],
+        ["Which title fits best?", "A Writer by the River", "A Day at School", "يجمع العنوان الأول بين الشخصية والمكان اللذين يدور حولهما النص."]
+      ]
+    },
+    {
+      "pages": [45],
+      "items": [
+        ["You are writing a play. Which line can a character say?", "‘Where is my bag?’", "The curtain opens.", "الأولى عبارة تنطق بها الشخصية، والثانية تصف ما يحدث على المسرح."],
+        ["Our play tells what happened yesterday. We ___ for the bus.", "waited", "wait", "نروي حدثًا وقع أمس، فنستخدم الماضي waited."]
+      ]
+    },
+    {
+      "pages": [46],
+      "items": [
+        ["You have a camera. What can you do with it?", "Take a photo.", "Catch a ball.", "نستخدم الكاميرا لالتقاط صورة، فنقول take a photo."],
+        ["Your friend throws the ball to you. What can you do?", "Catch the ball.", "Make a model.", "الفعل catch يصف إمساك الكرة عندما تصل إليك."]
+      ]
+    },
+    {
+      "pages": [47],
+      "items": [
+        ["You use a controller and play on a screen. What do you do?", "Play video games.", "Play board games.", "المتحكّم والشاشة يدلان على لعبة فيديو. لعبة اللوح تُلعب على لوحة."],
+        ["Which question asks about your friend's favorite game?", "What game do you like?", "Where is your bag?", "تسأل What game عن اللعبة، وتسأل Where عن المكان."]
+      ]
+    },
+    {
+      "pages": [50],
+      "passage": "On my way home, I saw a little cat behind the bookstore. I stopped because it was following me.",
+      "items": [
+        ["Where was the cat?", "Behind the bookstore.", "Inside the bookstore.", "تحدّد behind مكان القط خلف المكتبة."],
+        ["Why did the speaker stop?", "The cat was following the speaker.", "The bookstore was closed.", "الكلمات بعد because تبيّن سبب التوقّف."],
+        ["What happened first?", "The speaker saw a cat.", "The speaker stopped.", "وردت رؤية القط في الجملة الأولى ثم جاء التوقّف."]
+      ]
+    },
+    {
+      "pages": [51],
+      "passage": "I like gardening after school. My friend likes games. We decide to try both activities.",
+      "items": [
+        ["What does the speaker like?", "Gardening.", "Games.", "العبارة I like gardening تخبرنا برأي المتحدث نفسه."],
+        ["How do the friends respect both choices?", "They try both activities.", "Only one friend chooses.", "كلمة both تعني كليهما، فلكل صديق فرصة لتجربة ما يحب."],
+        ["Which question asks for your friend's opinion?", "What do you think?", "What time is it?", "نسأل What do you think لمعرفة رأي الشخص."]
+      ]
+    },
+    {
+      "pages": [12, 23, 24, 27],
+      "items": [
+        ["‘I walk to school every day.’ Which word can replace every day here?", "daily", "never", "تعني daily يوميًا. وتعني never أبدًا."]
+      ]
+    },
+    {
+      "pages": [17, 21],
+      "items": [
+        ["My sister has a camera. The camera is ___.", "hers", "his", "تعود الكاميرا إلى الأخت. نستخدم hers لندلّ على أنها لها."]
+      ]
+    },
+    {
+      "pages": [29, 32],
+      "items": [
+        ["Which request asks for help cleaning a desk?", "Could you wipe the desk, please?", "Is this your desk?", "الفعل wipe يحدّد المطلوب، وCould you تبدأ طلبًا مهذبًا."]
+      ]
+    },
+    {
+      "pages": [31],
+      "items": [
+        ["In ‘We feed the animals’, what is feed?", "An action.", "A thing.", "تخبر feed بما نفعله عندما نقدّم الطعام للحيوانات."]
+      ]
+    },
+    {
+      "pages": [35, 38],
+      "items": [
+        ["Read: ‘The girl was sad. A funny story made her laugh.’ How did the story help?", "It cheered her up.", "It made her sleepy.", "الضحك بعد الحزن دليل على أن القصة أسعدتها."]
+      ]
+    },
+    {
+      "pages": [37, 41, 49],
+      "items": [
+        ["‘No, I didn't.’ Which question fits this answer?", "Did you play yesterday?", "Are you playing now?", "الإجابة باستخدام didn't تناسب سؤالًا عن الماضي بدأ بـ Did."]
+      ]
+    },
+    {
+      "pages": [39, 42, 43, 45],
+      "items": [
+        ["Read: ‘Nora said, “Come in!”’ Who is speaking?", "Nora.", "The visitor.", "تحدّد الكلمات Nora said اسم الشخصية التي تتكلم."]
+      ]
+    },
+    {
+      "pages": [46, 47],
+      "items": [
+        ["Which activity needs a board and game pieces?", "Playing board games.", "Taking a photo.", "تُستخدم لوحة وقطع لعب في ألعاب اللوح board games."]
+      ]
+    },
+    {
+      "pages": [55, 56],
+      "items": [
+        ["‘The player moves carefully.’ Which word tells you how the player moves?", "carefully", "player", "تصف carefully طريقة الحركة، أما player فتسمّي الشخص."]
+      ]
+    }
+  ],
+  "5": [
+    {
+      "pages": [10, 11, 15, 18, 19, 21],
+      "items": [
+        ["Which question helps you learn about a friend's interests?", "What do you like doing?", "What time is it?", "السؤال عمّا يحب الشخص فعله يكشف اهتماماته."],
+        ["Lina enjoys making things from paper. Which club fits her interest?", "An origami club.", "A running club.", "الأوريغامي فن طيّ الورق، فتناسب هذه الهواية من يستمتع بتشكيله."]
+      ]
+    },
+    {
+      "pages": [12, 13],
+      "items": [
+        ["I visit the center every week. Last week I ___ it on Tuesday.", "visited", "visit", "بعد Last week نروي ما حدث في الماضي، فنضيف ed."],
+        ["Which phrase tells you an activity is a habit?", "Every week.", "Last Thursday.", "تعبّر every week عن شيء يتكرر. أما Last Thursday فيوم مضى."]
+      ]
+    },
+    {
+      "pages": [14],
+      "items": [
+        ["Two friends invite a new student to play. How do they include her?", "They ask her to join.", "They play without her.", "الفعل invite يدلّ على دعوتها للمشاركة."],
+        ["Which sentence would help a new friend feel welcome?", "Come and play with us.", "I lost my notebook.", "الدعوة إلى اللعب تبيّن للزميلة الجديدة أنها مرحّب بها."]
+      ]
+    },
+    {
+      "pages": [16],
+      "items": [
+        ["My room is messy. My desk is ___.", "untidy", "tidy", "كلمتا messy وuntidy تصفان مكانًا غير مرتّب."]
+      ]
+    },
+    {
+      "pages": [20],
+      "items": [
+        ["People make bright designs with yarn. What material do they use?", "Thread for knitting.", "Pieces of glass.", "كلمة yarn تعني الخيوط المستخدمة في الحياكة."],
+        ["A hobby is unusual. What does unusual mean?", "Not common.", "Very common.", "تدل unusual على شيء غير معتاد."]
+      ]
+    },
+    {
+      "pages": [22, 23, 26, 27, 28, 30, 31, 33],
+      "items": [
+        ["We need a quiet place to sleep. Which room should we add to our house plan?", "A bedroom.", "A dining room.", "غرفة النوم bedroom مخصصة للنوم. غرفة الطعام dining room مخصصة للوجبات."],
+        ["We draw the rooms before building a house. What are we making?", "A plan.", "A meal.", "الرسم الذي يوضّح ترتيب غرف البيت هو مخطّط plan."]
+      ]
+    },
+    {
+      "pages": [24],
+      "items": [
+        ["The phone is ringing. I decide now: I ___ answer it.", "will", "am", "للقرار لحظة الكلام نستخدم will ثم أصل الفعل."],
+        ["I will not call now. Which word can replace will not?", "won't", "wasn't", "الصيغة المختصرة من will not هي won't. أما wasn't فهي اختصار was not."]
+      ]
+    },
+    {
+      "pages": [25, 29],
+      "items": [
+        ["The phone is ringing. I decide now: I ___ answer it.", "will", "am", "للقرار الذي نتّخذه في لحظة الكلام نستخدم will ثم أصل الفعل."],
+        ["We already have a plan. We are going to ___ the room.", "paint", "painted", "بعد going to نستخدم أصل الفعل paint."]
+      ]
+    },
+    {
+      "pages": [32],
+      "items": [
+        ["A builder needs to choose what a tower will be made of. What should she compare?", "Building materials.", "Football scores.", "يدل تعبير made of على المواد التي يُبنى منها الشيء."],
+        ["A stadium is designed for many people to watch a match. Which event fits?", "A football game.", "One person cooking at home.", "الملعب مهيأ لمشاهدة جمهور كبير مباراة رياضية."]
+      ]
+    },
+    {
+      "pages": [34, 35, 43, 45],
+      "items": [
+        ["Who repairs cars?", "A mechanic.", "An artist.", "الميكانيكي mechanic يصلح السيارات. الفنان artist يصنع أعمالًا فنية."],
+        ["What does ‘a job in the future’ mean?", "Work you may do one day.", "Work you finished yesterday.", "تدل in the future على زمن قادم."]
+      ]
+    },
+    {
+      "pages": [36],
+      "items": [
+        ["I'm not sure yet. I ___ become an artist.", "might", "was", "تعبّر might عن احتمال وارد، ويأتي بعدها أصل الفعل."]
+      ]
+    },
+    {
+      "pages": [38],
+      "items": [
+        ["‘I might study art at college,’ says a student. Has the student definitely decided?", "No, it is a possibility.", "Yes, the plan is certain.", "تدلّ might على احتمال."],
+        ["Which job best fits someone who wants to paint pictures?", "Artist.", "Mechanic.", "يرتبط رسم اللوحات بعمل الفنان artist."]
+      ]
+    },
+    {
+      "pages": [39],
+      "items": [
+        ["‘We might move next year.’ Is the move certain?", "No, it may happen.", "Yes, it already happened.", "تدلّ might على احتمال، وnext year وقت في المستقبل."],
+        ["Which question asks about a future plan?", "Where are you going to live?", "Where did you live before?", "تسأل going to عن خطة قادمة، ويسأل did عن الماضي."]
+      ]
+    },
+    {
+      "pages": [41],
+      "items": [
+        ["He's an actor, ___ he?", "isn't", "doesn't", "في السؤال المذيّل نستخدم is الواردة في الجملة، وننفيها بعد الجملة المثبتة."]
+      ]
+    },
+    {
+      "pages": [42],
+      "items": [
+        ["A robot follows instructions from software. What tells it what to do?", "Software.", "Lunch.", "البرمجيات software تعطي الروبوت تعليمات العمل."],
+        ["Some jobs might change. What does might tell us?", "A change is possible.", "The change has already happened.", "يشير might إلى احتمال في المستقبل."]
+      ]
+    },
+    {
+      "pages": [44],
+      "items": [
+        ["A new job requires computer skills. What must an applicant be able to do?", "Use a computer.", "Play the violin.", "تشير requires إلى مهارة يتطلبها العمل المذكور."],
+        ["Which question asks about the skills a job needs?", "What must I be able to do?", "Where is the office?", "المهارة هي ما تستطيع أداءه، أما Where فتسأل عن المكان."]
+      ]
+    },
+    {
+      "pages": [46, 47, 54, 56, 57],
+      "items": [
+        ["What does a recipe tell you?", "How to make a dish.", "How to set a clock.", "الوصفة توضّح مكوّنات الطبق وطريقة إعداده."],
+        ["Which pair names foods from two different groups?", "Carrots and bread.", "Carrots and peas.", "الجزر من الخضراوات والخبز من الحبوب، أما البازلاء والجزر فمن الخضراوات في هذا المثال."]
+      ]
+    },
+    {
+      "pages": [49],
+      "items": [
+        ["Before you bake, you should ___ your hands.", "wash", "washing", "بعد should نستعمل الفعل بصيغته الأساسية، فنقول should wash."],
+        ["The cake is sweet already. You had better ___ more sugar.", "not add", "not adding", "نبني التحذير باستعمال had better not ثم أصل الفعل add."],
+        ["Which sentence gives advice?", "You should follow the recipe.", "I have some flour.", "عبارة You should تقترح على الشخص ما يفعله. الجملة الثانية تخبر بما عندي."]
+      ]
+    },
+    {
+      "pages": [50],
+      "passage": "We tried a new cookie recipe with carrots. At first my friend looked surprised. After one bite, she asked for another cookie.",
+      "items": [
+        ["What was new about the recipe?", "It used carrots.", "It used no vegetables.", "تذكر الجملة الأولى الجزر بوصفه جزءًا من الوصفة الجديدة."],
+        ["How can you tell the friend liked the cookie?", "She asked for another one.", "She looked surprised at first.", "طلب قطعة أخرى بعد التذوّق هو الدليل على أنها أعجبتها."],
+        ["What happened before the friend asked for another cookie?", "She tasted one.", "She wrote a recipe.", "توضح عبارة After one bite أنها تذوّقت قطعة أولًا."]
+      ]
+    },
+    {
+      "pages": [51],
+      "passage": "Doctor: How are you feeling?\nStudent: I feel tired. I didn't eat breakfast today.",
+      "items": [
+        ["How does the student feel?", "Tired.", "Excited.", "يصف الطالب شعوره بالكلمة tired، أي متعب."],
+        ["Which meal did the student miss?", "Breakfast.", "Dinner.", "يقول الطالب إنه لم يتناول breakfast، أي الإفطار."],
+        ["Which question asks about a usual habit?", "What do you usually eat for breakfast?", "What did you eat yesterday?", "تدلّ usually على عادة متكررة، بينما yesterday يحدّد يومًا مضى."]
+      ]
+    },
+    {
+      "pages": [53],
+      "items": [
+        ["If the dough is too wet, my dad usually ___ some flour.", "adds", "add", "تصف usually عادة. مع my dad في المضارع البسيط نضيف s إلى الفعل."],
+        ["In our recipe, if the sauce is too thick, we ___ water.", "add", "added", "الجملة تصف ما نفعله كل مرة. مع we نستخدم add في المضارع."]
+      ]
+    },
+    {
+      "pages": [55],
+      "items": [
+        ["Which sentence gives advice about food?", "You should read the recipe first.", "The bowl is blue.", "نستعمل should لتقديم نصيحة."],
+        ["You shouldn't ___ too much sugar. Which form fits?", "add", "adds", "يتبع shouldn't أصل الفعل، فنختار add."]
+      ]
+    },
+    {
+      "pages": [11, 14, 15, 18, 19, 20, 21],
+      "items": [
+        ["‘My hobby is making things by hand.’ What does hobby mean?", "Something you like doing in your free time.", "A place you must visit.", "الهواية نشاط تختاره وتستمتع به في وقت الفراغ."]
+      ]
+    },
+    {
+      "pages": [12, 13],
+      "items": [
+        ["Which sentence describes a finished visit?", "I went there last week.", "I go there every week.", "يصف went زيارة مضت، وتحدّد last week وقتها."]
+      ]
+    },
+    {
+      "pages": [16],
+      "items": [
+        ["Which word describes a room that is not tidy?", "untidy", "unlucky", "عند إضافة un إلى tidy تصبح الكلمة بمعنى غير مرتّب. أمّا unlucky فتعني سيئ الحظ."]
+      ]
+    },
+    {
+      "pages": [23, 24],
+      "items": [
+        ["‘I can't get into my bedroom. I need the ___.’", "key", "oven", "يفتح المفتاح key باب الغرفة. الفرن oven أداة طبخ."]
+      ]
+    },
+    {
+      "pages": [38, 39, 42, 44],
+      "items": [
+        ["Which sentence describes a possibility?", "I might have a new job one day.", "I had that job last year.", "تعبّر might عن احتمال، بينما الجملة الأخرى تخبر عن عمل في الماضي."]
+      ]
+    },
+    {
+      "pages": [40],
+      "items": [
+        ["Where would you usually see a pilot ready to fly?", "At an airport.", "At an art gallery.", "يرتبط عمل الطيار بالطائرات والرحلات في المطار."]
+      ]
+    },
+    {
+      "pages": [55, 56],
+      "items": [
+        ["Which word describes a meal with foods from several groups?", "Balanced.", "Identical.", "الكلمة balanced تعني متوازنًا، وتناسب وصف وجبة متنوّعة."]
+      ]
+    }
+  ],
+  "6": [
+    {
+      "pages": [10, 11, 14, 16, 18, 19, 20, 21],
+      "items": [
+        ["A beetle has six legs. Which group does it belong to?", "Insects.", "Birds.", "الخنفساء من الحشرات، ومن صفاتها أن لها ست أرجل."],
+        ["Which body part helps a bird fly?", "A wing.", "A fin.", "الجناح يساعد الطائر على الطيران، والزعنفة تساعد على السباحة."]
+      ]
+    },
+    {
+      "pages": [13],
+      "items": [
+        ["Insects ___ eaten by some birds.", "are", "is", "يتلقى insects الفعل وهو جمع، لذا نستخدم are مع التصريف الثالث."],
+        ["Which sentence focuses on the animals receiving the action?", "The animals are protected.", "The workers protect the animals.", "في are protected بدأنا بالحيوانات وبيّنا ما يقع عليها."]
+      ]
+    },
+    {
+      "pages": [15],
+      "items": [
+        ["A zoologist studies animals. What does this person study?", "Animals.", "Buildings.", "تشرح الجملة أن مجال هذا العالم هو الحيوانات."],
+        ["‘I look after the monkeys.’ What does look after mean?", "Take care of.", "Look away from.", "تعني look after الاعتناء بشيء أو بكائن حي."]
+      ]
+    },
+    {
+      "pages": [22, 23],
+      "items": [
+        ["Which word names a joint in your arm?", "Elbow.", "Knee.", "المرفق elbow في الذراع. أمّا knee فهي الركبة في الساق."],
+        ["Which word names something you can wrap around a small cut?", "A bandage.", "An elbow.", "الضماد bandage شيء يُلفّ، والمرفق elbow جزء من الجسم."]
+      ]
+    },
+    {
+      "pages": [25],
+      "items": [
+        ["If I go to bed late tonight, I ___ tired tomorrow.", "will feel", "felt", "نتوقّع نتيجة في الغد، فنستخدم will مع أصل الفعل."],
+        ["Which part names the condition? If you fall, you might hurt your elbow.", "If you fall.", "You might hurt your elbow.", "تبدأ جملة الشرط بـ If، وتأتي الإصابة المحتملة في النتيجة."]
+      ]
+    },
+    {
+      "pages": [26, 27, 28, 30, 31, 32, 33],
+      "items": [
+        ["I tried a new dish. How can I describe its taste?", "It was delicious.", "It was round.", "تصف delicious مذاقًا أعجبك، بينما تصف round شكلًا."],
+        ["Which question asks for an ingredient?", "What is in the dish?", "Where did you eat it?", "السؤال الأول يطلب معرفة ما يتكوّن منه الطبق. أما Where فتسأل عن مكان."]
+      ]
+    },
+    {
+      "pages": [29],
+      "items": [
+        ["We only need a ___ milk.", "little", "few", "milk اسم غير معدود، ونستخدم معه a little."]
+      ]
+    },
+    {
+      "pages": [34, 35, 38, 39, 40, 42, 44, 45],
+      "items": [
+        ["Someone invites you to a concert. What can you expect?", "People playing music.", "People fixing cars.", "كلمة concert تعني حفلة موسيقية."]
+      ]
+    },
+    {
+      "pages": [34, 35, 38, 39, 44],
+      "items": [
+        ["Which word names something a musician plays?", "Instrument.", "Invitation.", "الآلة الموسيقية instrument يعزف عليها الموسيقي، أما invitation فهي دعوة."]
+      ]
+    },
+    {
+      "pages": [36, 37],
+      "items": [
+        ["She has played the drum ___ three years.", "for", "since", "ثلاث سنوات مدة زمنية فنستخدم for."],
+        ["I have played music ___ last summer.", "since", "for", "الصيف الماضي نقطة بداية، لذلك نستعمل since."]
+      ]
+    },
+    {
+      "pages": [40, 42, 45],
+      "items": [
+        ["I collect stamps. What is my hobby?", "Stamp collecting.", "Playing the drums.", "الفعل collect يعني أجمع، وstamps طوابع. الهواية هي جمع الطوابع."]
+      ]
+    },
+    {
+      "pages": [41],
+      "items": [
+        ["She has just ___ from her trip.", "returned", "return", "يتبع has التصريف الثالث. وفعل return منتظم، فيصبح returned."],
+        ["Which sentence means the visit ended a moment ago?", "I have just visited the museum.", "I visit the museum every summer.", "تدلّ just هنا على حدث انتهى منذ وقت قصير."]
+      ]
+    },
+    {
+      "pages": [43],
+      "items": [
+        ["I liked collecting stamps before, but now I prefer chess. What is my current interest?", "Chess.", "Collecting stamps.", "تحدّد now الاهتمام الحالي، ويشير before إلى الاهتمام السابق."],
+        ["Which word describes an activity you liked in the past?", "liked", "like", "الفعل liked ينتهي بـ ed ويدل على الماضي."]
+      ]
+    },
+    {
+      "pages": [46, 56, 57],
+      "items": [
+        ["Who travels into space as part of their job?", "An astronaut.", "A firefighter.", "رائد الفضاء astronaut يتدرّب للسفر إلى الفضاء."],
+        ["Which job includes keeping information safe online?", "Cybersecurity analyst.", "Robotics engineer.", "يختص محلّل الأمن السيبراني بحماية المعلومات والأنظمة. يهتم مهندس الروبوتات بتصميم الروبوتات."]
+      ]
+    },
+    {
+      "pages": [47],
+      "items": [
+        ["Who travels into space?", "An astronaut.", "A firefighter.", "رائد الفضاء astronaut يسافر إلى الفضاء."],
+        ["Which vehicle can travel into space?", "A rocket.", "An ambulance.", "الصاروخ rocket وسيلة للسفر إلى الفضاء، وسيارة الإسعاف تسير على الأرض."]
+      ]
+    },
+    {
+      "pages": [48],
+      "items": [
+        ["The astronaut ___ a message when the call came in.", "was recording", "were recording", "الحدث الطويل هو التسجيل. مع astronaut المفرد نستخدم was ثم recording."],
+        ["Which action was already in progress? We were waiting when the message arrived.", "Waiting.", "The message arriving.", "تصف were waiting ما كان يحدث، ثم وقع الحدث القصير arrived."]
+      ]
+    },
+    {
+      "pages": [49],
+      "items": [
+        ["While the team was working, a message ___.", "arrived", "arrive", "يحكي المتحدث عن حدث قصير وقع أثناء عمل الفريق، فيستخدم الماضي arrived."],
+        ["Which action continued for a while? We were watching the rocket when a message arrived.", "Watching the rocket.", "The message arriving.", "تصف were watching الحدث المستمر."]
+      ]
+    },
+    {
+      "pages": [50],
+      "passage": "A visitor told our class about her job. She protects information online. My friend wants to hear about this job again.",
+      "items": [
+        ["What does the visitor protect?", "Information online.", "School buildings.", "الجملة الثانية تحدّد الشيء الذي تحميه الزائرة."],
+        ["Who wants to hear more?", "The speaker's friend.", "The visitor.", "تبدأ الجملة الأخيرة بـ My friend، وهو الشخص الذي يريد معرفة المزيد."],
+        ["Which title fits this passage best?", "Learning About a Job", "A New School Building", "يتحدث النص عن مهنة الزائرة وما تعلّمه الطلاب عنها."]
+      ]
+    },
+    {
+      "pages": [51],
+      "passage": "Host: What do you like about your job?\nGuest: I get to try new things. I write about them so other people can choose.",
+      "items": [
+        ["What does the guest enjoy?", "Trying new things.", "Reading old letters.", "جاء الجواب بعد سؤال المذيع مباشرة بعبارة try new things."],
+        ["Why does the guest write?", "To help people choose.", "To invite people to a show.", "توضح عبارة so other people can choose الهدف من الكتابة."],
+        ["Which question asks for an opinion about a job?", "What do you like about it?", "When did you start?", "السؤال الأول يطلب ما يعجب الشخص، أما When فتسأل عن الوقت."]
+      ]
+    },
+    {
+      "pages": [53],
+      "items": [
+        ["The officer ___ found my rabbit is here.", "who", "which", "كلمة officer تدل على شخص، فنربطها بالجملة الوصفية باستعمال who."],
+        ["Which sentence describes a thing?", "The truck which carries water is red.", "The firefighter who helped us is here.", "الاسم truck يشير إلى شيء ووُصف بـ which. في الجملة الأخرى وُصف شخص."]
+      ]
+    },
+    {
+      "pages": [54, 55],
+      "items": [
+        ["An unusual message arrived from a stranger. Which word tells you the sender was unknown?", "Stranger.", "Message.", "كلمة stranger تصف شخصًا لا تعرفه. أما message فهي الرسالة نفسها."],
+        ["An email asks for your password. Which reply keeps it private?", "I will check with a trusted adult.", "Here is my password.", "طلب مساعدة شخص بالغ موثوق يُبقي كلمة المرور سرية."]
+      ]
+    },
+    {
+      "pages": [15, 19, 20],
+      "items": [
+        ["A fish swims with its fins. What do the fins help it do?", "Move through water.", "Fly through the air.", "توضح الجملة وظيفة الزعانف في السباحة."]
+      ]
+    },
+    {
+      "pages": [23, 25],
+      "items": [
+        ["‘I fell and hurt my knee.’ Which part of the body hurts?", "A part of the leg.", "A part of the arm.", "الركبة knee جزء من الساق."]
+      ]
+    },
+    {
+      "pages": [27, 28, 29, 31],
+      "items": [
+        ["Which food word can follow ‘a few’?", "Eggs.", "Milk.", "تأتي a few مع اسم معدود في الجمع مثل eggs. أمّا milk فغير معدود."]
+      ]
+    },
+    {
+      "pages": [39, 42, 43, 44, 45],
+      "items": [
+        ["‘I enjoy concerts. I am interested in ___.’", "music", "cooking", "يستمع الناس في الحفلات الموسيقية إلى الموسيقى، فيناسبها music."]
+      ]
+    },
+    {
+      "pages": [41],
+      "items": [
+        ["I have never seen a pyramid. How many pyramids have I seen?", "None.", "One.", "تعني never أن الرؤية لم تحدث حتى الآن."]
+      ]
+    },
+    {
+      "pages": [47, 57],
+      "items": [
+        ["Which word names a person's job?", "Astronaut.", "Rocket.", "رائد الفضاء astronaut صاحب مهنة، والصاروخ rocket مركبة."]
+      ]
+    }
+  ]
+}

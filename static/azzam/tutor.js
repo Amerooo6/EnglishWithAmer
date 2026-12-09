@@ -46,6 +46,8 @@
   }
 
   const indexBase = new URL(".", document.currentScript.src);
+  const practiceUrl = document.currentScript.dataset.practiceUrl;
+  let practiceData;
   const bookWords = [["cousin", "ابن العم أو الخال أو ابنتهما", "جار", "My cousin is visiting us."],
     ["aunt", "عمّة أو خالة", "جدّة", "My aunt lives near our house."],
     ["chores", "أعمال منزلية", "ألعاب", "We share the chores at home."],
@@ -131,6 +133,7 @@
   const messages = byId('msgs'), choices = byId('qs'), form = byId('f'), input = byId('q');
   const grades = {4:'الرابع',5:'الخامس',6:'السادس'};
   let grade, current, activePage;
+  let awaitingQuizPage = false;
 
   function say(text, who='b', lang='ar') {
     const item = document.createElement('div');
@@ -158,6 +161,7 @@
   function chooseGrade() {
     turn++;
     grade = current = activePage = null;
+    awaitingQuizPage = false;
     messages.replaceChildren();
     say('أهلًا، أنا عزّام 🦅 في أيّ صف تدرس؟');
     options(Object.entries(grades).map(([key,label]) => [label, () => {
@@ -192,9 +196,10 @@
 
   function newQuestion() {
     turn++;
+    awaitingQuizPage = false;
     current = activePage = null;
     say('ما الذي لفت انتباهك في Top Goal ' + (grade-3) + '؟ اكتب كلمة بالعربية أو الإنجليزية، أو اكتب رقم الصفحة.');
-    options([...lessonSuggestions(), ['تصفّح كتابي',()=>openBook()], ['تغيير الصف',chooseGrade]],true);
+    options([['اختبرني في صفحة',askPracticePage], ...lessonSuggestions(), ['تصفّح كتابي',()=>openBook()], ['تغيير الصف',chooseGrade]],true);
   }
 
   function addSources(page) {
@@ -229,7 +234,7 @@
 
   function followups(row) {
     const sourceLabel = isPastList(row) ? 'قائمة أفعال دروسي مع الصفحات' : 'من كتابي مع الصفحات';
-    options([['أمثلة أكثر',()=>practiceExample(row)], [sourceLabel,()=>sourceExamples(row)], ['جرّبني',quiz]],true);
+    options([['أمثلة أكثر',()=>practiceExample(row)], [sourceLabel,()=>sourceExamples(row)], ['جرّبني',quiz], ...practiceAction(row[1])],true);
   }
 
   function explain(row, repeat=false) {
@@ -461,8 +466,120 @@
       const word = page.v.find(term=>/^[a-z]{3,}$/.test(term) && /[aeiou]/.test(term));
       if (word) choices.push(['تدرّب على تهجئة '+word,()=>spelling(page,word)]);
     }
-    options([...choices.slice(0,2),['سؤال جديد',newQuestion]],true);
+    options([...practiceAction(page.p),...choices.slice(0,2),['سؤال جديد',newQuestion]],true);
   }
+  const isPracticePage = p => Number.isInteger(p) && p>=10 && p<=57;
+  function practiceAction(page) {
+    return isPracticePage(page) ? [['اختبرني',()=>startPractice(page)]] : [];
+  }
+
+  function askPracticePage() {
+    awaitingQuizPage = true;
+    current = activePage = null;
+    say('اكتب رقم الصفحة المطبوع في كتاب الصف '+grades[grade]+'.');
+    options([['تصفّح كتابي',()=>openBook()], ['سؤال جديد',newQuestion], ['تغيير الصف',chooseGrade]],true);
+    input.focus();
+  }
+
+  function getPracticeData() {
+    if (!practiceData) {
+      practiceData = fetch(practiceUrl).then(response=>{
+        if (!response.ok) throw new Error('lesson practice unavailable');
+        return response.json();
+      }).catch(error=>{ practiceData = null; throw error; });
+    }
+    return practiceData;
+  }
+
+  function questionsForPage(page,data) {
+    const bank = data.grades[grade].filter(block=>block.pages.includes(page.p))
+      .flatMap(block=>block.items.map(([prompt,answer,other,why])=>({prompt,answer,other,why,passage:block.passage})));
+    bank.push(...data.units.filter(item=>item.grade===grade && item.page===page.p));
+    for (const row of lessons.filter(row=>row[0]===grade && row[1]===page.p)) {
+      bank.push({prompt:row[7],answer:row[8][row[9]],other:row[8][1-row[9]],why:row[10]});
+    }
+    const known = [...vocabulary.filter(row=>row[0]===grade).map(row=>row.slice(1)),...bookWords];
+    // Give page keywords priority over incidental words in the book index.
+    const words = known.filter(([word])=>appearsOn(page,word))
+      .sort((a,b)=>Number(page.v.includes(b[0]))-Number(page.v.includes(a[0])));
+    for (const [word,answer,other,example] of words) {
+      bank.push({prompt:'ما معنى '+word+' في هذه الجملة؟',passage:example,answer,other,why:'معنى '+word+' هنا «'+answer+'».'});
+    }
+    return bank;
+  }
+
+  async function startPractice(first,last=first) {
+    const ticket = turn;
+    awaitingQuizPage = false;
+    current = activePage = null;
+    if (!isPracticePage(first) || !isPracticePage(last)) {
+      say('تدريبات الوحدات الأربع تغطّي الصفحات من 10 إلى 57.');
+      return askPracticePage();
+    }
+    let pages, data;
+    try { [pages,data] = await Promise.all([getBook(grade),getPracticeData()]); }
+    catch {
+      if (turn!==ticket) return;
+      say('تعذّر تحميل تدريب الصفحة. حاول فتح التدريب مرة أخرى.');
+      options([['إعادة المحاولة',()=>startPractice(first,last)],['سؤال جديد',newQuestion]],true);
+      return;
+    }
+    if (turn!==ticket) return;
+    const selected = pages.filter(page=>page.p>=first && page.p<=last);
+    if (!selected.length || selected.length!==last-first+1) {
+      say('لم أجد رقم الصفحة في فهرس كتاب الصف '+grades[grade]+'.');
+      return askPracticePage();
+    }
+    const groups = selected.map(page=>questionsForPage(page,data));
+    const questions = [], seen = new Set();
+    // For two-page videos, draw a question from each page before returning to the first.
+    for (let i=0; i<Math.max(...groups.map(group=>group.length)); i++) {
+      groups.forEach((group,j)=>{
+        const q = group[i];
+        if (q && !seen.has(q.prompt)) {
+          questions.push({...q,page:selected[j].p});
+          seen.add(q.prompt);
+        }
+      });
+    }
+    if (!questions.length) {
+      say('لم أُعِدّ تدريبًا لهذه الصفحة بعد. يمكنك مراجعتها في الكتاب أو اختيار صفحة أخرى.');
+      options([['فتح ص '+first,()=>openBook(first)],['اختر صفحة أخرى',askPracticePage],['سؤال جديد',newQuestion]],true);
+      return;
+    }
+    say('تدريب الصف '+grades[grade]+' · '+(first===last?'ص '+first:'ص '+first+'–'+last));
+    let previousPassage;
+    function present(i) {
+      const q = questions[i];
+      say('السؤال '+(i+1)+' · ص '+q.page);
+      if (q.passage && q.passage!==previousPassage) {
+        say('اقرأ هذا المثال التدريبي.');
+        say(q.passage,'b','en');
+      }
+      previousPassage = q.passage;
+      say(q.prompt,'b',/[\u0600-\u06ff]/.test(q.prompt)?'ar':'en');
+      const answers = Math.random()<0.5 ? [q.answer,q.other] : [q.other,q.answer];
+      options(answers.map(answer=>[answer,()=>{
+        const correct = answer===q.answer;
+        say(correct?'أحسنت!':'الإجابة الصحيحة');
+        if (!correct) say(q.answer,'b',/[\u0600-\u06ff]/.test(q.answer)?'ar':'en');
+        say(!correct && q.contrast ? q.contrast+' '+q.why : q.why);
+        const next = i+1;
+        const actions = [];
+        if (next<questions.length) {
+          if (next%2===0) say('هل ترغب في متابعة التدريب على الدرس؟');
+          actions.push([next%2===0?'أريد المزيد':'السؤال التالي',()=>present(next)]);
+        } else {
+          say(first===last?'أكملت تدريب هذه الصفحة.':'أكملت تدريب هاتين الصفحتين.');
+          actions.push(['اختر صفحة أخرى',askPracticePage]);
+        }
+        actions.push(['مراجعة ص '+q.page,()=>openBook(q.page)],['سؤال جديد',newQuestion]);
+        options(actions);
+      }]));
+    }
+    present(0);
+  }
+
   function spelling(page,word) {
     const pos = word.search(/[aeiou]/), missing = word[pos], other = missing==='a'?'o':'a';
     const letters = pos%2 ? [missing,other] : [other,missing];
@@ -566,8 +683,16 @@
     const cleaned = norm(query).replace(/top goal [123]\b/g,'').trim();
     if (cleaned === 'تغيير الصف') return chooseGrade();
     if (cleaned === 'سؤال جديد' || cleaned === 'سوال جديد') return newQuestion();
+    const practiceRequest = /^(?:اختبرني|اختبار|كويز)(?: (?:في|عن))?(?: (?:هذا الدرس|الدرس))?\s*(?:(?:ال)?صفح[ةه]|ص|page)?\s*(\d{1,3})?$/.exec(cleaned);
+    if (awaitingQuizPage || practiceRequest) {
+      const selected = cleaned.match(/^(?:(?:ال)?صفح[ةه]|ص|page)?\s*(\d{1,3})$/)?.[1] || practiceRequest?.[1];
+      if (selected) return startPractice(Number(selected));
+      const knownPage = current?.[1] ?? activePage?.p;
+      if (practiceRequest && knownPage) return startPractice(knownPage);
+      return askPracticePage();
+    }
     if (current && /^(?:ليش|لماذا|ليه|كيف|ما فهمت|مافهمت|وضح اكثر|اعد الشرح|اشرح مر[ةه] ثاني[ةه])(?: (?:ذلك|كذا|هذا))?$/.test(cleaned)) return explain(current,true);
-    if (current && /^(?:جربني|اختبرني|سؤال تدريبي|تمرين)$/.test(cleaned)) return quiz();
+    if (current && /^(?:جربني|سؤال تدريبي|تمرين)$/.test(cleaned)) return quiz();
     if (current && moreRequest.test(cleaned)) return practiceExample(current);
     const mode = sourceRequest.test(cleaned) ? 'source'
       : /(?:^| )(?:مثال|امثل[ةه]|examples)(?: |$)/.test(cleaned) ? 'example' : 'explain';
@@ -630,7 +755,6 @@
     if (matched.length>1) return clarifyLessons(matched.slice(0,2),mode,'سؤالك يحتمل فكرتين. أيّ واحدة تقصد؟');
     const justPage = /^(?:(?:اشرح|افتح|اعرض)\s*(?:لي\s*)?)?(?:(?:ال)?صفح[ةه]|ص|page|p)?\s*\d{1,3}$/.test(cleaned);
     if (justPage && pool.length===1) return explain(pool[0]);
-    if (justPage && pool.length>1) return clarifyLessons(pool,mode,'بأيّ فكرة من هذه الصفحة نبدأ؟');
     const simpleSource = /^(?:(?:ممكن|ابغي|ابغى|ابي|اريد|اعطني|عطني) )?(?:من (?:الكتاب|كتابي|دروسي|درسي)|(?:قا[ئي]م[ةه]|جدول)(?: (?:الكلمات|الافعال|بالافعال|من دروسي|من الكتاب))?)(?: مع (?:ارقام )?الصفحات)?$/;
     if (current && pageNumber===null && simpleSource.test(cleaned)) return sourceExamples(current);
     const preferredPage = current?.[1] ?? activePage?.p;
@@ -653,9 +777,17 @@
     grade = resourceGrade;
     messages.replaceChildren();
     say('أهلًا بك في كتاب الصف ' + grades[grade] + '.');
-    newQuestion();
     openPanel(true);
     const page = entry.get('p');
+    if (entry.get('mode')==='quiz') {
+      const end = Number(entry.get('end'));
+      if (/^\d{1,3}$/.test(page || '')) {
+        const first = Number(page);
+        startPractice(first, end===first+1 ? end : first);
+      } else askPracticePage();
+      return;
+    }
+    newQuestion();
     if (/^\d{1,3}$/.test(page || '')) {
       input.value = 'صفحة ' + page;
       form.requestSubmit();
