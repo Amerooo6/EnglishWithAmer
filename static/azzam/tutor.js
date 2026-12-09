@@ -81,10 +81,56 @@
     ["headache", "صداع", "سعال", "I have a headache."],
     ["cough", "سعال", "زكام", "I have a cough."],
     ["windy", "عاصف", "مشمس", "It is windy. Hold your hat!"]];
+  // One likely mix-up, its diagnostic cue, a new practice example and terms to check in the index.
+  const lessonGuides = {
+    'كم مرة؟': ['هل أسأل عن الوقت أم التكرار؟', 'إذا كان جوابك «كل يوم» أو «أحيانًا» فالسؤال هو How often. أمّا الساعة فتجيب عن What time.', 'How often do you swim? I usually swim on Fridays.', 'always|sometimes|rarely|never'],
+    'الواجب والنصيحة': ['هل هي قاعدة أم نصيحة؟', 'اقرأ الموقف أولًا. في الحافلة ربط الحزام قاعدة، وشرب الماء قبل الرحلة نصيحة.', 'You must wear a seat belt. You should bring water.', 'helmet|medicine|toothache'],
+    'توقّع الطقس': ['أقول rain أم raining؟', 'في التوقّع يأتي أصل الفعل بعد going to. انظر إلى الغيوم وقل rain.', 'It is going to rain tonight. It is going to snow tomorrow.', 'rain|sunny|cloudy'],
+    'السؤال بـ Did': ['أقول go أم went بعد Did؟', 'Did تحمل علامة الماضي. قارن went في الخبر مع go بعد Did في السؤال.', 'Lina went home. Did Lina go home?', 'went|played|watched'],
+    'أفعال الماضي': ['هل أضيف ed لكل فعل؟', 'جرّب الفعلين play وgo في جملة عن أمس. الأول يصبح played، والثاني له صيغة خاصة هي went.', 'Yesterday, I cleaned my room. Yesterday, I ate lunch at home.', 'played|watched|went'],
+    'كيف حدث الفعل؟': ['هل أصف السرعة أم الصوت؟', 'إذا سمعت همسًا فالفكرة هي انخفاض الصوت. استخدم quietly. وإذا رأيت حركة بطيئة فاختر slowly.', 'Omar walks slowly. He speaks quietly.', 'slowly|quickly|quietly|loudly'],
+    'السبب والنتيجة': ['كيف أعرف أيهما السبب؟', 'اسأل «لماذا؟». إذا كان الجواب هو المطر، فضعه بعد because. وإذا بدأت بالمطر، فضع ما حدث بسببه بعد so.', 'We stayed inside because it rained. It rained, so we stayed inside.', 'because|tired|slept'],
+    'الربط بين فكرتين': ['أختار and أم but؟', 'اقرأ الفكرتين. هل تضيف الثانية شيئًا مشابهًا، أم فيها فرق يستحق الانتباه؟ استخدم but عند إبراز الفرق.', 'I can run and jump. I can run, but I can’t swim.', 'but|contrasts|connects'],
+    'أفعال الحالة والحركة': ['لماذا أقول I like حتى الآن؟', 'عندما تخبرني بما تحبّ، فإنك تصف شعورك. وعندما تخبرني بما تفعله أمامي، يمكنك وصف الحركة الجارية بـ ing.', 'I like apples. I am eating an apple now.', 'love|want|believe|walk'],
+    'حدث مستمر وحدث قصير': ['أيّ حدث يأخذ ing؟', 'تخيّل المشهد عند رنين الهاتف. ماذا كان الشخص يفعل في تلك اللحظة؟ ذلك هو الحدث الذي تصفه بـ was أو were ثم ing.', 'I was drawing when the phone rang.', 'sleeping|hiking|heard|saw'],
+    'السؤال بالمضارع التام': ['أبدأ بـ Have أم Has؟', 'انظر إلى صاحب الفعل. مع she نبدأ بـ Has، ومع they نبدأ بـ Have. يبقى التصريف الثالث نفسه في السؤالين.', 'Has she tried it? Have they tried it?', 'tried|made|bought|worn'],
+    'النصيحة والتحذير': ['متى تكون النصيحة أقوى؟', 'إن كان التأخر سيؤدي إلى فوات الحافلة، استخدم had better لتلفت الانتباه إلى النتيجة. بعد better يأتي الفعل مباشرة.', 'You should take a jacket. You had better hurry or you’ll miss the bus.', 'better|warnings|advice'],
+    'أفعال الطبخ': ['أصبّ أم أحرّك؟', 'راقب مكان السائل. إذا انتقل من الإبريق إلى الكوب فالفعل pour. إذا دارت الملعقة داخل الكوب فالفعل stir.', 'Pour the milk into the cup. Stir the milk with a spoon.', 'pour|stir|measure|mix'],
+    'الشرط الصفري': ['هل يحدث ذلك كل مرة؟', 'جرّب إضافة «كلما». إذا بقي المعنى صحيحًا، فأنت تصف عادة أو حقيقة. استخدم المضارع البسيط في الجزأين.', 'If ice melts, it turns into water.', 'zero|conditional'],
+    'المبني للمجهول': ['هل أبدأ بالفاعل أم بما وقع عليه الفعل؟', 'قارن بدايتي الجملتين. إذا بدأت بالنباتات لتخبرنا بما يحدث لها، استخدم are ثم التصريف الثالث.', 'We water the plants. The plants are watered every day.', 'eat|eaten|seen|found'],
+    'التعبير عن الاحتمال': ['هل أقول might rain أم might rains؟', 'حتى مع it يبقى الفعل بعد might بصيغته الأساسية. ضع rain مباشرة بعد might.', 'It might rain. The bus may arrive soon.', 'might|possible|likely|unlikely'],
+    'أحداث قريبة بالمضارع التام': ['أختار just أم yet؟', 'إذا انتهيت قبل لحظات فاختر just. وإذا كنت تسأل صاحبك هل انتهى حتى الآن، ضع yet في نهاية السؤال.', 'I have just eaten. Have you eaten yet?', 'just|yet|already|ever'],
+    'الماضي المستمر': ['ما الذي كان يحدث عند وصولي؟', 'حدّد المشهد الذي كان مستمرًا لحظة وصولك. مع شخص واحد مثل Ali استخدم was، ومع الأصدقاء استخدم were، ثم فعلًا ينتهي بـ ing.', 'Ali was waiting when I arrived. His friends were waiting too.', 'waiting|watching|sleeping|started'],
+    'مَن يساعد في الحريق؟': ['هل أقصد الشخص أم المركبة أم المكان؟', 'ابحث عمّن يستطيع قيادة المركبة. firefighter هو الشخص، وfire truck ما يقوده، وfire station المكان.', 'The firefighter is at the fire station. The fire truck is outside.', 'firefighter|fire truck|fire station|ambulance'],
+    'متى أستخدم who وwhich؟': ['أنظر إلى أي كلمة قبل الفراغ؟', 'ابحث عن الاسم الذي تريد وصفه. في المثال الأول الاسم طفل، وفي الثاني دراجة. لهذا يتغيّر ضمير الوصل.', 'The boy who won is here. The bike which he won is blue.', 'firefighter|police officer|fire truck'],
+    'الشرط الأول': ['أين أضع will؟', 'إذا توقعت نتيجة في الغد فضع will في جزء النتيجة. في هذا النمط يأتي المضارع البسيط بعد if.', 'If I finish tonight, I will call you.', 'future|condition|consequence']
+  };
+  const wordExamples = {
+    quickly:'The bus is here. We walk quickly.', slowly:'The baby takes one step and then another. She walks slowly.',
+    quietly:'The baby is asleep. Please speak quietly.', loudly:'The fans cheer loudly at the game.',
+    carefully:'This cup can break. Hold it carefully.', stir:'Stir the tea with a spoon.', pour:'Pour some water into my glass.',
+    measure:'Measure two cups of flour.', mix:'Mix the flour and water together.', dough:'Roll the dough before you bake it.',
+    firefighter:'A firefighter helps put out fires.', 'fire truck':'The fire truck carries a long hose.',
+    'fire station':'The crew returns to the fire station.', ambulance:'An ambulance takes the patient to hospital.',
+    cousin:'My aunt’s son is my cousin.', aunt:'My mother’s sister is my aunt.', chores:'Washing the dishes is one of my chores.',
+    cave:'We need a light inside the cave.', waterfall:'We hear the waterfall before we see it.', toothache:'My tooth hurts. I have a toothache.',
+    kangaroo:'The baby kangaroo rides in a pouch.', rainbow:'Look at the colors of the rainbow.', weather:'What is the weather like today?',
+    pilot:'The pilot lands the plane.', airport:'Our plane leaves from the airport.', architect:'The architect draws a plan for our school.',
+    passport:'I show my passport at the airport.', suitcase:'I pack my shoes in my suitcase.', bracelet:'The bracelet fits around my wrist.',
+    camping:'We take a tent when we go camping.', hiking:'Wear good shoes when you go hiking.', butterfly:'A butterfly lands on a flower.',
+    beetle:'The little beetle crawls under a leaf.', helmet:'Put on your helmet before you ride.', satellite:'A satellite sends pictures of Earth.',
+    whistle:'I hear the whistle at the end of the game.', stream:'The water in the stream flows past our camp.',
+    semester:'We have a new class this semester.', journalist:'The journalist asks questions for a news story.',
+    violin:'I use a bow to play the violin.', photographer:'The photographer uses a camera at the game.',
+    bridge:'The bridge takes us across the river.', ingredients:'What ingredients do we need for soup?',
+    panda:'The panda sits beside the bamboo.', island:'We sail to the island.', forest:'Birds build nests in the forest.',
+    headache:'My head hurts. I have a headache.', cough:'I have a cough and need some water.', windy:'The flags are moving. It is windy today.'
+  };
+
   const byId = id => document.getElementById(id);
   const messages = byId('msgs'), choices = byId('qs'), form = byId('f'), input = byId('q');
   const grades = {4:'الرابع',5:'الخامس',6:'السادس'};
-  let grade, current;
+  let grade, current, activePage;
 
   function say(text, who='b', lang='ar') {
     const item = document.createElement('div');
@@ -111,7 +157,7 @@
 
   function chooseGrade() {
     turn++;
-    grade = current = null;
+    grade = current = activePage = null;
     messages.replaceChildren();
     say('أهلًا، أنا عزّام 🦅 في أيّ صف تدرس؟');
     options(Object.entries(grades).map(([key,label]) => [label, () => {
@@ -125,70 +171,150 @@
 
   function lessonSuggestions() {
     const available = lessons.filter(row => row[0] === grade);
-    const unitFour = available.filter(row => row[1] >= 46 && row[1] <= 57);
-    return [...topics(unitFour.slice(0, 2)), ['كل موضوعات صفّي', () => {
+    return [['كل موضوعات صفّي', () => {
       say('اختر موضوعًا أو اكتب الكلمة التي تريد فهمها.');
       options([...topics(available), ...bookActions()], true);
     }]];
   }
 
-  function videoActions(page) {
-    if (!page || typeof libraryResources === 'undefined') return [];
-    const match = libraryResources.find(resource => {
+  function lessonVideo(page) {
+    if (!page || typeof libraryResources === 'undefined') return null;
+    return libraryResources.find(resource => {
       if (resource.kind !== 'clip' || resource.grade !== grade-3) return false;
       const range = resource.title.match(/^صفحة (\d+)(?:\s*[–-]\s*(\d+))?$/);
       return range && page >= Number(range[1]) && page <= Number(range[2] || range[1]);
     });
-    return match ? [['شاهد مقطع ص ' + page, () => { location.href = match.url; }]] : [];
+  }
+  function videoActions(page) {
+    const clip = lessonVideo(page);
+    return clip ? [['شاهد مقطع ص ' + page, () => { location.href = clip.url; }]] : [];
   }
 
   function newQuestion() {
     turn++;
-    current = null;
-    say('ما الذي لفت انتباهك في Top Goal ' + (grade-3) + '؟ اكتب كلمة بالعربية أو الإنجليزية، أو اختر فكرة لتبدأ.');
+    current = activePage = null;
+    say('ما الذي لفت انتباهك في Top Goal ' + (grade-3) + '؟ اكتب كلمة بالعربية أو الإنجليزية، أو اكتب رقم الصفحة.');
     options([...lessonSuggestions(), ['تصفّح كتابي',()=>openBook()], ['تغيير الصف',chooseGrade]],true);
+  }
+
+  function addSources(page) {
+    const item = say('');
+    const link = document.createElement('a');
+    link.href = byId('book-'+grade).href;
+    link.textContent = 'Top Goal '+(grade-3)+' · كتاب الطالب ص '+page;
+    link.onclick = event => { event.preventDefault(); openBook(page); };
+    item.append(link);
+    const clip = lessonVideo(page);
+    if (clip) {
+      item.append(document.createTextNode(' · '));
+      const video = document.createElement('a');
+      video.href = clip.url;
+      video.textContent = 'شاهد درس الصفحة';
+      item.append(video);
+    }
+  }
+
+  const pastSources = {
+    4:[{page:48,regular:['play:played','watch:watched'],irregular:['go:went']},
+       {page:50,regular:['ask:asked'],irregular:['see:saw','come:came']}],
+    5:[{page:84,regular:['visit:visited','pack:packed'],irregular:['buy:bought','bring:brought']},
+       {page:72,regular:[],irregular:['hear:heard','see:saw']}],
+    6:[{page:48,regular:['start:started','wait:waited'],irregular:['send:sent','go:went']},
+       {page:50,regular:['visit:visited'],irregular:['hear:heard','tell:told']}]
+  };
+
+  function isPastList(row) {
+    return row[2]==='أفعال الماضي';
+  }
+
+  function followups(row) {
+    const sourceLabel = isPastList(row) ? 'قائمة أفعال دروسي مع الصفحات' : 'من كتابي مع الصفحات';
+    options([['أمثلة أكثر',()=>practiceExample(row)], [sourceLabel,()=>sourceExamples(row)], ['جرّبني',quiz]],true);
   }
 
   function explain(row, repeat=false) {
     current = row;
-    say(repeat ? row[6] : row[4]);
-    say(row[5],'b','en');
-    const item = say('');
-    const link = document.createElement('a');
-    link.href = byId('book-'+grade).href;
-    link.target = '_blank'; link.rel = 'noopener';
-    link.textContent = 'كتاب الطالب · Top Goal '+(grade-3)+' · ص '+row[1];
-    item.append(link);
-    const related = lessons.find(other => other[0] === grade && other[1] === row[1] && other !== row);
-    const explore = related
-      ? [[row[2] === 'أفعال الماضي' && related[2] === 'السؤال بـ Did'
-        ? 'لماذا نقول Did you go?' : 'استكشف: '+related[2], () => explain(related)]]
-      : [];
-    const examples = row[0] === 4 && row[1] === 48 && row[2] === 'أفعال الماضي'
-      ? [['أمثلة أكثر', () => showExtraPastExamples(row)], ['قائمة أفعال دروسي مع الصفحات', () => showPastVerbExamples(row)]] : [];
-    say(examples.length ? 'هل ترغب في أمثلة أكثر، أو قائمة بالأفعال من دروسك مع أرقام الصفحات؟'
-      : 'هل تجرّب سؤالًا على هذه الفكرة؟ يمكنك أيضًا كتابة سؤال متابعة.');
-    options([...examples, ['جرّبني',quiz], ...explore, ...videoActions(row[1]), ['تصفّح الكتاب',()=>openBook(row[1])], ['أعد الشرح',()=>explain(row,true)], ['سؤال جديد',newQuestion]], true);
+    activePage = null;
+    const guide = lessonGuides[row[2]];
+    say(repeat && guide ? guide[1] : repeat ? row[6] : row[4]);
+    say(repeat && guide ? guide[2] : row[5],'b','en');
+    if (isPastList(row) && grade!==4) say('يمكنك رؤية أفعال من هذا النوع في صفحة كتابك.');
+    addSources(row[1]);
+    if (guide && !repeat) {
+      const tip = say('');
+      const detail = document.createElement('details');
+      const title = document.createElement('summary');
+      title.textContent = guide[0];
+      const body = document.createElement('div');
+      body.textContent = guide[1];
+      detail.append(title,body);
+      tip.append(detail);
+    }
+    say(isPastList(row) ? 'هل تريد أمثلة أكثر، أم قائمة بأفعال دروسك مع الصفحات؟'
+      : 'هل تريد مثالًا آخر، أم نبحث عن كلمات هذا الدرس في كتابك؟');
+    followups(row);
   }
 
-  function showExtraPastExamples(row) {
+  function practiceExample(row) {
     current = row;
-    say('أمثلة تدريبية إضافية');
-    say('منتظم');
-    say('Yesterday, I cleaned my room. (clean → cleaned)','b','en');
-    say('غير منتظم');
-    say('Yesterday, I ate lunch at home. (eat → ate)','b','en');
-    options([['قائمة أفعال دروسي مع الصفحات', () => showPastVerbExamples(row)], ['جرّبني',quiz], ...bookActions(row[1])], true);
+    activePage = null;
+    const guide = lessonGuides[row[2]];
+    say('مثال للتدريب');
+    if (isPastList(row)) {
+      say('فعل منتظم'); say('Yesterday, I cleaned my room. (clean → cleaned)','b','en');
+      say('فعل غير منتظم'); say('Yesterday, I ate lunch at home. (eat → ate)','b','en');
+    } else {
+      say(guide ? guide[2] : wordExamples[row[2]],'b','en');
+    }
+    options([['جرّبني',quiz],['من كتابي مع الصفحات',()=>sourceExamples(row)],['أعد الشرح',()=>explain(row,true)]],true);
   }
 
-  function showPastVerbExamples(row) {
+  function appearsOn(page,term) {
+    return page.v.includes(term) || !term.includes(' ') && page.w.split(' ').includes(term);
+  }
+
+  async function sourceExamples(row) {
     current = row;
-    say('هذه أمثلة من صفحة ٤٨ من Top Goal 1.');
-    say('أفعال منتظمة');
-    say('play → played · watch → watched','b','en');
-    say('فعل غير منتظم');
-    say('go → went','b','en');
-    options([['جرّبني',quiz], ...videoActions(row[1]), ...bookActions(row[1])], true);
+    activePage = null;
+    const ticket = turn;
+    let pages;
+    try { pages = await getBook(grade); }
+    catch {
+      if (turn!==ticket) return;
+      say('تعذّر تحميل فهرس كتابك. افتح صفحة الدرس هنا.'); addSources(row[1]); followups(row); return;
+    }
+    if (turn!==ticket || grade!==row[0]) return;
+    const anchor = pages.find(page=>page.p===row[1]);
+    if (!anchor) { say('أحتاج إلى رقم الصفحة المطبوعة لأتحقق من الكلمات.'); return followups(row); }
+    const guide = lessonGuides[row[2]];
+    const terms = (guide ? guide[3].split('|') : [row[2]]).filter(term=>appearsOn(anchor,term));
+    if (isPastList(row)) {
+      say('هذه صيغ وردت في كتابك. على يسار السهم أصل الفعل، وعلى يمينه الماضي.');
+      for (const list of pastSources[row[0]]) {
+        const page = pages.find(item=>item.p===list.page);
+        if (!page) continue;
+        let shown = false;
+        for (const [label,pairs] of [['منتظمة',list.regular],['غير منتظمة',list.irregular]]) {
+          const matches = pairs.map(pair=>pair.split(':')).filter(([,past])=>appearsOn(page,past));
+          if (!matches.length) continue;
+          say(label+' · ص '+page.p); say(matches.map(pair=>pair.join(' → ')).join(' · '),'b','en');
+          shown = true;
+        }
+        if (shown) addSources(page.p);
+      }
+    } else if (terms.length) {
+      say('كلمات وردت في صفحة درسك · ص '+anchor.p);
+      say(terms.join(' · '),'b','en');
+    } else {
+      say('يمكنك مراجعة الفكرة في صفحة الدرس.');
+    }
+    if (!isPastList(row)) addSources(anchor.p);
+    // Only cite another lesson for an exact indexed vocabulary entry, not a common grammar word.
+    if (!guide) {
+      const other = pages.find(page=>page.p!==anchor.p && page.p<112 && page.v.includes(row[2]));
+      if (other) { say('تظهر الكلمة نفسها أيضًا في ص '+other.p+'.'); addSources(other.p); }
+    }
+    options([['أمثلة أكثر',()=>practiceExample(row)],['جرّبني',quiz],['سؤال جديد',newQuestion]],true);
   }
 
   function quiz() {
@@ -196,6 +322,7 @@
     say(row[7],'b',/[\u0600-\u06ff]/.test(row[7])?'ar':'en');
     options(row[8].map((label,index)=>[label,()=>{
       say((index===row[9]?'أحسنت! ':'الإجابة المناسبة هي '+row[8][row[9]]+'. ')+row[10]);
+      if (index!==row[9] && lessonGuides[row[2]]) say(lessonGuides[row[2]][1]);
       say('هل تريد الشرح بطريقة أخرى أم لديك سؤال جديد؟');
       options([['أعد الشرح',()=>explain(row,true)],...videoActions(row[1]),['سؤال جديد',newQuestion]],true);
     }]));
@@ -258,21 +385,83 @@
   function label(page) {
     return 'ص '+page.p+' · '+(skills[page.s] || section(page.p));
   }
-  function showPage(page, words=[]) {
-    say('من كتاب الصف '+grades[grade]+' · ص '+page.p+(skills[page.s]?' · '+skills[page.s]:''));
-    say(section(page.p),'b','en');
-    const terms = page.v.filter(w => /^[a-z][a-z '-]*$/.test(w));
-    const relevant = [...new Set([...words.filter(w => contains(page.w,w) || terms.includes(w)), ...terms])].slice(0,5);
-    if (relevant.length) {
-      say('ابحث في الصفحة عن هذه الكلمات:');
-      say(relevant.join(' · '),'b','en');
+  // A transferable reading/listening strategy is practice until the student supplies a page.
+  const strategies = [
+    {words:'الفكرة الرئيسية|الفكرة الرئيسة|الفكره الرئيسيه|الفكرة العامة|main idea|supporting details',skill:'reading',
+     tip:'اسأل نفسك «عمَّ تتحدث الجمل كلها؟». إجابتك هي الفكرة الرئيسة. أمّا المعلومة التي تشرح جزءًا منها فهي تفصيل.',
+     example:'My cat likes to play. She chases a ball. She jumps into boxes.',
+     prompt:'أي الجمل تخبرنا بالفكرة التي تجمع الجمل الثلاث؟',answers:['My cat likes to play.','She chases a ball.'],right:0,
+     reason:'اللعب يجمع مطاردة الكرة والقفز في الصناديق.'},
+    {words:'ترتيب الاحداث|تسلسل الاحداث|وش صار اول|order of events|first then|sequence',skill:'story',
+     tip:'ابحث عما حدث أولًا، ثم اتبع ما تغيّر بعده. كلمة then تنقلك إلى الحدث التالي.',
+     example:'First, Huda opened the box. Then she took out a kite.',prompt:'ماذا فعلت هدى أولًا؟',
+     answers:['She took out a kite.','She opened the box.'],right:1,reason:'جاء فتح الصندوق بعد كلمة First.'},
+    {words:'كيف استمع|كيف افهم المسموع|كيف احل الاستماع|مهارة الاستماع',skill:'listening',
+     tip:'اقرأ كلمة السؤال قبل أن تستمع. إن بدأ بـ Where فركّز على اسم مكان واحد تسمعه.',
+     example:'Where is Mona? Mona is at the park.',prompt:'أيّ كلمة تنتظر سماعها للإجابة عن Where؟',
+     answers:['Mona','park'],right:1,reason:'تسأل Where عن المكان، وpark اسم مكان.'},
+    {words:'كيف ابدا محادثة|كيف ابدا محادثه|كيف ارد بالانجليزي|كيف اجيب بالانجليزي|مهارة المحادثة',skill:'speaking',
+     tip:'استمع إلى بداية السؤال. إذا سألك صديقك What do you like? فابدأ جوابك بـ I like ثم سمِّ شيئًا تحبّه.',
+     example:'What do you like? I like football.',prompt:'أيّ جواب يسمّي شيئًا تحبّه؟',
+     answers:['I like drawing.','At school.'],right:0,reason:'أخبرت صاحبك بأنك تحب الرسم.'},
+    {words:'كيف اكتب جملة|كيف اكون جملة|رتب الكلمات|ترتيب الكلمات|word order',skill:'writing',
+     tip:'لتكتب جملة خبرية بسيطة، ابدأ بمن يفعل شيئًا، ثم ضع فعله. اقرأ الجملة مرة لتتأكد أنها تخبرنا بشيء كامل.',
+     example:'The bird sings. My sister draws.',prompt:'أيّ ترتيب يخبرنا بما يفعله الطائر؟',
+     answers:['Sings the bird.','The bird sings.'],right:1,reason:'بدأنا بالطائر ثم ذكرنا فعله.'}
+  ];
+
+  function offerStrategy(strategy, pageNumber, test=false) {
+    if (!test) {
+      current = null;
+      say(strategy.tip);
+      say('مثال للتدريب'); say(strategy.example,'b','en');
+      if (pageNumber) addSources(pageNumber);
+      options([['جرّبني',()=>offerStrategy(strategy,pageNumber,true)],['طبّق على درسي',()=>{
+        say('اكتب '+(pageNumber?'كلمة السؤال أو جملته من ص '+pageNumber:'رقم صفحة الدرس أو كلمة من سؤاله')+'.');
+        options([],true);
+      }]],true);
+    } else {
+      say(strategy.prompt);
+      options(strategy.answers.map((answer,i)=>[answer,()=>{
+        say((i===strategy.right?'أحسنت! ':'تأمّل المثال مرة أخرى. ')+strategy.reason);
+        options([['أعد الشرح',()=>offerStrategy(strategy,pageNumber)],['سؤال جديد',newQuestion]],true);
+      }]));
     }
-    const wordChoices = bookWords.filter(([w]) => relevant.includes(w)).slice(0,2)
-      .map(entry => ['معنى '+entry[0],()=>explain(wordLesson([grade,...entry],page.p))]);
-    const lessonChoices = topics(lessons.filter(row=>row[0]===grade && row[1]===page.p));
-    const practice = relevant.find(w=>/^[a-z]{3,}$/.test(w) && /[aeiou]/.test(w));
-    const check = practice ? [['جرّب تهجئة كلمة',()=>spelling(page,practice)]] : [];
-    options([...lessonChoices,...wordChoices,...check,...videoActions(page.p), ...bookActions(page.p)],true);
+  }
+
+  const skillHints = {
+    reading:'اقرأ السؤال أولًا. إذا بدأ بـ Who فابحث عن شخص، وإذا بدأ بـ Where فابحث عن مكان. ما الكلمة أو السؤال الذي توقفت عنده؟',
+    story:'حدّد الشخصية التي يتكلم عنها السطر. ما الكلمة أو الجملة التي تريد فهمها في قصتها؟',
+    vocabulary:'اختر كلمة واحدة من الصورة أو من قائمة المفردات. ما الكلمة التي تريد معرفة معناها؟',
+    grammar:'انسخ الجملة التي فيها الفراغ، ومعها الخياران إن وُجدا. أيّ جزء حيّرك؟',
+    listening:'ما الكلمة التي استطعت سماعها؟ اكتبها أو اكتب الخيارين اللذين احتَرْت بينهما.',
+    speaking:'ما الفكرة التي تريد قولها بالإنجليزية؟ اكتبها بكلماتك.',
+    writing:'اكتب الجملة التي تحاول تكوينها، وسنراجع فيها موضعًا واحدًا.',
+    project:'اقرأ أول خطوة في المشروع. أيّ كلمة في التعليمات تريد توضيحها؟'
+  };
+
+  function showPage(page, words=[]) {
+    current = null;
+    activePage = page;
+    const skill = skills[page.s];
+    say('ص '+page.p+' من كتاب الصف '+grades[grade]+' · '+(skill || section(page.p)));
+    const found = words.filter(word=>appearsOn(page,word));
+    if (found.length) { say('ورد في الصفحة'); say(found.slice(0,3).join(' · '),'b','en'); }
+    say(skillHints[page.s] || 'ما الكلمة أو جملة السؤال التي تريد فهمها في هذه الصفحة؟');
+    addSources(page.p);
+    const wordBank = [...vocabulary.filter(entry=>entry[0]===grade).map(entry=>entry.slice(1)), ...bookWords];
+    const ordered = [...new Set([...found, ...page.v])];
+    const entries = ordered.map(term=>wordBank.find(([word])=>word===term)).filter(Boolean);
+    const choices = topics(lessons.filter(row=>row[0]===grade && row[1]===page.p));
+    for (const entry of entries) {
+      if (choices.length>=2) break;
+      choices.push(['معنى '+entry[0],()=>explain(wordLesson([grade,...entry],page.p))]);
+    }
+    if (page.s==='vocabulary' && !choices.length) {
+      const word = page.v.find(term=>/^[a-z]{3,}$/.test(term) && /[aeiou]/.test(term));
+      if (word) choices.push(['تدرّب على تهجئة '+word,()=>spelling(page,word)]);
+    }
+    options([...choices.slice(0,2),['سؤال جديد',newQuestion]],true);
   }
   function spelling(page,word) {
     const pos = word.search(/[aeiou]/), missing = word[pos], other = missing==='a'?'o':'a';
@@ -291,7 +480,7 @@
     const english = text.split(' ').filter(w=>/^[a-z]+$/.test(w) && !ignore.has(w));
     return [...new Set(english)];
   }
-  async function searchBook(text, pageNumber, ticket) {
+  async function searchBook(text, pageNumber, ticket, mode, preferredPage) {
     const g = grade;
     let pages;
     try { pages = await getBook(g); }
@@ -302,14 +491,17 @@
     }
     if (turn!==ticket || grade!==g) return;
     const terms = searchTerms(text);
-    const definitions = bookWords.filter(([w,ar]) => contains(text,w) || norm(ar).length>2 && (contains(text,ar)||contains(text,'ال'+ar)));
+    const knownWords = [...bookWords, ...vocabulary.filter(entry=>entry[0]===grade).map(entry=>entry.slice(1))];
+    const definitions = knownWords.filter(([w,ar]) => contains(text,w) || norm(ar).length>2 && (contains(text,ar)||contains(text,'ال'+ar)));
     const query = [...new Set([...terms,...definitions.map(d=>d[0])])];
     const skill = Object.keys(skills).find(key=>contains(text,key)||contains(text,skills[key]));
     const scope = pageNumber===null ? pages : pages.filter(page=>page.p===pageNumber);
     if (pageNumber!==null && !scope.length) {
+      current = activePage = null;
       say('لم أجد هذا الرقم بين الصفحات المطبوعة المفهرسة لصفّك. تأكّد من الرقم أسفل صفحة الكتاب.');
       options(bookActions(),true); return;
     }
+    const samePage = scope.find(page=>page.p===preferredPage && query.some(term=>appearsOn(page,term)));
     const scored = scope.map(page=>{
       const source = new Set(page.w.split(' '));
       const score = query.reduce((sum,w) => sum+(page.v.includes(w)?8:0)+(source.has(w)?3:0)+(contains(section(page.p),w)?1:0),0)+(skill && page.s===skill ? 4:0);
@@ -317,19 +509,52 @@
     }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score||a.page.p-b.page.p);
     const word = definitions.length===1 && definitions[0];
     if (word) {
-      const hit = scored.find(({page})=>page.v.includes(word[0]) || contains(page.w,word[0]));
-      if (hit) return explain(wordLesson([grade,...word],hit.page.p));
+      const hit = samePage && appearsOn(samePage,word[0]) ? samePage : scored.find(({page})=>appearsOn(page,word[0]))?.page;
+      if (hit) return respondToLesson(wordLesson([grade,...word],hit.p),mode);
     }
     if (pageNumber!==null) return showPage(scope[0],query);
+    if (samePage) return showPage(samePage,query);
     if (scored.length) {
-      const choices = scored.slice(0,4);
+      current = activePage = null;
+      const choices = scored.slice(0,2);
       if (choices.length===1) return showPage(choices[0].page,query);
       say('وجدت هذه الصفحات في كتابك. أيّ صفحة تدرس؟');
-      options([...choices.map(({page})=>[label(page),()=>showPage(page,query)]),...bookActions()],true);
+      options(choices.map(({page})=>[label(page),()=>showPage(page,query)]),true);
     } else {
-      say('لم أتمكّن من تحديد الدرس من هذه الصياغة. اكتب كلمة من المثال أو رقم الصفحة. ويمكنك بدء الاستكشاف بإحدى أفكار صفّك أدناه.');
-      options([...lessonSuggestions(), ...bookActions()],true);
+      current = activePage = null;
+      say('ما الكلمة الإنجليزية أو رقم الصفحة في كتابك؟ يكفيني واحد منهما لأحدّد الدرس.');
+      options([['تصفّح كتابي',()=>openBook()]],true);
     }
+  }
+
+  const moreRequest = /^(?:(?:ممكن|ابغي|ابغى|ابي|اعطني|اريد|هات|عطني|ابغا|لو سمحت) )?(?:امثل[ةه](?: (?:اكثر|اخري|اخرى|اضافي[ةه]|ثاني[ةه]|عليها|عليه))?|مثال(?: (?:اخر|ثاني|ثان|جديد|عليها|عليه))?|more examples|another example|examples)$/;
+  const sourceRequest = /(?:^| )(?:قا[ئي]م[ةه]|جدول|من (?:الكتاب|كتابي|دروسي|درسي)|مع (?:ارقام )?الصفحات|list)(?: |$)/;
+  const naturalAliases = {
+    'كم مرة؟':'كم مره|كم مرة|كم يتكرر', 'الواجب والنصيحة':'لازم|واجب|نصيحه', 'توقّع الطقس':'توقعات الطقس|راح تمطر',
+    'أفعال الماضي':'الماضي|الماضى|الفعل الماضي|regular verbs|irregular verbs', 'السؤال بـ Did':'did not|didn t|بعد did|اسال عن الماضي',
+    'السبب والنتيجة':'السبب والنتيجه|لان|النتيجه', 'الربط بين فكرتين':'ادوات الربط|كلمات الربط',
+    'أفعال الحالة والحركة':'افعال الحاله|افعال الحركه|الحاله والحركه|الحالة والحركة|فعل حالة|فعل حركة',
+    'حدث مستمر وحدث قصير':'while and when|was|were|ماضي مستمر|حدثين في الماضي',
+    'السؤال بالمضارع التام':'have or has|have وhas|التصريف الثالث', 'النصيحة والتحذير':'نصيحه|نصيحة قوية|تحذير|افضل ان',
+    'أفعال الطبخ':'الطهي|طبخ|pour and stir|الفرق بين pour وstir', 'المبني للمجهول':'المجهول|مبني للمجهول',
+    'التعبير عن الاحتمال':'يمكن ان|يمكن يصير|ممكن يحصل', 'أحداث قريبة بالمضارع التام':'تو خلصت|توني خلصت|already and yet',
+    'الماضي المستمر':'past continuous|past progressive|ماضي مستمر|was or were', 'مَن يساعد في الحريق؟':'رجال الاطفاء|الاطفاء',
+    'متى أستخدم who وwhich؟':'ضمائر الوصل|ضمير الوصل|للشخص او للشيء|who and which',
+    'الشرط الأول':'شرط اول|الشرط الاول|مستقبل مع if', 'الشرط الصفري':'شرط صفري|حقيقه عامه|حقيقة عامة'
+  };
+
+  function respondToLesson(row,mode) {
+    current = row;
+    activePage = null;
+    if (mode==='source') return sourceExamples(row);
+    if (mode==='example') return practiceExample(row);
+    return explain(row);
+  }
+
+  function clarifyLessons(rows,mode,question) {
+    current = activePage = null;
+    say(question);
+    options(rows.map(row=>[row[2],()=>respondToLesson(row,mode)]),true);
   }
 
   form.onsubmit = event => {
@@ -338,44 +563,78 @@
     if (!query || form.hidden) return;
     input.value = ''; say(query,'u');
     const ticket = ++turn;
-    if (current && /^(ليش|لماذا|ليه|كيف)( (ذلك|كذا|هذا))?$/.test(norm(query))) {
-      return explain(current, true);
-    }
     const cleaned = norm(query).replace(/top goal [123]\b/g,'').trim();
-    const t = ' '+cleaned+' ';
+    if (cleaned === 'تغيير الصف') return chooseGrade();
+    if (cleaned === 'سؤال جديد' || cleaned === 'سوال جديد') return newQuestion();
+    if (current && /^(?:ليش|لماذا|ليه|كيف|ما فهمت|مافهمت|وضح اكثر|اعد الشرح|اشرح مر[ةه] ثاني[ةه])(?: (?:ذلك|كذا|هذا))?$/.test(cleaned)) return explain(current,true);
+    if (current && /^(?:جربني|اختبرني|سؤال تدريبي|تمرين)$/.test(cleaned)) return quiz();
+    if (current && moreRequest.test(cleaned)) return practiceExample(current);
+    const mode = sourceRequest.test(cleaned) ? 'source'
+      : /(?:^| )(?:مثال|امثل[ةه]|examples)(?: |$)/.test(cleaned) ? 'example' : 'explain';
     const page = cleaned.match(/(?:صفحة|صفحه|الصفحة|الصفحه|ص|page|\bp)\s*(\d{1,3})\b/) || cleaned.match(/^(\d{1,3})$/);
     const pageNumber = page ? Number(page[1]) : null;
-    const pool = lessons.filter(r=>r[0]===grade && (!page || r[1]===Number(page[1])));
-    const requestsExamples = /(?:^| )(?:قائمة|قايمه|قائمه|امثلة|امثله|جدول|list|examples)(?: |$)/.test(cleaned);
-    const verbQuery = t.replace(/ (?:و|ب|وب)(الافعال|الفعل|غير) /g, ' $1 ');
-    const asksAboutVerbTypes = pastVerbTerms.some(term => verbQuery.includes(' '+term+' '));
-    if (asksAboutVerbTypes || requestsExamples && current?.[2] === 'أفعال الماضي') {
-      const lesson = pool.find(row => row[2] === 'أفعال الماضي');
-      if (lesson) return requestsExamples ? showPastVerbExamples(lesson) : explain(lesson);
+    const pool = lessons.filter(row=>row[0]===grade && (pageNumber===null || row[1]===pageNumber));
+    const matchText = cleaned.replace(/(?:^| )و(?=[a-z])/g,' ').replace(/ (?:وب|ب|و)(الافعال|الفعل|غير) /g,' $1 ');
+    const pastTypes = pastVerbTerms.some(term=>contains(matchText,term));
+    if (pastTypes || grade===4 && current && isPastList(current) && /^(?:قائمة|قائمه|قايمه) (?:الافعال|افعال دروسي) مع الصفحات$/.test(cleaned)) {
+      const base = lessons.find(row=>row[0]===4 && row[2]==='أفعال الماضي');
+      const anchor = pastSources[grade][0].page;
+      if (pageNumber===null || pageNumber===anchor) {
+        const row = [...base];
+        row[0] = grade; row[1] = anchor;
+        return respondToLesson(row,mode);
+      }
     }
-    const exactWords = vocabulary.filter(([g,w,meaning])=>g===grade && (!page || pageNumber===52) && (contains(cleaned,w) || contains(cleaned,meaning)));
-    if (exactWords.length===1) return explain(wordLesson(exactWords[0]));
+    const strategy = strategies.find(item=>item.words.split('|').some(term=>contains(matchText,term)));
+    if (strategy) {
+      const reference = activePage?.s===strategy.skill ? activePage.p : null;
+      if (pageNumber===null) {
+        if (!reference) activePage = null;
+        return offerStrategy(strategy,reference);
+      }
+      return getBook(grade).then(pages=>{
+        if (turn!==ticket) return;
+        const page = pages.find(item=>item.p===pageNumber);
+        if (page) { activePage=page; return offerStrategy(strategy,page.p); }
+        return searchBook(cleaned,pageNumber,ticket,mode);
+      }).catch(()=>{ if (turn===ticket) offerStrategy(strategy,null); });
+    }
+    if (grade===6 && (pageNumber===24 || pageNumber===null)
+      && /(?:^| )(?:if|الشرط|شرط|conditional|اذا)(?: |$)/.test(cleaned)
+      && !/(?:^| )(?:first|zero|will|الاول|اول|صفري|الصفري|حقيقة|حقيقه|مستقبل|غدا|tomorrow|always)(?: |$)/.test(cleaned)) {
+      return clarifyLessons(pool.filter(row=>row[1]===24),mode,'هل تقصد شيئًا يحدث كل مرة، أم شيئًا قد يحدث في المستقبل؟');
+    }
+    const exactWords = vocabulary.filter(([g,w,meaning])=>g===grade && (pageNumber===null || pageNumber===52) && (contains(matchText,w) || contains(matchText,meaning)));
+    if (exactWords.length===1) {
+      if (pageNumber===null && activePage && appearsOn(activePage,exactWords[0][1])) {
+        return respondToLesson(wordLesson(exactWords[0],activePage.p),mode);
+      }
+      return respondToLesson(wordLesson(exactWords[0]),mode);
+    }
     if (exactWords.length>1) {
-      say('بأيّ كلمة نبدأ؟');
-      return options(topics(exactWords.map(word => wordLesson(word))),true);
+      const group = pool.find(row=>row[1]===52);
+      // These pairs are contrasted explicitly in the authored explanation.
+      const pair = exactWords.map(entry=>entry[1]).sort().join('|');
+      if (group && ['pour|stir','quickly|slowly','loudly|quietly','fire station|fire truck','fire truck|firefighter','fire station|firefighter'].includes(pair)) return respondToLesson(group,mode);
+      return clarifyLessons(exactWords.slice(0,2).map(word=>wordLesson(word)),mode,'أيّ كلمة منهما تريد أن نبدأ بها؟');
     }
-    const ranked = pool.map(row => {
-      const matches = [row[2], ...row[3].split('|')].map(norm).filter(term => t.includes(' '+term+' '));
-      return {row, score: Math.max(0, ...matches.map(term => term.split(' ').length))};
-    }).filter(match => match.score).sort((a,b) => b.score-a.score);
-    const matched = ranked.filter(match => match.score === ranked[0].score).map(match => match.row);
-    if (matched.length===1) return explain(matched[0]);
-    if (matched.length) {
-      say('أي فكرة تقصد؟');
-      return options([...topics(matched.slice(0, 2)),...bookActions(pageNumber)],true);
-    }
+    const glue = new Set(['and','but','when','so','that','which','who','if','will','past','may','like']);
+    const ranked = pool.map(row=>{
+      const aliases = [row[2], ...row[3].split('|'), ...(naturalAliases[row[2]] || '').split('|').filter(Boolean)];
+      const matches = aliases.map(norm).filter(term=>contains(matchText,term) && (!glue.has(term) || matchText===term || matchText.split(' ').filter(token=>/^[a-z]+$/.test(token)).every(token=>glue.has(token)) || /^(?:how to use|when to use) /.test(matchText)));
+      const score = Math.max(0,...matches.map(term=>term.split(' ').length));
+      return {row,score};
+    }).filter(match=>match.score).sort((a,b)=>b.score-a.score);
+    const matched = ranked.filter(match=>match.score===ranked[0].score).map(match=>match.row);
+    if (matched.length===1) return respondToLesson(matched[0],mode);
+    if (matched.length>1) return clarifyLessons(matched.slice(0,2),mode,'سؤالك يحتمل فكرتين. أيّ واحدة تقصد؟');
     const justPage = /^(?:(?:اشرح|افتح|اعرض)\s*(?:لي\s*)?)?(?:(?:ال)?صفح[ةه]|ص|page|p)?\s*\d{1,3}$/.test(cleaned);
     if (justPage && pool.length===1) return explain(pool[0]);
-    if (justPage && pool.length>1) {
-      say('بأي فكرة من هذه الصفحة نبدأ؟');
-      return options([...topics(pool),...bookActions(pageNumber)],true);
-    }
-    return searchBook(cleaned,pageNumber,ticket);
+    if (justPage && pool.length>1) return clarifyLessons(pool,mode,'بأيّ فكرة من هذه الصفحة نبدأ؟');
+    const simpleSource = /^(?:(?:ممكن|ابغي|ابغى|ابي|اريد|اعطني|عطني) )?(?:من (?:الكتاب|كتابي|دروسي|درسي)|(?:قا[ئي]م[ةه]|جدول)(?: (?:الكلمات|الافعال|بالافعال|من دروسي|من الكتاب))?)(?: مع (?:ارقام )?الصفحات)?$/;
+    if (current && pageNumber===null && simpleSource.test(cleaned)) return sourceExamples(current);
+    const preferredPage = current?.[1] ?? activePage?.p;
+    return searchBook(cleaned,pageNumber,ticket,mode,preferredPage);
   };
 
   const panel=byId('bot'), launcher=byId('fab');
