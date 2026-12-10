@@ -14,9 +14,10 @@ body:has(#bot.on) #eatizaz-notice, #eatizaz-notice[hidden]{display:none}
 </style>
 <script>
 (() => {
-  const end = Date.parse('2026-12-10T17:41:27Z');
+  const originalEnd = Date.parse('2026-12-10T17:41:27Z');
+  const end = Date.parse('2026-12-31T00:00:00+03:00');
   const period = 300000;
-  const key = 'ewa-eatizaz-' + end;
+  const key = 'ewa-eatizaz-' + originalEnd;
   const panel = document.getElementById('eatizaz-notice');
   const image = panel.querySelector('img');
   let next = 0, timer, enabled = false, request = 0;
@@ -29,7 +30,10 @@ body:has(#bot.on) #eatizaz-notice, #eatizaz-notice[hidden]{display:none}
     if (active) timer = setTimeout(render, Math.min(end, next > now ? next : end) - now);
   }
   function sync() {
-    try { next = Number(localStorage.getItem(key)) || next; } catch {}
+    try {
+      const saved = Number(localStorage.getItem(key));
+      next = saved === originalEnd ? end : saved || next;
+    } catch {}
     render();
   }
   function hide(until) {
