@@ -111,6 +111,22 @@ class AzzamTest(unittest.TestCase):
         self.assertEqual(self.page.url, self.site + "resources/top-goal-2-page-52/")
         expect(self.page.locator("h1").first).to_contain_text("52")
 
+    def test_more_questions_stay_on_selected_page(self):
+        self.page.goto(self.site + "resources/top-goal-3-page-54/")
+        self.page.get_by_role("link", name=re.compile("اختبرني يا عزّام")).click()
+        self.choose("A video message.")
+        self.choose("السؤال التالي")
+        self.choose("Her cousin.")
+        self.choose("أريد المزيد")
+        self.see("السؤال 3 · ص 54")
+        self.see("What made Rana think the message was unusual?")
+        self.choose("Her name was spelled wrong.")
+        self.choose("الانتقال إلى ص 55")
+        self.see("السؤال 1 · ص 55")
+        self.choose("Password.")
+        self.choose("إغلاق عزّام")
+        expect(self.page.locator("#bot")).to_be_hidden()
+
     def test_mobile_textbooks_fetch_one_page(self):
         requests = []
         self.page.on("request", lambda request: requests.append(request.url))

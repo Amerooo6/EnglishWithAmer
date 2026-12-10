@@ -572,10 +572,21 @@
       ]
     },
     {
-      "pages": [54, 55],
+      "pages": [54],
       "items": [
-        ["An unusual message arrived from a stranger. Which word tells you the sender was unknown?", "Stranger.", "Message.", "كلمة stranger تصف شخصًا لا تعرفه. أما message فهي الرسالة نفسها."],
-        ["An email asks for your password. Which reply keeps it private?", "I will check with a trusted adult.", "Here is my password.", "طلب مساعدة شخص بالغ موثوق يُبقي كلمة المرور سرية."]
+        ["What arrived while Rana was eating breakfast?", "A video message.", "A phone call.", "وصلت رنا رسالة فيديو (video message) أثناء الإفطار."],
+        ["Who did Rana first think had sent the message?", "Her cousin.", "Her mother.", "في البداية ظنّت رنا أن الرسالة من قريبتها التي تعيش في بلد آخر."],
+        ["What made Rana think the message was unusual?", "Her name was spelled wrong.", "Her cousin sent a photo.", "لاحظت رنا خطأ في كتابة اسمها، ثم استغربت طلب معلوماتها الشخصية."],
+        ["What did Rana do before opening the link?", "She closed the message and told her mom.", "She typed in her password.", "أغلقت رنا الرسالة وأخبرت والدتها قبل أن تضغط على الرابط."],
+        ["How did her cousin react when Rana told her about the message?", "She was confused.", "She was pleased.", "ارتبكت قريبتها (confused) لأنها لم ترسل الرسالة."]
+      ]
+    },
+    {
+      "pages": [55],
+      "items": [
+        ["Which word means a word you use to enter an online account?", "Password.", "Website.", "كلمة المرور (password) تتيح لك الدخول إلى حسابك."],
+        ["Join web and site. Which word do they make?", "Website.", "Webphone.", "تتحد web وsite لتكوّنا website (موقع إلكتروني)."],
+        ["Which opening tells the reader where you were?", "I was at home when the message arrived.", "I felt very surprised.", "تجيب at home (في المنزل) عن سؤال المكان في مخطط الكتابة."]
       ]
     },
     {

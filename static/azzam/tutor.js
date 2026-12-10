@@ -527,9 +527,7 @@
       bank.push({prompt:row[7],answer:row[8][row[9]],other:row[8][1-row[9]],why:row[10]});
     }
     const known = [...vocabulary.filter(row=>row[0]===grade).map(row=>row.slice(1)),...bookWords];
-    // Give page keywords priority over incidental words in the book index.
-    const words = known.filter(([word])=>appearsOn(page,word))
-      .sort((a,b)=>Number(page.v.includes(b[0]))-Number(page.v.includes(a[0])));
+    const words = known.filter(([word])=>page.v.includes(word));
     for (const [word,answer,other,example] of words) {
       bank.push({prompt:'ما معنى '+word+' في هذه الجملة؟',passage:example,answer,other,why:'المقصود في هذه الجملة هو '+word+' ('+answer+').'});
     }
@@ -558,28 +556,28 @@
       say('لم أجد رقم الصفحة في فهرس كتاب الصف '+grades[grade]+'.');
       return askPracticePage();
     }
-    const groups = selected.map(page=>questionsForPage(page,data));
-    const questions = [], seen = new Set();
-    // For two-page videos, draw a question from each page before returning to the first.
-    for (let i=0; i<Math.max(...groups.map(group=>group.length)); i++) {
-      groups.forEach((group,j)=>{
-        const q = group[i];
-        if (q && !seen.has(q.prompt)) {
-          questions.push({...q,page:selected[j].p});
-          seen.add(q.prompt);
-        }
-      });
-    }
+    const bank = questionsForPage(selected[0],data);
+    const prompts = new Set();
+    const questions = bank.filter(q=>{
+      if (prompts.has(q.prompt)) return false;
+      prompts.add(q.prompt);
+      return true;
+    });
+    const exits = [
+      ...(first<last ? [['الانتقال إلى ص '+last,()=>startPractice(last)]] : []),
+      ['اختر صفحة أخرى',askPracticePage],
+      ['إغلاق عزّام',()=>openPanel(false)]
+    ];
     if (!questions.length) {
       say('لم أُعِدّ تدريبًا لهذه الصفحة بعد. يمكنك مراجعتها في الكتاب أو اختيار صفحة أخرى.');
-      options([['فتح ص '+first,()=>openBook(first)],['اختر صفحة أخرى',askPracticePage],['سؤال جديد',newQuestion]],true);
+      options([['فتح ص '+first,()=>openBook(first)],...exits],true);
       return;
     }
-    say('تدريب الصف '+grades[grade]+' · '+(first===last?'ص '+first:'ص '+first+'–'+last));
+    say('تدريب الصف '+grades[grade]+' · ص '+first);
     let previousPassage;
     function present(i) {
       const q = questions[i];
-      say('السؤال '+(i+1)+' · ص '+q.page);
+      say('السؤال '+(i+1)+' · ص '+first);
       if (q.passage && q.passage!==previousPassage) {
         say('اقرأ هذا المثال التدريبي.');
         say(q.passage,'b','en');
@@ -595,13 +593,12 @@
         const next = i+1;
         const actions = [];
         if (next<questions.length) {
-          if (next%2===0) say('هل ترغب في متابعة التدريب على الدرس؟');
+          if (next%2===0) say('هل ترغب في سؤال آخر من ص '+first+'؟');
           actions.push([next%2===0?'أريد المزيد':'السؤال التالي',()=>present(next)]);
         } else {
-          say(first===last?'أكملت تدريب هذه الصفحة.':'أكملت تدريب هاتين الصفحتين.');
-          actions.push(['اختر صفحة أخرى',askPracticePage]);
+          say('أكملت تدريب ص '+first+'.');
         }
-        actions.push(['مراجعة ص '+q.page,()=>openBook(q.page)],['سؤال جديد',newQuestion]);
+        actions.push(['مراجعة ص '+first,()=>openBook(first)],...exits);
         options(actions);
       }]));
     }
