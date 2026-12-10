@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كتاب الطالب | English with Amer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#173e36;font:1rem/1.5 system-ui,sans-serif}main{max-width:56rem;margin:auto;padding:.5rem}header,form,nav{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:1.15rem;margin:.3rem 0}form{margin:.4rem 0}button,input{font:inherit;border:1px solid #8ca59b;border-radius:.5rem;background:white;color:inherit;padding:.4rem .6rem;min-height:44px}button{cursor:pointer}button:disabled{opacity:.45}input{width:4.5rem;text-align:center}img{display:block;background:white;width:100%;height:auto}figure{margin:.4rem 0}a{color:#195b4a}nav{justify-content:space-between}footer{padding:.6rem 0}footer a{margin-inline-end:1rem}
+</style>
+<main>
+<header><h1 id="title">كتاب الطالب</h1><a href="../" target="_top">المكتبة</a></header>
+<form id="jump"><label for="number">رقم الصفحة في الكتاب</label><input id="number" inputmode="numeric" required><button>انتقل</button></form>
+<nav aria-label="التنقل بين الصفحات"><button id="prev">السابق</button><span id="status" aria-live="polite"></span><button id="next">التالي</button></nav>
+<figure><img id="paper" alt=""></figure>
+<p id="error" hidden>تعذّر تحميل الصفحة. <button id="retry">أعد المحاولة</button></p>
+<footer><a id="pdf">فتح PDF المخفف</a><a id="original" target="_blank" rel="noopener">الأصل على Drive</a></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const url = new URL(location.href);
+const level = Number(url.searchParams.get('level'));
+const books = [
+  [232,'18md3uRRSQEQj6OQELYqv0wkVx2g9VOuf'],
+  [234,'1RcsYi_wmxe4FjJfsE7GxJHLef7u_YQdY'],
+  [235,'1flPTnO-T6lXO-mbx0OFN0zytPoxXCRWi']
+];
+const book = books[level-1];
+if (!book) {
+  document.querySelector('main').innerHTML = '<a href="../" target="_top">اختر كتاب صفّك من المكتبة</a>';
+} else {
+  const [total, id] = book;
+  const title = 'Top Goal '+level;
+  document.title = title+' | كتاب الطالب';
+  $('title').textContent = title;
+  $('original').href = 'https://drive.google.com/file/d/'+id+'/view';
+  let physical;
+  function show(index) {
+    physical = Math.max(1,Math.min(total,index));
+    const number = physical-4;
+    const label = physical===1 ? 'الغلاف' : number<1 ? 'الصفحات التمهيدية' : 'ص '+number;
+    $('status').textContent = label;
+    $('paper').alt = title+' · '+label;
+    $('error').hidden = true;
+    $('paper').src = level+'/'+physical+'.webp';
+    $('number').value = number>0 ? number : '';
+    $('prev').disabled = physical===1;
+    $('next').disabled = physical===total;
+    $('pdf').href = level+'/student.pdf#page='+physical;
+    url.searchParams.set('sheet',physical);
+    url.searchParams.delete('page');
+    history.replaceState(null,'',url);
+  }
+  $('jump').onsubmit = e => {
+    e.preventDefault();
+    const value = Number($('number').value.trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632));
+    if (Number.isInteger(value) && value>=1 && value<=total-4) show(value+4);
+    else { $('number').setCustomValidity('أدخل رقمًا بين 1 و'+(total-4)); $('number').reportValidity(); }
+  };
+  $('number').oninput = () => $('number').setCustomValidity('');
+  $('prev').onclick = () => show(physical-1);
+  $('next').onclick = () => show(physical+1);
+  $('paper').onerror = () => { $('error').hidden=false; };
+  $('retry').onclick = () => show(physical);
+  const requested = Number(url.searchParams.get('page'));
+  const sheet = Number(url.searchParams.get('sheet'));
+  show(Number.isInteger(requested)&&requested>0 ? requested+4 : Number.isInteger(sheet)&&sheet>0 ? sheet : 1);
+}
+</script>
+</html>

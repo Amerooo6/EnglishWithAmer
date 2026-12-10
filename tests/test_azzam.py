@@ -75,8 +75,8 @@ class AzzamTest(unittest.TestCase):
         link = self.page.locator("#msgs").get_by_role("link", name=re.compile(rf"Top Goal {grade-3}.*ص {page}$")).last
         expect(link).to_be_visible()
         source = self.page.locator(f"#book-{grade}").get_attribute("href")
-        self.assertTrue(source and source.startswith("https://"))
-        expect(link).to_have_attribute("href", source)
+        self.assertTrue(source and "books/?level=" in source)
+        expect(link).to_have_attribute("href", re.compile(re.escape(source) + rf"&page={page}$"))
         return link
 
     def test_fourth_grade_verb_list(self):
@@ -110,6 +110,24 @@ class AzzamTest(unittest.TestCase):
         video.click()
         self.assertEqual(self.page.url, self.site + "resources/top-goal-2-page-52/")
         expect(self.page.locator("h1").first).to_contain_text("52")
+
+    def test_mobile_textbooks_fetch_one_page(self):
+        requests = []
+        self.page.on("request", lambda request: requests.append(request.url))
+        for level in (1, 2, 3):
+            requests.clear()
+            self.page.goto(self.site + f"books/?level={level}&page=53")
+            paper = self.page.locator("#paper")
+            expect(paper).to_have_attribute("src", f"{level}/57.webp")
+            self.page.wait_for_function("document.getElementById('paper').naturalWidth > 1000")
+            self.assertEqual(len([url for url in requests if url.endswith(".webp")]), 1)
+            self.assertFalse(any(".pdf" in url or "drive.google" in url for url in requests))
+            self.page.get_by_role("button", name="التالي").click()
+            expect(paper).to_have_attribute("src", f"{level}/58.webp")
+            self.page.get_by_label("رقم الصفحة في الكتاب").fill("٤٤")
+            self.page.get_by_role("button", name="انتقل").click()
+            expect(paper).to_have_attribute("src", f"{level}/48.webp")
+            expect(self.page.locator("#pdf")).to_have_attribute("href", f"{level}/student.pdf#page=48")
 
     def test_sixth_grade_clarification_and_quiz(self):
         self.page.goto(self.site + "?grade=6&ask=1")

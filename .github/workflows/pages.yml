@@ -23,6 +23,22 @@ jobs:
       - name: Install Hugo
         run: |
           curl --fail --silent --show-error --location --retry 3 https://github.com/gohugoio/hugo/releases/download/v0.170.1/hugo_0.170.1_linux-amd64.tar.gz | tar -xz hugo
+      - name: Cache mobile textbook editions
+        id: books
+        uses: actions/cache@v4
+        with:
+          path: static/books/[123]
+          key: student-books-v1-${{ hashFiles('scripts/build_books.py') }}
+      - name: Verify or generate all textbook pages
+        run: |
+          if ! command -v gs >/dev/null; then sudo apt-get update && sudo apt-get install -y ghostscript; fi
+          python3 -m venv "$RUNNER_TEMP/books-env"
+          "$RUNNER_TEMP/books-env/bin/pip" install pymupdf==1.26.6 pillow==11.3.0
+          if [ "${{ steps.books.outputs.cache-hit }}" = "true" ]; then
+            "$RUNNER_TEMP/books-env/bin/python" scripts/build_books.py --verify
+          else
+            "$RUNNER_TEMP/books-env/bin/python" scripts/build_books.py
+          fi
       - name: Build
         run: ./hugo --minify --panicOnWarning --baseURL "${{ steps.pages.outputs.base_url }}/"
       - name: Check Azzam's student journeys

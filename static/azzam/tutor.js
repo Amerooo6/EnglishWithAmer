@@ -227,7 +227,7 @@
   function addSources(page) {
     const item = say('');
     const link = document.createElement('a');
-    link.href = byId('book-'+grade).href;
+    link.href = bookURL(page);
     link.textContent = 'Top Goal '+(grade-3)+' · كتاب الطالب ص '+page;
     link.onclick = event => { event.preventDefault(); openBook(page); };
     item.append(link);
@@ -379,15 +379,21 @@
     return bookCache.get(g);
   }
 
+  function bookURL(page) {
+    const url = new URL(byId('book-'+grade).href);
+    if (page) url.searchParams.set('page',page);
+    return url.href;
+  }
+
   function openBook(page) {
-    const link = byId('book-'+grade), dialog = byId('reader');
-    if (!dialog || typeof dialog.showModal !== 'function') { window.open(link.href,'_blank','noopener'); return; }
+    const url = bookURL(page), dialog = byId('reader');
+    if (!dialog || typeof dialog.showModal !== 'function') { window.open(url,'_blank','noopener'); return; }
     byId('reader-title').textContent = 'Top Goal '+(grade-3)+' · كتاب الصف '+grades[grade];
-    byId('reader-page').textContent = page ? 'ص '+page+' في الكتاب تقابل الصفحة '+(page+4)+' في عدّاد ملف PDF.' : '';
-    byId('reader-external').href = link.href;
+    byId('reader-page').textContent = page ? 'ص '+page : '';
+    byId('reader-external').href = url;
     const frame = document.createElement('iframe');
     frame.title = 'معاينة كتاب الصف '+grades[grade];
-    frame.src = link.href.replace(/\/view(?:[?#].*)?$/, '/preview');
+    frame.src = url;
     byId('reader-frame').replaceChildren(frame);
     dialog.showModal();
   }
