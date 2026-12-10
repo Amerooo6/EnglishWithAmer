@@ -1,0 +1,63 @@
+<aside hidden id="eatizaz-notice" aria-label="بنر اعتزاز" dir="rtl">
+  <img data-src="{{ "notices/eatizaz.jpg" | relURL }}" alt="يا مال العز نرددها وجنودنا تجسدها. شكرًا لمن يقف على الجبهات حاميًا لهذه البلاد.">
+  <div>
+    <button type="button" data-action="later">ذكّرني بعد ٥ دقائق</button>
+    <button type="button" data-action="hide">إخفاء لبقية المدة</button>
+  </div>
+</aside>
+<style>
+#eatizaz-notice[hidden]{display:none}
+#eatizaz-notice{position:fixed;inset:auto auto max(1rem,env(safe-area-inset-bottom)) 1rem;z-index:9999;box-sizing:border-box;width:min(17rem,calc(100vw - 2rem));padding:.5rem;border-radius:1rem;background:#fff;color:#124e52;box-shadow:0 4px 24px #001e2840;text-align:center}
+#eatizaz-notice img{display:block;height:auto;width:auto;max-width:100%;max-height:48vh;max-height:48dvh;margin:auto;border-radius:.6rem}
+#eatizaz-notice div{display:flex;justify-content:center;gap:.3rem;margin-top:.4rem}
+#eatizaz-notice button{flex:1;cursor:pointer;padding:.25rem;border:1px solid #b4cac9;border-radius:.5rem;background:#fff;color:#124e52;font-weight:600;font-size:.85rem;line-height:1.4;font-family:inherit;min-height:44px}
+</style>
+<script>
+(() => {
+  const end = Date.parse('2026-12-10T17:41:27Z');
+  const period = 300000;
+  const key = 'ewa-eatizaz-' + end;
+  const panel = document.getElementById('eatizaz-notice');
+  const image = panel.querySelector('img');
+  let next = 0, timer, enabled = false, request = 0;
+  function render() {
+    clearTimeout(timer);
+    const now = Date.now();
+    const active = now < end;
+    panel.hidden = !active || !enabled || document.hidden || now < next;
+    if (!panel.hidden && !image.src) image.src = image.dataset.src;
+    if (active) timer = setTimeout(render, Math.min(end, next > now ? next : end) - now);
+  }
+  function sync() {
+    try { next = Number(localStorage.getItem(key)) || next; } catch {}
+    render();
+  }
+  function hide(until) {
+    next = until;
+    try { localStorage.setItem(key, String(next)); } catch {}
+    render();
+  }
+  async function check() {
+    if (Date.now() >= end || next >= end || document.hidden) return render();
+    const id = ++request;
+    try {
+      const r = await fetch('{{ "notices/eatizaz.json" | relURL }}', {cache:'no-store'});
+      const on = r.ok && (await r.json()).enabled === true;
+      if (id === request) enabled = on;
+    } catch { if (id === request) enabled = false; }
+    render();
+  }
+  panel.querySelector('[data-action=later]').onclick = () => hide(Date.now() + period);
+  panel.querySelector('[data-action=hide]').onclick = () => hide(end);
+  if (Date.now() >= end) return;
+  window.addEventListener('storage', e => { if (e.key === key) sync(); });
+  document.addEventListener('visibilitychange', () => { sync(); check(); });
+  window.addEventListener('pageshow', () => { sync(); check(); });
+  sync();
+  check();
+  const poll = setInterval(() => {
+    if (Date.now() >= end || next >= end) clearInterval(poll);
+    check();
+  }, period);
+})();
+</script>
