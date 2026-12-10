@@ -6,8 +6,8 @@
   </div>
 </aside>
 <style>
-#eatizaz-notice[hidden]{display:none}
-#eatizaz-notice{position:fixed;inset:auto auto max(1rem,env(safe-area-inset-bottom)) 1rem;z-index:9999;box-sizing:border-box;width:min(17rem,calc(100vw - 2rem));padding:.5rem;border-radius:1rem;background:#fff;color:#124e52;box-shadow:0 4px 24px #001e2840;text-align:center}
+body:has(#bot.on) #eatizaz-notice, #eatizaz-notice[hidden]{display:none}
+#eatizaz-notice{position:fixed;inset:max(1rem,env(safe-area-inset-top)) auto auto 1rem;z-index:40;box-sizing:border-box;width:min(17rem,calc(100vw - 2rem));padding:.5rem;border-radius:1rem;background:#fff;color:#124e52;box-shadow:0 4px 24px #001e2840;text-align:center}
 #eatizaz-notice img{display:block;height:auto;width:auto;max-width:100%;max-height:48vh;max-height:48dvh;margin:auto;border-radius:.6rem}
 #eatizaz-notice div{display:flex;justify-content:center;gap:.3rem;margin-top:.4rem}
 #eatizaz-notice button{flex:1;cursor:pointer;padding:.25rem;border:1px solid #b4cac9;border-radius:.5rem;background:#fff;color:#124e52;font-weight:600;font-size:.85rem;line-height:1.4;font-family:inherit;min-height:44px}
