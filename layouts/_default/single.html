@@ -33,7 +33,7 @@
   <h2>تحدّي الموهبة</h2><p>تبادل الأدوار مع زميلك. هذه المرة اختر <bdi lang="en">polar bear</bdi>. أيّ قاعدة تجمع بطاقاتك الثلاث؟</p>
   <details><summary>اكتشف قاعدة ممكنة</summary><p>اسم الدب القطبي مكتوب بكلمتين، وأسماء الحيوانات الثلاثة الأخرى مكتوبة بكلمة واحدة. تُقبل أي قاعدة تفسّر اختيارك وتنطبق على المجموعة كلها.</p></details>
   {{ else }}
-  {{ .Content | replaceRE `<(ol|ul|li)>` `<$1 dir="auto" style="text-align:start">` | safeHTML }}
+  {{ .Content | replaceRE `(<iframe[^>]*?)loading="eager"` `${1}loading="lazy"` | replaceRE `<(ol|ul|li)>` `<$1 dir="auto" style="text-align:start">` | safeHTML }}
   {{ end }}
   {{ with .Resources.GetMatch "resource.pdf" }}
   <div class="actions"><a href="{{ .RelPermalink }}">عرض PDF</a><a href="{{ .RelPermalink }}" download>تنزيل PDF</a></div>
