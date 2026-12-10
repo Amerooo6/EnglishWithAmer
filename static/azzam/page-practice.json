@@ -1,6 +1,14 @@
 {
   "4": [
     {
+      "pages": [54],
+      "items": [
+        ["Which instrument does Emma practice every day?","The piano.","The guitar.","تتدرّب إيما على البيانو كل يوم، وأخوها هو الذي يعزف على الغيتار."],
+        ["Where does Jim play dominoes after school?","At a club.","At a piano lesson.","يقول جِم إنه يلعب الدومينو في النادي بعد المدرسة."],
+        ["Why does Emma play new tunes carefully?","To avoid mistakes.","To play louder.","تعزف إيما الألحان الجديدة بعناية حتى تتجنب الأخطاء."]
+      ]
+    },
+    {
       "pages": [10, 11, 14, 18, 19],
       "items": [
         ["My mother's brother is my ___.", "uncle", "grandfather", "أخو الأم هو الخال، وكلمة uncle تشمل الخال والعم."],
@@ -232,6 +240,14 @@
   ],
   "5": [
     {
+      "pages": [54],
+      "items": [
+        ["Who gives advice in the magazine article?","A football player and a tennis player.","Two cooks.","سأل كاتب المقال لاعب كرة قدم ولاعب تنس عن نصائحهما."],
+        ["Which snack does the article suggest cutting up?","Carrots or apples.","Bread or cheese.","يقترح المقال تقطيع carrots (الجزر) أو apples (التفاح) لوجبة خفيفة."],
+        ["What do the players suggest adding if you dislike the taste of water?","Fruit or herbs.","Meat or bread.","يقترح اللاعبان إضافة الفاكهة أو الأعشاب إلى الماء لتغيير مذاقه."]
+      ]
+    },
+    {
       "pages": [10, 11, 15, 18, 19, 21],
       "items": [
         ["Which question helps you learn about a friend's interests?", "What do you like doing?", "What time is it?", "السؤال عمّا يحب الشخص فعله يكشف اهتماماته."],
@@ -341,7 +357,7 @@
       ]
     },
     {
-      "pages": [46, 47, 54, 56, 57],
+      "pages": [46, 47, 56, 57],
       "items": [
         ["What does a recipe tell you?", "How to make a dish.", "How to set a clock.", "الوصفة توضّح مكوّنات الطبق وطريقة إعداده."],
         ["Which pair names foods from two different groups?", "Carrots and bread.", "Carrots and peas.", "الجزر من الخضراوات والخبز من الحبوب، أما البازلاء والجزر فمن الخضراوات في هذا المثال."]
