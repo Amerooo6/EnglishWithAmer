@@ -786,6 +786,47 @@
     return searchBook(cleaned,pageNumber,ticket,mode,preferredPage);
   };
 
+  async function explainTicket(key) {
+    const ticket=++turn, selectedGrade=grade;
+    current=activePage=null;
+    awaitingQuizPage=false;
+    options([],false);
+    try {
+      const response=await fetch(new URL('ticket-help.json',indexBase));
+      if(!response.ok)throw new Error('Missing ticket help');
+      const guide=await response.json();
+      if(turn!==ticket || grade!==selectedGrade)return;
+      const record=guide.cards[grade]?.[key];
+      const skill=record && guide.skills[record[0]];
+      if(!skill)throw new Error('Unknown ticket');
+      const [,pages,source]=record;
+      say('من اختبار الصف '+grades[grade]+' · '+skill.title);
+      if(source)say(source);
+      say(skill.tip);
+      for(const page of pages)addSources(page);
+      let shown=0;
+      function menu() {
+        const items=[];
+        if(shown<skill.examples.length)items.push([shown?'مثال آخر':'مثال على هذه المهارة',()=>{
+          say(skill.examples[shown++],'b','en');
+          menu();
+        }]);
+        items.push(['أعد الشرح',()=>{say(skill.tip);shown=0;menu()}]);
+        items.push(['العودة إلى الاختبار',()=>{
+          window.close();
+          say('ارجع إلى تبويب الاختبار المفتوح لتكمل من نفس السؤال.');
+          menu();
+        }]);
+        options(items);
+      }
+      menu();
+    } catch {
+      if(turn!==ticket || grade!==selectedGrade)return;
+      say('تعذّر فتح شرح هذه البطاقة. يمكنك إعادة المحاولة أو الرجوع إلى تبويب الاختبار لقراءة تفسير الإجابة.');
+      options([['إعادة المحاولة',()=>explainTicket(key)],['سؤال من كتابي',newQuestion]]);
+    }
+  }
+
   const panel=byId('bot'), launcher=byId('fab');
   function openPanel(open) {
     panel.classList.toggle('on',open);
@@ -803,6 +844,8 @@
     messages.replaceChildren();
     say('أهلًا بك في كتاب الصف ' + grades[grade] + '.');
     openPanel(true);
+    const ticketKey=/^#ticket-([a-f0-9]{8})$/.exec(location.hash);
+    if(ticketKey){explainTicket(ticketKey[1]);return}
     const page = entry.get('p');
     if (entry.get('mode')==='quiz') {
       const end = Number(entry.get('end'));
