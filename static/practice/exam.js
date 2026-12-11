@@ -18,6 +18,12 @@ function read(){
      s.last={score:a.score,total:a.questions.length,review:a};s.current=null;
    }
  }
+ if(s.current && !s.current.fullPaper){
+   const saved=new Map(a.questions.map((q,i)=>[q.help,a.answers[i]]));
+   a.questions=bank;
+   a.answers=bank.map(q=>Number.isInteger(saved.get(q.help))?saved.get(q.help):null);
+   a.fullPaper=true;
+ }
  return s;
 }
 function nextDay(t){return (Math.floor((t+riyadh)/day)+1)*day-riyadh}
@@ -32,28 +38,6 @@ function element(tag,message,klass){const node=document.createElement(tag);if(me
 function mixed(node){node.dir='auto';return node}
 function action(label,run,cls){const b=element('button',label,cls);b.onclick=run;return b}
 
-function shuffled(items){
- const copy=[...items];
- for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
- return copy
-}
-function selectQuestions(all){
-
- const pool=shuffled(all), chosen=[], sources=new Set();
- function pick(options){
-  if(!options.length)return;
-  const q=options.find(item=>!sources.has(item.source))||options[0];
-  chosen.push(q);sources.add(q.source);pool.splice(pool.indexOf(q),1)
- }
- for(let unit=1;unit<=4;unit++){
-  const items=pool.filter(q=>q.unit===unit), notebook=items.filter(q=>!q.supplement);
-  pick(notebook.length?notebook:items)
- }
- if(Math.random()<0.5)pick(pool.filter(q=>q.supplement));
- while(pool.length&&chosen.length<8)pick(pool);
- return shuffled(chosen)
-}
-
 function mutate(update){
  function run(){
   const s=read();const changed=update(s);
@@ -65,29 +49,34 @@ function mutate(update){
 }
 function start(){mutate(s=>{
  if(s.current||eligibleAt(s)>now())return;
- const questions=selectQuestions(bank);
+ const questions=bank;
  s.ends=s.ends.filter(t=>nextDay(t)>now());
- s.current={id:crypto.randomUUID(),score:0,questions,answers:questions.map(()=>null)};
+ s.current={id:crypto.randomUUID(),fullPaper:true,questions,answers:questions.map(()=>null)};
  s.last=null;return true;
 })}
 function choose(id,index,choice){mutate(s=>{
  const a=s.current;
- if(a?.id!==id || a.answers[index]!==null)return;
+ if(a?.id!==id || a.answers[index]===choice)return;
  a.answers[index]=choice;
- if(choice===a.questions[index].answer)a.score++;
- if(a.answers.some(answer=>answer===null))return true;
+ return true;
+})}
+function submit(id){mutate(s=>{
+ const a=s.current;
+ if(a?.id!==id || a.answers.some(answer=>answer===null))return;
+ a.score=a.answers.reduce((total,choice,i)=>total+Number(choice===a.questions[i].answer),0);
  s.ends.push(now());
  s.last={score:a.score,total:a.questions.length,review:a};
  s.current=null;return a.score===a.questions.length?'perfect':true;
 })}
-function questionCard(a,index){
+function questionCard(a,index,graded){
  const q=a.questions[index], picked=a.answers[index];
  const card=element('section',null,'practice-question');
  card.append(element('small','السؤال '+(index+1)+' من '+a.questions.length),mixed(element('h2',q.prompt)));
  const choices=element('div',null,'choices');
  q.choices.forEach((text,i)=>{
   const button=mixed(action(text,()=>choose(a.id,index,i)));
-  if(picked!==null){
+  button.setAttribute('aria-pressed',String(i===picked));
+  if(graded){
    button.disabled=true;
    if(i===q.answer)button.className='correct';
    else if(i===picked)button.className='wrong';
@@ -95,7 +84,7 @@ function questionCard(a,index){
   choices.append(button);
  });
  card.append(choices);
- if(picked!==null){
+ if(graded){
   const fb=element('div',null,'feedback');fb.tabIndex=-1;
   fb.append(element('strong',picked==='recorded'?'أجبت عن هذا السؤال سابقًا.':picked===q.answer?'Well done! أحسنت.':'محاولة جيدة. راجع التوضيح.'),mixed(element('p',q.choices[q.answer])),mixed(element('p',q.explanation)));
   if(q.source)fb.append(mixed(element('small',q.source)));
@@ -112,21 +101,27 @@ let shownId=null,previousAnswers=[],waiting=false;
 function render(celebrate=false){
  const s=read(), a=s.current||s.last?.review;
  if(a){
-  if(shownId!==a.id){
-   questionList.replaceChildren(...a.questions.map((_,i)=>questionCard(a,i)));
-   shownId=a.id;
+  const viewId=a.id+(s.current?'draft':'review');
+  if(shownId!==viewId){
+   questionList.replaceChildren(...a.questions.map((_,i)=>questionCard(a,i,!s.current)));
+   shownId=viewId;
   }else{
    a.answers.forEach((value,i)=>{
     if(value===previousAnswers[i])return;
     const old=questionList.children[i], focused=old.contains(document.activeElement);
-    const card=questionCard(a,i);old.replaceWith(card);
-    if(focused)card.querySelector('.feedback')?.focus({preventScroll:true});
+    const card=questionCard(a,i,!s.current);old.replaceWith(card);
+    if(focused)card.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
    });
   }
   previousAnswers=[...a.answers];
  }
  summary.replaceChildren();waiting=false;
- if(s.current)return;
+ if(s.current){
+  const remaining=a.answers.filter(answer=>answer===null).length;
+  summary.append(element('p',remaining?'عدد الأسئلة المتبقية '+remaining:'أجبت عن جميع الأسئلة. يمكنك مراجعة اختياراتك قبل التصحيح.'));
+  const finish=action('إنهاء الاختبار وتصحيحه',()=>submit(a.id),'primary');
+  finish.disabled=remaining>0;summary.append(finish);return;
+ }
  if(s.last){
   summary.append(element('h2',s.last.score===s.last.total?'Excellent! درجة كاملة':'أكملت الاختبار'),element('bdi',s.last.score+' / '+s.last.total,'score'));
   if(celebrate){const stars=element('div','⭐ ⭐ ⭐');summary.append(stars);clearTimeout(starTimer);starTimer=setTimeout(()=>stars.remove(),2600)}

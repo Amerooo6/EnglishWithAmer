@@ -85,18 +85,23 @@ class AzzamTest(unittest.TestCase):
                 page = self.page
                 page.goto(self.site + f"resources/top-goal-{level}-practice-test-1/")
                 cards = page.locator(".practice-question")
-                expect(cards).to_have_count(8)
-                for index in (7, 0, 6, 1, 5, 2, 4, 3):
-                    card = cards.nth(index)
-                    expect(card.locator("button").first).to_be_enabled()
-                    card.locator("button").first.click()
-                    expect(card.locator(".feedback a")).to_be_visible()
-                    if index == 7:
-                        page.reload()
-                        expect(cards.nth(7).locator("button").first).to_be_disabled()
-                        expect(page.get_by_text("يمكنك إعادة الاختبار كاملًا")).to_have_count(0)
+                total = (51, 61, 54)[level - 1]
+                expect(cards).to_have_count(total)
+                finish = page.get_by_role("button", name="إنهاء الاختبار وتصحيحه")
+                expect(finish).to_be_disabled()
+                first = cards.first.locator("button")
+                first.first.click()
+                first.nth(1).click()
+                page.reload()
+                expect(cards.first.locator("button").nth(1)).to_have_attribute("aria-pressed", "true")
+                for index in range(total - 1, 0, -1):
+                    cards.nth(index).locator("button").first.click()
+                expect(finish).to_be_enabled()
+                expect(cards.locator(".feedback")).to_have_count(0)
+                expect(page.get_by_text("يمكنك إعادة الاختبار كاملًا")).to_have_count(0)
+                finish.click()
+                expect(cards.locator(".feedback a")).to_have_count(total)
                 expect(page.get_by_text("يمكنك إعادة الاختبار كاملًا")).to_be_visible()
-                expect(cards.locator(".feedback")).to_have_count(8)
                 expect(page.locator("#practice-exam button:enabled")).to_have_count(0)
 
     def test_fourth_grade_verb_list(self):
