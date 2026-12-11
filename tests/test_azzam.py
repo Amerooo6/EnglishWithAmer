@@ -79,6 +79,26 @@ class AzzamTest(unittest.TestCase):
         expect(link).to_have_attribute("href", re.compile(re.escape(source) + rf"&page={page}$"))
         return link
 
+    def test_full_practice_paper_and_retry(self):
+        for level in (1, 2, 3):
+            with self.subTest(level=level):
+                page = self.page
+                page.goto(self.site + f"resources/top-goal-{level}-practice-test-1/")
+                cards = page.locator(".practice-question")
+                expect(cards).to_have_count(8)
+                for index in (7, 0, 6, 1, 5, 2, 4, 3):
+                    card = cards.nth(index)
+                    expect(card.locator("button").first).to_be_enabled()
+                    card.locator("button").first.click()
+                    expect(card.locator(".feedback a")).to_be_visible()
+                    if index == 7:
+                        page.reload()
+                        expect(cards.nth(7).locator("button").first).to_be_disabled()
+                        expect(page.get_by_text("يمكنك إعادة الاختبار كاملًا")).to_have_count(0)
+                expect(page.get_by_text("يمكنك إعادة الاختبار كاملًا")).to_be_visible()
+                expect(cards.locator(".feedback")).to_have_count(8)
+                expect(page.locator("#practice-exam button:enabled")).to_have_count(0)
+
     def test_fourth_grade_verb_list(self):
         self.page.goto(self.site)
         self.page.locator("#fab").click()
