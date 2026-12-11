@@ -91,6 +91,7 @@ class AzzamTest(unittest.TestCase):
                 expect(finish).to_be_disabled()
                 first = cards.first.locator("button")
                 first.first.click()
+                expect(first.first).to_have_attribute("aria-pressed", "true")
                 first.nth(1).click()
                 page.reload()
                 expect(cards.first.locator("button").nth(1)).to_have_attribute("aria-pressed", "true")

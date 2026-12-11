@@ -54,8 +54,13 @@ function start(){mutate(s=>{
  s.current={id:crypto.randomUUID(),fullPaper:true,questions,answers:questions.map(()=>null)};
  s.last=null;return true;
 })}
-function choose(id,index,choice){mutate(s=>{
+// Persist the intent before waiting for the cross-tab lock, including during a reload.
+function choose(id,index,choice){
+ const pending=JSON.stringify({id,index,choice});
+ sessionStorage.setItem(key+'.pending',pending);
+ mutate(s=>{
  const a=s.current;
+ if(sessionStorage.getItem(key+'.pending')===pending)sessionStorage.removeItem(key+'.pending');
  if(a?.id!==id || a.answers[index]===choice)return;
  a.answers[index]=choice;
  return true;
@@ -133,6 +138,8 @@ function render(celebrate=false){
 try{
  const response=await fetch(root.dataset.bank);if(!response.ok)throw Error();
  bank=await response.json();
+ const pending=JSON.parse(sessionStorage.getItem(key+'.pending')||'null');
+ if(pending)choose(pending.id,pending.index,pending.choice);
  const initial=read();
  if(!initial.current && !initial.last && eligibleAt(initial)<=now())start();else render();
  addEventListener('storage',e=>{if(e.key===key)render()});addEventListener('pageshow',()=>render());
