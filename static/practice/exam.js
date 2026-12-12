@@ -18,7 +18,9 @@ function read(){
      s.last={score:a.score,total:a.questions.length,review:a};s.current=null;
    }
  }
- if(s.current && !s.current.fullPaper){
+ // Keep only answers to unchanged items when the curriculum bank is revised.
+ if(a && (!a.fullPaper || a.questions.length!==bank.length ||
+          a.questions.some((q,i)=>q.help!==bank[i].help))){
    const saved=new Map(a.questions.map((q,i)=>[q.help,a.answers[i]]));
    a.questions=bank;
    a.answers=bank.map(q=>Number.isInteger(saved.get(q.help))?saved.get(q.help):null);
@@ -56,7 +58,7 @@ function start(){mutate(s=>{
 })}
 // Persist the intent before waiting for the cross-tab lock, including during a reload.
 function choose(id,index,choice){
- const pending=JSON.stringify({id,index,choice});
+ const pending=JSON.stringify({id,index,choice,help:bank[index].help});
  sessionStorage.setItem(key+'.pending',pending);
  mutate(s=>{
  const a=s.current;
@@ -139,7 +141,13 @@ try{
  const response=await fetch(root.dataset.bank);if(!response.ok)throw Error();
  bank=await response.json();
  const pending=JSON.parse(sessionStorage.getItem(key+'.pending')||'null');
- if(pending)choose(pending.id,pending.index,pending.choice);
+ if(pending){
+   const stored=JSON.parse(localStorage.getItem(key)||'null')?.current;
+   const help=pending.help || stored?.questions[pending.index]?.help;
+   const index=bank.findIndex(q=>q.help===help);
+   sessionStorage.removeItem(key+'.pending');
+   if(index>=0 && stored?.id===pending.id)choose(pending.id,index,pending.choice);
+ }
  const initial=read();
  if(!initial.current && !initial.last && eligibleAt(initial)<=now())start();else render();
  addEventListener('storage',e=>{if(e.key===key)render()});addEventListener('pageshow',()=>render());
