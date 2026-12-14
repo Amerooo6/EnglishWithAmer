@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>موارد الصفوف | English with Amer</title>
+<link rel="icon" href="../amer-book-mark.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fdf8eb;color:#202b45;font:600 1rem/1.6 Cairo,Tahoma,sans-serif}
+main{max-width:58rem;margin:auto;padding:clamp(1rem,5vh,4rem) 5%;text-align:center}
+a{color:inherit;text-underline-offset:.3em}
+.brand{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800}
+img{width:3rem;height:3rem;object-fit:contain}
+h1{font-size:clamp(1.65rem,5vw,2.2rem);margin:1.2rem 0}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+nav a{display:grid;text-align:start;align-items:center;padding:1.1rem 1.3rem;background:var(--bg);border-radius:1.35rem;border:1px solid var(--accent);box-shadow:0 5px var(--accent);text-decoration:none}
+nav span{font-size:2rem}
+b{font-size:1.35rem;font-weight:900}
+bdi{letter-spacing:.04em;justify-self:start}
+strong{margin-top:1rem;color:var(--accent);font-weight:800}
+a:focus-visible{outline:3px solid #603ad5;outline-offset:5px}
+nav a:hover strong{text-decoration:underline}
+@media(max-width:44rem){
+nav{grid-template-columns:1fr}
+nav a{grid-template-columns:auto 1fr auto;column-gap:.85rem;padding:1rem}
+nav span,strong{grid-row:1/3}
+strong{grid-column:3;margin:0}
+b,bdi{grid-column:2}
+}
+@media(max-width:23rem){nav span{display:none}nav a{padding:.8rem;column-gap:.25rem}b{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<main>
+<a class="brand" href="../"><img src="../amer-book-mark.webp" alt=""><span lang="en" dir="ltr">English with Amer</span></a>
+<h1>اختر صفك</h1>
+<nav aria-label="موارد الصفوف">
+<a href="../?grade=1#catalog" style="--bg:#e0efff;--accent:#1658a6"><span aria-hidden="true">🧭</span><b>الصف الرابع</b><bdi lang="en" dir="ltr">Top Goal 1</bdi><strong>الموارد ←</strong></a>
+<a href="../?grade=2#catalog" style="--bg:#dcf6e9;--accent:#116342"><span aria-hidden="true">🎒</span><b>الصف الخامس</b><bdi lang="en" dir="ltr">Top Goal 2</bdi><strong>الموارد ←</strong></a>
+<a href="../?grade=3#catalog" style="--bg:#fff0ce;--accent:#884000"><span aria-hidden="true">🚀</span><b>الصف السادس</b><bdi lang="en" dir="ltr">Top Goal 3</bdi><strong>الموارد ←</strong></a>
+</nav>
+<a href="../?kind=all#catalog">تصفح كل الموارد</a>
+</main>
+</body>
+</html>
