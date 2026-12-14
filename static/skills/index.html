@@ -242,7 +242,7 @@ const bank={
   "49",
   "الفعل بعد did",
   "إذا بدأت السؤال بـ Did أو نفيت بـ didn’t فقد دللت على الماضي. أعد الفعل الآخر إلى أصله.",
-  "اختر صورة الفعل المناسبة.",
+  "أكمل الجمل الخمس بالفعل المناسب.",
   [
    [
     "She *went* home.",
@@ -313,8 +313,8 @@ const bank={
   "4",
   "31",
   "معاني catch",
-  "غيّر ما يأتي بعد catch ولاحظ كيف يتغير المعنى. وقد تأتي اسما يدل على لقطة إمساك ناجحة.",
-  "اختر معنى الكلمة في سياقها، ثم اكتب جملتين بمعنيين مختلفين.",
+  "غيّر ما يأتي بعد catch ولاحظ كيف يتغير المعنى. وقد تأتي اسما للعبة أو لعملية الإمساك بالكرة.",
+  "اختر معنى catch في أول ثلاث جمل، ثم حدّد هل هي اسم أم فعل في الجملتين الأخيرتين.",
   [
    [
     "I *catch* the ball.",
@@ -329,8 +329,8 @@ const bank={
     "قد تصاب بالزكام."
    ],
    [
-    "What a great *catch*!",
-    "يا لها من لقطة رائعة! هنا اسم."
+    "We play *catch*.",
+    "نلعب لعبة رمي الكرة والتقاطها. هنا اسم اللعبة."
    ]
   ],
   [
@@ -818,7 +818,7 @@ const bank={
   "41",
   "تأكيد خطط المهنة",
   "في جمل going to ابحث عن is أو are قبل going. اعكس الإثبات والنفي ثم اختر ضمير صاحب الخطة.",
-  "أكمل سؤال التأكيد بعكس الإثبات والنفي بعكس الإثبات والنفي بعكس الإثبات والنفي بعكس الإثبات والنفي بعكس الإثبات والنفي ثم أضفه إلى جملة من إنشائك عن مهنة.",
+  "أكمل سؤال التأكيد بعكس الإثبات والنفي ثم أضفه إلى جملة من إنشائك عن مهنة.",
   [
    [
     "Huda is going to teach, *isn’t she?*",
@@ -1487,7 +1487,7 @@ function setup([grade,page,title,tip,task,examples,questions]){
  examples.forEach(([en,ar])=>{const card=add($('#samples'),'article');line(card,en);add(card,'p',ar)});
  function showQuiz(){
   result.hidden=true;form.hidden=false;study.hidden=true;start.hidden=true;again.hidden=false;
-  $('#task').textContent=task+' اختر إجابة لكل سؤال ثم اضغط «تصحيح الاختبار».';
+  $('#task').textContent=task+' بعد الإجابة اضغط «تصحيح الاختبار».';
   $('#questions').replaceChildren();
   questions.forEach(({prompt,choices},i)=>{
    const group=add($('#questions'),'fieldset');add(group,'legend','السؤال '+(i+1)+' من 5');
@@ -1511,12 +1511,13 @@ function setup([grade,page,title,tip,task,examples,questions]){
   e.preventDefault();if(form.querySelector('fieldset:disabled'))return;
   let score=0;
   form.querySelectorAll('fieldset').forEach((group,i)=>{
-   const {answer,why}=questions[i];
+   const {prompt,answer,why}=questions[i];
    const ok=group.querySelector(':checked').value===answer;
    if(ok)score++;
    group.disabled=true;
    const note=add(group,'p',ok?'✓ صحيح':'راجع إجابتك. الصواب هو ');
    note.className=ok?'good':'bad';if(!ok)add(note,'bdi',answer);
+   if(prompt.includes('___'))line(group,prompt.replace('___','*'+answer+'*'));
    add(group,'p',why)
   });
   form.querySelector('button').hidden=true;result.replaceChildren();

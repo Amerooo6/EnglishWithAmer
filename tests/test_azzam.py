@@ -79,6 +79,73 @@ class AzzamTest(unittest.TestCase):
         expect(link).to_have_attribute("href", re.compile(re.escape(source) + rf"&page={page}$"))
         return link
 
+    def test_follow_two_report_links_in_same_tab(self):
+        start = self.site + "?ask=1&grade=4#ticket-"
+        self.page.goto(start + "4227a8e0")
+        self.book_link(4, 31)
+        self.page.goto(start + "cbdca398")
+        self.book_link(4, 49)
+        self.choose("اختبرني في المهارة")
+        expect(self.page.locator("fieldset").first).to_contain_text("Did you ___ your bag?")
+
+    def test_report_plans(self):
+        """Follow both paths from each report and grade the student's visible choices."""
+        from hashlib import sha256
+        from test_skill_keys import SOLUTIONS
+
+        references = {
+            4: {"4227a8e0": 31, "8f96c7ca": 46, "2ea85471": 36, "cbdca398": 49,
+                "2dd2de08": 31, "hobbies": 54},
+            5: {"96f44d3a": 46, "1bf003aa": 34, "14a9d645": 41, "94ea8753": 36,
+                "cd434698": 42, "cc4843f5": 41},
+            6: {"c51670a5": 40, "12c5cf8f": 22, "93b3cb2d": 23, "a87480e9": 36,
+                "0ddac93c": 25, "5cac67ef": 49, "2a8a604c": 25, "c38be018": 48},
+        }
+        answers = dict(line.split(" ", 1) for line in SOLUTIONS.strip().splitlines())
+        self.assertEqual(set(answers), {key for group in references.values() for key in group})
+        bank = Path(__file__).resolve().parents[1] / "public/skills/index.html"
+        version = sha256(bank.read_bytes()).hexdigest()[:12]
+        page = self.page
+        page.route("**/notices/eatizaz.json*", lambda route: route.abort())
+        for grade, skills in references.items():
+            for key, printed in skills.items():
+                source = self.site + ("resources/top-goal-1-page-54/" if key == "hobbies"
+                                      else f"?ask=1&grade={grade}#ticket-{key}")
+                page.goto(source)
+                for direct in (False, True):
+                    with self.subTest(grade=grade, key=key, direct=direct):
+                        if key == "hobbies":
+                            page.locator('a[href*="skills/"]').nth(int(direct)).click()
+                        else:
+                            self.book_link(grade, printed)
+                            self.choose("اختبرني في المهارة" if direct else "٤ أمثلة مشروحة")
+                        query = f"?v={version}" + ("&quiz=1" if direct else "")
+                        expect(page).to_have_url(self.site + f"skills/{query}#{key}")
+                        if not direct:
+                            expect(page.locator("#samples article:visible")).to_have_count(4)
+                            page.locator("#start").click()
+                        groups = page.locator("fieldset")
+                        expect(groups).to_have_count(5)
+                        for i, choice in enumerate(answers[key].split("|")):
+                            groups.nth(i).locator("label").get_by_text(choice, exact=True).click()
+                        page.locator("form button").click()
+                        expect(page.locator("#result h2")).to_have_text("درجتك 5 من 5")
+                        expect(page.locator("fieldset .good")).to_have_count(5)
+                        if key == "cbdca398":
+                            expect(groups.first).to_contain_text("Did you take your bag?")
+                            expect(groups.nth(2)).to_contain_text("Did they play yesterday?")
+                        if direct:
+                            page.locator("#start").click()
+                            for i, choice in enumerate(answers[key].split("|")):
+                                wrong = groups.nth(i).locator("label").filter(
+                                    has_not_text=re.compile("^" + re.escape(choice) + "$"))
+                                wrong.click()
+                            page.locator("form button").click()
+                            expect(page.locator("#result h2")).to_have_text("درجتك 0 من 5")
+                            expect(page.locator("fieldset .bad bdi")).to_have_text(answers[key].split("|"))
+                        page.locator("#back").click()
+                        expect(page).to_have_url(source)
+
     def test_full_practice_paper_and_retry(self):
         for level in (1, 2, 3):
             with self.subTest(level=level):

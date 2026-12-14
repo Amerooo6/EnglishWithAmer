@@ -46,6 +46,7 @@
       'ما معنى '+word+' في المثال؟',answers,answers.indexOf(meaning),'المقصود في هذه الجملة هو '+pair+'.'];
   }
 
+  const skillsVersion = document.currentScript.dataset.skillsVersion;
   const indexBase = new URL(".", document.currentScript.src);
   const practiceUrl = document.currentScript.dataset.practiceUrl;
   let practiceData;
@@ -801,13 +802,21 @@
       const skill=record && guide.skills[record[0]];
       if(!skill)throw new Error('Unknown ticket');
       const [,pages,source]=record;
-      say('من اختبار الصف '+grades[grade]+' · '+skill.title);
+      const focus={
+        '2dd2de08':['معاني catch','في catch the ball نصف فعل التقاط الكرة، وفي play catch نذكر اسم لعبة يتبادل فيها اللاعبون رمي الكرة والتقاطها.'],
+        '93b3cb2d':['الإصابات','فرّق بين cut (جرح) وbandage (ضماد). الأول إصابة، والثاني ما نستخدمه لتغطيتها.'],
+        '12c5cf8f':['أجزاء الجسم','أشر إلى elbow (المرفق) في الذراع ثم إلى knee (الركبة) في الساق. أين ترتدي ساعتك؟'],
+        'cc4843f5':['تأكيد خطط المهنة','في سؤال التأكيد نعكس الإثبات والنفي. في جملة تبدأ بـ She is going to نختار في النهاية isn’t she?']
+      }[key];
+      const [topic,tip]=focus || [skill.title,skill.tip];
+      say('من اختبار الصف '+grades[grade]+' · '+topic);
       if(source)say(source);
-      say(skill.tip);
+      say(tip);
       for(const page of pages)addSources(page);
       const hasPlan=('4227a8e0 8f96c7ca 2ea85471 cbdca398 2dd2de08 96f44d3a 1bf003aa 14a9d645 94ea8753 cd434698 cc4843f5 c51670a5 12c5cf8f 93b3cb2d a87480e9 0ddac93c 5cac67ef 2a8a604c c38be018').split(' ').includes(key);
       function openPlan(quiz) {
         const url=new URL('../skills/',indexBase);
+        if(skillsVersion)url.searchParams.set('v',skillsVersion);
         if(quiz)url.searchParams.set('quiz','1');
         url.hash=key;
         location.assign(url.href);
@@ -820,7 +829,7 @@
           say(skill.examples[shown++],'b','en');
           menu();
         }]);
-        items.push(['أعد الشرح',()=>{say(skill.tip);shown=0;menu()}]);
+        items.push(['أعد الشرح',()=>{say(tip);shown=0;menu()}]);
         items.push(['العودة إلى الاختبار',()=>{
           window.close();
           say('ارجع إلى تبويب الاختبار المفتوح لتكمل من نفس السؤال.');
@@ -853,6 +862,15 @@
     messages.replaceChildren();
     say('أهلًا بك في كتاب الصف ' + grades[grade] + '.');
     openPanel(true);
+    // Links in a single report differ only by their fragment. Handle reuse of the same tab.
+    window.addEventListener('hashchange',()=>{
+      const next=/^#ticket-([a-f0-9]{8})$/.exec(location.hash);
+      if(!next)return;
+      grade=resourceGrade;
+      messages.replaceChildren();
+      openPanel(true);
+      explainTicket(next[1]);
+    });
     const ticketKey=/^#ticket-([a-f0-9]{8})$/.exec(location.hash);
     if(ticketKey){explainTicket(ticketKey[1]);return}
     const page = entry.get('p');

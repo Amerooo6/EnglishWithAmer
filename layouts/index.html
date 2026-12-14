@@ -188,5 +188,5 @@ prog();
 <script src="{{ "resource-shelves.js" | relURL }}?v={{ substr (sha256 (readFile "static/resource-shelves.js")) 0 12 }}"></script>
 {{- $practiceData := dict "units" $practice "grades" (transform.Unmarshal (readFile "static/azzam/page-practice.json")) -}}
 {{- $practiceFile := resources.FromString "azzam/lesson-practice.json" ($practiceData | jsonify (dict "noHTMLEscape" true)) | fingerprint -}}
-<script defer data-practice-url="{{ $practiceFile.RelPermalink }}" src="{{ "azzam/tutor.js" | relURL }}?v={{ substr (sha256 (readFile "static/azzam/tutor.js")) 0 12 }}"></script>
+<script defer data-skills-version="{{ substr (sha256 (readFile "static/skills/index.html")) 0 12 }}" data-practice-url="{{ $practiceFile.RelPermalink }}" src="{{ "azzam/tutor.js" | relURL }}?v={{ substr (sha256 (readFile "static/azzam/tutor.js")) 0 12 }}"></script>
 </body></html>

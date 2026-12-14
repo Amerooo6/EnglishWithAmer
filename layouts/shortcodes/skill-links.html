@@ -1,0 +1,6 @@
+{{- $version := substr (sha256 (readFile "static/skills/index.html")) 0 12 -}}
+{{- $key := .Get 0 -}}
+<div class="actions">
+  <a href="{{ "skills/" | relURL }}?v={{ $version }}#{{ $key }}">٤ أمثلة مشروحة عن العادة والآن والماضي</a>
+  <a href="{{ "skills/" | relURL }}?v={{ $version }}&amp;quiz=1#{{ $key }}">اختبرني في ٥ أسئلة</a>
+</div>
