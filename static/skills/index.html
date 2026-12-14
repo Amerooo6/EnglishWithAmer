@@ -20,12 +20,1457 @@ input{accent-color:#5537b7;width:20px;height:20px;flex-shrink:0}legend,header{co
 <div id="controls" hidden><button class="primary" id="start">اختبرني · ٥ أسئلة</button> <button id="again">مراجعة الأمثلة</button></div>
 <p><a id="back" hidden>العودة إلى الدرس</a></p></main>
 <script>
-const bank={"4227a8e0": ["4", "31", "اسم أم فعل؟", "اسأل نفسك هل تصف الكلمة عملا أم تسمي شيئا؟ انظر إلى الكلمات حولها.", "صنّف الكلمة البارزة في كل جملة.", [["I *paint* a picture.", "أرسم لوحة، فأنا أقوم بعمل."], ["The *paint* is red.", "الطلاء شيء له لون."], ["We *play* after school.", "نلعب، وهذا فعل."], ["The *play* is funny.", "المسرحية اسم لشيء نشاهده."]], [["I *water* the flowers.", "Verb", "Noun", "أسقي الأزهار، وهذا عمل."], ["Drink some *water*.", "Noun", "Verb", "الماء هو الشيء الذي نشربه."], ["We *watch* birds.", "Verb", "Noun", "نراقب الطيور، فالكلمة تصف ما نفعله."], ["My *watch* is new.", "Noun", "Verb", "ساعتي شيء أملكه."], ["The *dance* is easy.", "Noun", "Verb", "نصف الرقصة بأنها سهلة."]]], "8f96c7ca": ["4", "46", "الهوايات", "احفظ الفعل مع الهواية كأنهما قطعة واحدة. نلعب لعبة، ونلتقط صورة، ونركب دراجة.", "اختر الكلمة التي تكمل العبارة.", [["We *play chess*.", "نلعب الشطرنج."], ["I *take photos*.", "ألتقط صورا."], ["I *ride a bike*.", "أركب دراجة."], ["We *go swimming*.", "نذهب للسباحة."]], [["I ___ photos of birds.", "take", "ride", "نلتقط الصور باستعمال take."], ["We ___ football on Fridays.", "play", "take", "نستعمل play مع لعبة كرة القدم."], ["Can you ___ a bike?", "ride", "play", "نركب الدراجة باستعمال ride."], ["They ___ swimming in summer.", "go", "take", "نقول go swimming للذهاب للسباحة."], ["We play ___ after lunch.", "chess", "photos", "الشطرنج لعبة، أما الصور فنلتقطها."]]], "2ea85471": ["4", "36", "أفعال الماضي", "ابحث عن دليل على انتهاء الوقت. بعض الأفعال نضيف إليها ed، وبعضها له صورة خاصة نحفظها.", "أكمل الجملة بفعل ماض.", [["I *played* yesterday.", "أضفنا ed إلى play."], ["We *visited* Grandma last week.", "أضفنا ed إلى visit."], ["He *went* home.", "ماضي go هو went."], ["I *saw* a bird.", "ماضي see هو saw."]], [["Last week we ___ to the park.", "went", "go", "انتهى الأسبوع، وماضي go هو went."], ["I ___ my room yesterday.", "clean", "cleaned", "نضيف ed إلى clean."], ["Yesterday I ___ a cat.", "see", "saw", "تتغير see إلى saw في الماضي."], ["We ___ TV last night.", "watched", "watch", "الليلة الماضية وقت انتهى، فنضيف ed."], ["Last Friday I ___ a photo.", "took", "take", "ماضي take هو took."]]], "cbdca398": ["4", "49", "الفعل بعد did", "إذا بدأت السؤال بـ Did أو نفيت بـ didn’t فقد دللت على الماضي. أعد الفعل الآخر إلى أصله.", "اختر صورة الفعل المناسبة.", [["She *went* home.", "الجملة مثبتة، لذلك ظهر الماضي في went."], ["Did she *go* home?", "بعد Did رجعنا إلى go."], ["She didn’t *go* home.", "بعد النفي نستعمل الأصل أيضا."], ["Did you *play* chess?", "حذفنا ed لأن Did تحمل معنى الماضي."]], [["Did you ___ your bag?", "took", "take", "الأصل take بعد Did."], ["He didn’t ___ a bird.", "see", "saw", "بعد didn’t نستخدم see."], ["Did they ___ yesterday?", "played", "play", "حتى مع yesterday يعود الفعل إلى أصله بعد Did."], ["We ___ home yesterday.", "went", "go", "هنا لا توجد did، فنحتاج إلى الماضي."], ["I didn’t ___ the door.", "open", "opened", "علامة الماضي موجودة في didn’t."]]], "2dd2de08": ["4", "31", "معاني catch", "غيّر ما يأتي بعد catch ولاحظ كيف يتغير المعنى. وقد تأتي اسما يدل على لقطة إمساك ناجحة.", "اختر معنى الكلمة في سياقها، ثم اكتب جملتين بمعنيين مختلفين.", [["I *catch* the ball.", "أمسك الكرة بيدي."], ["We *catch* the bus.", "نلحق بالحافلة."], ["You can *catch* a cold.", "قد تصاب بالزكام."], ["What a great *catch*!", "يا لها من لقطة رائعة! هنا اسم."]], [["Hurry! We can *catch* the train.", "نلحق بالقطار", "نمسك كرة", "الاستعجال والقطار يدلان على اللحاق به."], ["I can *catch* a ball with one hand.", "أصاب بالزكام", "أمسك الكرة", "اليد والكرة دليلان على الإمساك."], ["Did you *catch* a cold?", "أصبت بالزكام", "لحقت بالحافلة", "عبارة a cold تعني الزكام."], ["That was a good *catch*.", "فعل", "اسم", "وصفنا اللقطة بكلمة good بعد a."], ["They *catch* fish here.", "اسم", "فعل", "الكلمة تصف ما يفعلونه وهو صيد السمك."]]], "hobbies": ["4", "54–55", "هواياتي عبر الزمن", "حدّد الزمن أولا. للعادة نستعمل المضارع البسيط، ولما يحدث الآن نستخدم am أو is أو are وفعلًا ينتهي بـ ing، وللأمس نختار الماضي.", "اختر الفعل المناسب، ثم اكتب عن هوايتك الآن وهواية مارستها أمس.", [["I *draw* every evening.", "كل مساء تعني عادة متكررة."], ["I *am drawing* right now.", "أرسم في هذه اللحظة."], ["I *drew* yesterday.", "رسمت أمس، وماضي draw هو drew."], ["She *plays* chess every Friday.", "أضفنا s مع she في العادة المتكررة."]], [["I ___ chess every evening.", "play", "plays", "كل مساء تدل على عادة، ومع I لا نضيف s."], ["Right now, I ___ a picture.", "drew", "am drawing", "الرسم مستمر الآن."], ["Yesterday, we ___ football.", "played", "play", "أمس وقت انتهى."], ["Look! She ___ a bike now.", "rode", "is riding", "نستعمل is مع she ثم riding للحدث الجاري."], ["Last night I ___ a picture.", "draw", "drew", "ماضي draw هو drew."]]], "96f44d3a": ["5", "46", "مكونات الوصفة وخطواتها", "فرّق بين المكوّن الذي نضيفه والأداة التي نستعملها والفعل الذي يخبرنا بما نفعل.", "اختر ما يناسب الوصفة.", [["We need *flour*.", "الدقيق مكوّن جاف."], ["Pour in the *milk*.", "الحليب سائل نصبّه."], ["*Stir* the soup.", "حرّك الحساء بملعقة."], ["Mix it in a *bowl*.", "الوعاء أداة للخلط."]], [["Which is an ingredient?", "flour", "bowl", "الدقيق يدخل في الطعام، والوعاء أداة."], ["Which one can you pour into a cup?", "fork", "milk", "الحليب سائل يمكن صبّه."], ["Use a spoon to ___ the soup.", "stir", "cut", "نحرّك الحساء بالملعقة."], ["Which one is a vegetable?", "sugar", "carrot", "الجزر من الخضروات."], ["Mix the eggs in a ___.", "bowl", "carrot", "نحتاج إلى وعاء للخلط."]]], "1bf003aa": ["5", "34", "المهنة ومكان العمل", "حدّد العمل أولا ثم ابحث عن المكان أو الأداة التي تدل عليه.", "اختر المهنة أو المكان المناسب.", [["A *pilot* flies a plane.", "الطيار يقود طائرة."], ["A *chef* cooks in a kitchen.", "الطاهي يعد الوجبات في المطبخ."], ["A *teacher* works at a school.", "المعلم يدرّس في المدرسة."], ["A *dentist* checks teeth.", "طبيب الأسنان يفحص الأسنان."]], [["I fly planes. I am a ___.", "chef", "pilot", "قيادة الطائرات عمل الطيار."], ["A chef prepares meals in a ___.", "kitchen", "classroom", "المطبخ مكان إعداد الطعام."], ["Who checks your teeth?", "dentist", "pilot", "فحص الأسنان عمل طبيب الأسنان."], ["I teach English. I work at a ___.", "farm", "school", "التدريس يدل على المدرسة."], ["I grow vegetables on a farm. I am a ___.", "farmer", "dentist", "زراعة الخضروات من أعمال المزارع."]]], "14a9d645": ["5", "41", "السؤال المذيّل", "في سؤال التأكيد نعكس الإثبات والنفي ونستبدل الاسم بضمير. مع is نستخدم isn’t، ومع فعل عادي مثل plays نستخدم doesn’t.", "اختر السؤال القصير المناسب.", [["Ali is a pilot, *isn’t he?*", "بدأنا بإثبات واستبدلنا علي بالضمير he."], ["They aren’t late, *are they?*", "بعد النفي نأتي بسؤال مثبت."], ["She likes art, *doesn’t she?*", "مع likes نحتاج إلى does ثم ننفيه."], ["You work here, *don’t you?*", "مع you وفعل عادي نستخدم do."]], [["Sara is a teacher, ___", "is she?", "isn’t she?", "الجملة مثبتة، وضمير سارة she."], ["They are busy, ___", "aren’t they?", "isn’t he?", "نحافظ على are وضمير الجمع ثم ننفي."], ["He isn’t a chef, ___", "isn’t he?", "is he?", "بعد isn’t نستخدم is."], ["She works here, ___", "doesn’t she?", "isn’t she?", "الفعل works يحتاج إلى does."], ["You like science, ___", "do you?", "don’t you?", "ننفي do لأن الجملة مثبتة."]]], "94ea8753": ["5", "36", "خطط العمل", "هل قرر المتحدث فعلا؟ للخطة التي حسمها استخدم be going to. للتردد استخدم may أو might ثم الفعل الأصلي.", "اختر العبارة التي توضح درجة التأكد.", [["I *am going to* be a pilot.", "هذه خطتي التي قررتها."], ["She *is going to* study art.", "استعملنا is مع she."], ["We *might* work together.", "قد نعمل معا، ولم نحسم الأمر."], ["He *may not* join us.", "ربما لا ينضم إلينا."]], [["I haven’t decided. I ___ be a chef.", "might", "am definitely going to", "لم أحسم أمري، فالاختيار احتمال."], ["She ___ going to study science.", "are", "is", "نستعمل is مع she."], ["We ___ going to visit a farm.", "are", "am", "الضمير we يأخذ are."], ["He may ___ at a school.", "works", "work", "بعد may نضع الفعل في أصله."], ["I have decided. I ___ going to be a pilot.", "am", "is", "نستعمل am مع I للخطة المحددة."]]], "cd434698": ["5", "42", "خطة أم احتمال؟", "ابحث عن دليل القرار أو التردد قبل اختيار العبارة. انتبه إلى أن might not تعني احتمال عدم حدوث الشيء.", "اختر المعنى أو التركيب المناسب. بعد التصحيح اكتب خطة لمهنتك واحتمالا آخر.", [["I’ve decided. I *am going to* study medicine.", "اتخذت قرار دراسة الطب."], ["I *might* become a dentist.", "طب الأسنان احتمال."], ["She *may* work in a hospital.", "العمل في المستشفى أمر وارد."], ["We *might not* move.", "ربما لا ننتقل، ولم نحسم ذلك."]], [["I might become a pilot.", "خطة محسومة", "احتمال", "كلمة might تدل على الاحتمال."], ["She may not work here.", "ربما لن تعمل هنا", "لن تعمل هنا قطعا", "النفي مع may لا يعني التأكد."], ["We have decided. We ___ going to study art.", "are", "is", "الفاعل we يأخذ are."], ["He might ___ a teacher.", "becomes", "become", "نستعمل أصل الفعل بعد might."], ["Which shows a plan you have decided on?", "I may train as a chef.", "I am going to train as a chef.", "الخطة المقررة تناسبها am going to."]]], "cc4843f5": ["5", "41", "تأكيد خطط المهنة", "في جمل going to ابحث عن is أو are قبل going. اعكس الإثبات والنفي ثم اختر ضمير صاحب الخطة.", "أكمل سؤال التأكيد ثم أضفه إلى جملة من إنشائك عن مهنة.", [["Huda is going to teach, *isn’t she?*", "نعود إلى is ونستبدل هدى بالضمير she."], ["The boys are going to cook, *aren’t they?*", "الأولاد جمع، فنختار they."], ["Omar isn’t going to fly, *is he?*", "النفي يحتاج سؤالا مثبتا."], ["You aren’t going to move, *are you?*", "نستعمل are ونبقي you."]], [["Ali is going to train, ___", "isn’t he?", "doesn’t he?", "نستخدم is الموجودة قبل going."], ["Mona isn’t going to teach, ___", "isn’t she?", "is she?", "نحوّل النفي إلى إثبات."], ["The girls are going to study, ___", "aren’t they?", "isn’t she?", "البنات جمع وهنّ they."], ["You are going to be a chef, ___", "are you?", "aren’t you?", "بعد are المثبتة نختار aren’t."], ["We aren’t going to work here, ___", "are they?", "are we?", "نثبت are ونحافظ على we."]]], "c51670a5": ["6", "40", "الاهتمامات", "تخيّل النشاط. هل تقرأ شيئا أم تحل لغزا أم تعزف؟ تعلّم كل نشاط مع فعله.", "اختر الفعل أو النشاط المناسب.", [["I *read comics*.", "أقرأ القصص المصورة."], ["We *do puzzles*.", "نحل الألغاز."], ["She *plays the guitar*.", "تعزف على الجيتار."], ["They *take photos*.", "يلتقطون صورا."]], [["I ___ comics before bed.", "read", "do", "القصص المصورة نقرؤها."], ["We ___ puzzles on weekends.", "take", "do", "نقول do puzzles لحل الألغاز."], ["He uses a camera to ___ photos.", "take", "play", "نلتقط الصور بالكاميرا."], ["She can ___ the guitar.", "read", "play", "نعزف على الآلة باستخدام play."], ["I like reading stories with pictures. I like ___.", "comics", "cameras", "القصص التي ترويها الرسوم هي comics."]]], "12c5cf8f": ["6", "22", "أجزاء الجسم", "أشر إلى الجزء في جسمك. انتبه إلى الفرق بين مفاصل الذراع ومفاصل الساق.", "اختر الجزء الذي يصفه السؤال.", [["Bend your *elbow*.", "المرفق في الذراع."], ["Bend your *knee*.", "الركبة في الساق."], ["My watch is on my *wrist*.", "المعصم يصل اليد بالذراع."], ["My *ankle* hurts.", "الكاحل يصل القدم بالساق."]], [["Which joint connects your hand to your arm?", "ankle", "wrist", "المعصم بجانب اليد."], ["Which part bends in the middle of your leg?", "knee", "elbow", "الركبة هي التي تنثني في الساق."], ["Which one is part of your arm?", "elbow", "ankle", "المرفق من الذراع."], ["Which joint is just above your foot?", "wrist", "ankle", "الكاحل فوق القدم."], ["Which one is on your hand?", "toe", "finger", "إصبع اليد finger وإصبع القدم toe."]]], "93b3cb2d": ["6", "23", "الإصابات", "ميّز بين الجزء المصاب وما حدث له وما استعمله الشخص لتغطيته.", "اختر الكلمة التي تناسب الموقف.", [["I have a *cut* on my hand.", "الجرح هو الإصابة."], ["There is a *bandage* on my hand.", "الضماد هو ما يغطي الإصابة."], ["I *hurt* my knee.", "أصبت في ركبتي."], ["I have a *bruise* on my arm.", "الكدمة أثر يظهر على الجلد بعد ارتطام."]], [["What can cover a cut?", "a bandage", "a bruise", "الضماد غطاء والكدمة إصابة."], ["A small wound from paper is a ___.", "wrist", "cut", "جرح الورق يسمى cut."], ["I fell and ___ my knee.", "hurt", "bandage", "نحتاج فعلا ماضيا بمعنى أصبت."], ["A purple mark after a bump is a ___.", "bandage", "bruise", "العلامة الملونة بعد الارتطام كدمة."], ["There is a bandage on my elbow. Where is it?", "on my arm", "on my foot", "المرفق جزء من الذراع."]]], "a87480e9": ["6", "36", "منذ متى؟", "اسأل هل أستطيع عدّ المدة أم أن الكلمة تحدد وقت البداية؟ نستخدم for للمدة وsince للبداية.", "اختر for أو since.", [["I have lived here *for two years*.", "سنتان مدة نعدها."], ["I have lived here *since 2024*.", "السنة تحدد البداية."], ["She has waited *for ten minutes*.", "عشر دقائق طول الانتظار."], ["She has waited *since noon*.", "الظهر نقطة البداية."]], [["I have studied here ___ September.", "since", "for", "سبتمبر شهر بدأت فيه الدراسة."], ["He has played ___ an hour.", "since", "for", "ساعة واحدة مدة."], ["We have known her ___ five years.", "for", "since", "خمس سنوات مدة يمكن عدها."], ["She has been here ___ Monday.", "for", "since", "الاثنين يوم البداية."], ["I have had this bike ___ I was six.", "since", "for", "عندما كان عمري ست سنوات يحدد البداية."]]], "0ddac93c": ["6", "25", "الشرط والنتيجة", "ابحث عن if حتى لو جاءت في منتصف الجملة. الجزء الذي يبدأ بها هو الشرط، والجزء الآخر يوضح النتيجة.", "صنّف الجزء البارز إلى شرط أو نتيجة.", [["*If it rains*, we will stay in.", "المطر شرط البقاء في المنزل."], ["If it rains, *we will stay in*.", "البقاء في المنزل هو النتيجة."], ["I will call you *if I arrive early*.", "الوصول مبكرا شرط، ولو جاء في النهاية."], ["*I will call you* if I arrive early.", "الاتصال نتيجة جاءت أولا."]], [["*If I study*, I will pass.", "Condition", "Result", "الدراسة شرط لأنها تبدأ بـ If."], ["If it is sunny, *we will swim*.", "Condition", "Result", "السباحة نتيجة تحقق الشرط."], ["I will help *if you ask*.", "Result", "Condition", "طلب المساعدة شرط جاء في آخر الجملة."], ["*We will walk* if it is cool.", "Result", "Condition", "المشي هو ما سيحدث عند اعتدال الجو."], ["*If she wins*, she will smile.", "Condition", "Result", "الفوز شرط والابتسامة نتيجة."]]], "5cac67ef": ["6", "49", "ماذا كان يحدث؟", "تخيّل مشهدا متحركا ثم حدثا قصيرا وسطه. صف المشهد بـ was أو were مع ing، والحدث القصير بالماضي البسيط.", "اختر الصيغة التي تبيّن ما كان مستمرا وما حدث فجأة.", [["I *was reading* when the bell rang.", "كنت أقرأ قبل رنين الجرس."], ["I was reading when the bell *rang*.", "رنّ الجرس أثناء القراءة."], ["They *were walking* when it started to rain.", "كانوا يمشون حين بدأ المطر، ومع they نستخدم were."], ["While she was drawing, the pencil *broke*.", "انكسر القلم فجأة أثناء الرسم."]], [["I ___ sleeping when the phone rang.", "was", "were", "مع I نستخدم was."], ["While we were playing, the lights ___ out.", "go", "went", "انطفاء الأنوار حدث قصير في الماضي."], ["They were ___ when I arrived.", "ate", "eating", "بعد were في الماضي المستمر نستخدم ing."], ["While he was running, he ___.", "fell", "falls", "السقوط حدث قصير ماض."], ["She was singing when I called. What was already happening?", "singing", "calling", "كان الغناء جاريا قبل الاتصال."]]], "2a8a604c": ["6", "25", "توقع نتيجة", "للتحدث عن احتمال في المستقبل استخدم المضارع البسيط بعد if. في النتيجة استخدم will ثم أصل الفعل.", "اختر ما يكمل المعنى ثم اكتب شرطا ونتيجته من حياتك.", [["If she *studies*, she will pass.", "نستخدم المضارع مع she في الشرط."], ["If it rains, we *will stay* home.", "بعد will نستخدم stay دون إضافات."], ["I will help if you *ask*.", "الشرط يبقى مضارعا حتى في النهاية."], ["If we hurry, we *will catch* the bus.", "اللحاق بالحافلة نتيجة متوقعة."]], [["If he ___ early, we will play.", "will arrive", "arrives", "بعد if نستخدم المضارع مع he."], ["If you practice, you will ___ better.", "get", "gets", "الفعل بعد will في صورته الأساسية."], ["We will go out if it ___ sunny.", "is", "will be", "الجزء الذي يبدأ بـ if يأخذ المضارع."], ["If the bus is late, I ___ walk home.", "am", "will", "هذه نتيجة مستقبلية وبعد will يأتي walk."], ["If she ___ hard, she will win.", "train", "trains", "نضيف s مع she في المضارع البسيط."]]], "c38be018": ["6", "48", "حدث قطع حدثا مستمرا", "ابدأ بما كان يجري، ثم أضف ما حدث فجأة. انتبه إلى الفاعل عند اختيار was أو were.", "أكمل الجمل ثم اكتب جملة تجمع الحدثين باستعمال while أو when.", [["While I *was cooking*, the phone rang.", "الطهي كان مستمرا."], ["They *were playing* when the ball burst.", "نستخدم were مع الجمع."], ["When I arrived, she *was studying*.", "ذكرنا الوصول أولا مع أن الدراسة بدأت قبله."], ["We were talking when the door *opened*.", "فتح الباب حدث قصير."]], [["While Ali ___ reading, I arrived.", "was", "were", "علي شخص واحد."], ["The girls ___ singing when I arrived.", "was", "were", "البنات جمع."], ["When the bell rang, I was ___ a story.", "writing", "wrote", "نستخدم ing بعد was في الحدث المستمر."], ["While we were walking, we ___ a rainbow.", "see", "saw", "رؤية قوس المطر حدث في الماضي."], ["We were eating when the phone rang. What happened suddenly?", "We were eating.", "The phone rang.", "الرنين وقع أثناء الأكل."]]]};
+const bank={
+ "4227a8e0": [
+  "4",
+  "31",
+  "اسم أم فعل؟",
+  "اسأل نفسك هل تصف الكلمة عملا أم تسمي شيئا؟ انظر إلى الكلمات حولها.",
+  "صنّف الكلمة البارزة إلى فعل (Verb) أو اسم (Noun).",
+  [
+   [
+    "I *paint* a picture.",
+    "أرسم لوحة، فأنا أقوم بعمل."
+   ],
+   [
+    "The *paint* is red.",
+    "الطلاء شيء له لون."
+   ],
+   [
+    "We *play* after school.",
+    "نلعب، وهذا فعل."
+   ],
+   [
+    "The *play* is funny.",
+    "المسرحية اسم لشيء نشاهده."
+   ]
+  ],
+  [
+   {
+    "prompt": "I *water* the flowers.",
+    "choices": [
+     "Verb",
+     "Noun"
+    ],
+    "answer": "Verb",
+    "why": "أسقي الأزهار، وهذا عمل."
+   },
+   {
+    "prompt": "Drink some *water*.",
+    "choices": [
+     "Noun",
+     "Verb"
+    ],
+    "answer": "Noun",
+    "why": "الماء هو الشيء الذي نشربه."
+   },
+   {
+    "prompt": "We *watch* birds.",
+    "choices": [
+     "Verb",
+     "Noun"
+    ],
+    "answer": "Verb",
+    "why": "نراقب الطيور، فالكلمة تصف ما نفعله."
+   },
+   {
+    "prompt": "My *watch* is new.",
+    "choices": [
+     "Noun",
+     "Verb"
+    ],
+    "answer": "Noun",
+    "why": "ساعتي شيء أملكه."
+   },
+   {
+    "prompt": "The *dance* is easy.",
+    "choices": [
+     "Noun",
+     "Verb"
+    ],
+    "answer": "Noun",
+    "why": "نصف الرقصة بأنها سهلة."
+   }
+  ]
+ ],
+ "8f96c7ca": [
+  "4",
+  "46",
+  "الهوايات",
+  "احفظ الفعل مع الهواية كأنهما قطعة واحدة. نلعب لعبة، ونلتقط صورة، ونركب دراجة.",
+  "اختر الكلمة التي تكمل العبارة.",
+  [
+   [
+    "We *play chess*.",
+    "نلعب الشطرنج."
+   ],
+   [
+    "I *take photos*.",
+    "ألتقط صورا."
+   ],
+   [
+    "I *ride a bike*.",
+    "أركب دراجة."
+   ],
+   [
+    "We *go swimming*.",
+    "نذهب للسباحة."
+   ]
+  ],
+  [
+   {
+    "prompt": "I ___ photos of birds.",
+    "choices": [
+     "take",
+     "ride"
+    ],
+    "answer": "take",
+    "why": "نلتقط الصور باستعمال take."
+   },
+   {
+    "prompt": "We ___ football on Fridays.",
+    "choices": [
+     "play",
+     "take"
+    ],
+    "answer": "play",
+    "why": "نستعمل play مع لعبة كرة القدم."
+   },
+   {
+    "prompt": "Can you ___ a bike?",
+    "choices": [
+     "ride",
+     "play"
+    ],
+    "answer": "ride",
+    "why": "نركب الدراجة باستعمال ride."
+   },
+   {
+    "prompt": "They ___ swimming in summer.",
+    "choices": [
+     "go",
+     "take"
+    ],
+    "answer": "go",
+    "why": "نقول go swimming للذهاب للسباحة."
+   },
+   {
+    "prompt": "We play ___ after lunch.",
+    "choices": [
+     "chess",
+     "photos"
+    ],
+    "answer": "chess",
+    "why": "الشطرنج لعبة، أما الصور فنلتقطها."
+   }
+  ]
+ ],
+ "2ea85471": [
+  "4",
+  "36",
+  "أفعال الماضي",
+  "ابحث عن دليل على انتهاء الوقت. بعض الأفعال نضيف إليها ed، وبعضها له صورة خاصة نحفظها.",
+  "أكمل الجملة بفعل ماض.",
+  [
+   [
+    "I *played* yesterday.",
+    "أضفنا ed إلى play."
+   ],
+   [
+    "We *visited* Grandma last week.",
+    "أضفنا ed إلى visit."
+   ],
+   [
+    "He *went* home.",
+    "ماضي go هو went."
+   ],
+   [
+    "I *saw* a bird.",
+    "ماضي see هو saw."
+   ]
+  ],
+  [
+   {
+    "prompt": "Last week we ___ to the park.",
+    "choices": [
+     "went",
+     "go"
+    ],
+    "answer": "went",
+    "why": "انتهى الأسبوع، وماضي go هو went."
+   },
+   {
+    "prompt": "I ___ my room yesterday.",
+    "choices": [
+     "clean",
+     "cleaned"
+    ],
+    "answer": "cleaned",
+    "why": "نضيف ed إلى clean."
+   },
+   {
+    "prompt": "Yesterday I ___ a cat.",
+    "choices": [
+     "see",
+     "saw"
+    ],
+    "answer": "saw",
+    "why": "تتغير see إلى saw في الماضي."
+   },
+   {
+    "prompt": "We ___ TV last night.",
+    "choices": [
+     "watched",
+     "watch"
+    ],
+    "answer": "watched",
+    "why": "الليلة الماضية وقت انتهى، فنضيف ed."
+   },
+   {
+    "prompt": "Last Friday I ___ a photo.",
+    "choices": [
+     "took",
+     "take"
+    ],
+    "answer": "took",
+    "why": "ماضي take هو took."
+   }
+  ]
+ ],
+ "cbdca398": [
+  "4",
+  "49",
+  "الفعل بعد did",
+  "إذا بدأت السؤال بـ Did أو نفيت بـ didn’t فقد دللت على الماضي. أعد الفعل الآخر إلى أصله.",
+  "اختر صورة الفعل المناسبة.",
+  [
+   [
+    "She *went* home.",
+    "الجملة مثبتة، لذلك ظهر الماضي في went."
+   ],
+   [
+    "Did she *go* home?",
+    "بعد Did رجعنا إلى go."
+   ],
+   [
+    "She didn’t *go* home.",
+    "بعد النفي نستعمل الأصل أيضا."
+   ],
+   [
+    "Did you *play* chess?",
+    "حذفنا ed لأن Did تحمل معنى الماضي."
+   ]
+  ],
+  [
+   {
+    "prompt": "Did you ___ your bag?",
+    "choices": [
+     "took",
+     "take"
+    ],
+    "answer": "take",
+    "why": "بعد Did نستخدم أصل الفعل take، ونستعمل took في الماضي المثبت."
+   },
+   {
+    "prompt": "He didn’t ___ a bird.",
+    "choices": [
+     "see",
+     "saw"
+    ],
+    "answer": "see",
+    "why": "بعد didn’t نستخدم see لأن النفي يحمل علامة الماضي."
+   },
+   {
+    "prompt": "Did they ___ yesterday?",
+    "choices": [
+     "played",
+     "play"
+    ],
+    "answer": "play",
+    "why": "بعد Did نستخدم play حتى مع وجود yesterday."
+   },
+   {
+    "prompt": "We ___ home yesterday.",
+    "choices": [
+     "went",
+     "go"
+    ],
+    "answer": "went",
+    "why": "هنا جملة مثبتة عن الأمس، وماضي go هو went."
+   },
+   {
+    "prompt": "I didn’t ___ the door.",
+    "choices": [
+     "open",
+     "opened"
+    ],
+    "answer": "open",
+    "why": "نستخدم open بعد didn’t دون إضافة ed."
+   }
+  ]
+ ],
+ "2dd2de08": [
+  "4",
+  "31",
+  "معاني catch",
+  "غيّر ما يأتي بعد catch ولاحظ كيف يتغير المعنى. وقد تأتي اسما يدل على لقطة إمساك ناجحة.",
+  "اختر معنى الكلمة في سياقها، ثم اكتب جملتين بمعنيين مختلفين.",
+  [
+   [
+    "I *catch* the ball.",
+    "أمسك الكرة بيدي."
+   ],
+   [
+    "We *catch* the bus.",
+    "نلحق بالحافلة."
+   ],
+   [
+    "You can *catch* a cold.",
+    "قد تصاب بالزكام."
+   ],
+   [
+    "What a great *catch*!",
+    "يا لها من لقطة رائعة! هنا اسم."
+   ]
+  ],
+  [
+   {
+    "prompt": "Hurry! We can *catch* the train.",
+    "choices": [
+     "نلحق بالقطار",
+     "نمسك كرة"
+    ],
+    "answer": "نلحق بالقطار",
+    "why": "الاستعجال والقطار يدلان على اللحاق به."
+   },
+   {
+    "prompt": "I can *catch* a ball with one hand.",
+    "choices": [
+     "أصاب بالزكام",
+     "أمسك الكرة"
+    ],
+    "answer": "أمسك الكرة",
+    "why": "اليد والكرة دليلان على الإمساك."
+   },
+   {
+    "prompt": "Did you *catch* a cold?",
+    "choices": [
+     "أصبت بالزكام",
+     "لحقت بالحافلة"
+    ],
+    "answer": "أصبت بالزكام",
+    "why": "عبارة a cold تعني الزكام."
+   },
+   {
+    "prompt": "That was a good *catch*.",
+    "choices": [
+     "فعل",
+     "اسم"
+    ],
+    "answer": "اسم",
+    "why": "وصفنا اللقطة بكلمة good بعد a."
+   },
+   {
+    "prompt": "They *catch* fish here.",
+    "choices": [
+     "اسم",
+     "فعل"
+    ],
+    "answer": "فعل",
+    "why": "الكلمة تصف ما يفعلونه وهو صيد السمك."
+   }
+  ]
+ ],
+ "hobbies": [
+  "4",
+  "54–55",
+  "هواياتي عبر الزمن",
+  "حدّد الزمن أولا. للعادة نستعمل المضارع البسيط، ولما يحدث الآن نستخدم am أو is أو are وفعلًا ينتهي بـ ing، وللأمس نختار الماضي.",
+  "اختر الفعل المناسب، ثم اكتب عن هوايتك الآن وهواية مارستها أمس.",
+  [
+   [
+    "I *draw* every evening.",
+    "كل مساء تعني عادة متكررة."
+   ],
+   [
+    "I *am drawing* right now.",
+    "أرسم في هذه اللحظة."
+   ],
+   [
+    "I *drew* yesterday.",
+    "رسمت أمس، وماضي draw هو drew."
+   ],
+   [
+    "She *plays* chess every Friday.",
+    "أضفنا s مع she في العادة المتكررة."
+   ]
+  ],
+  [
+   {
+    "prompt": "I ___ chess every evening.",
+    "choices": [
+     "play",
+     "plays"
+    ],
+    "answer": "play",
+    "why": "كل مساء تدل على عادة، ومع I لا نضيف s."
+   },
+   {
+    "prompt": "Right now, I ___ a picture.",
+    "choices": [
+     "drew",
+     "am drawing"
+    ],
+    "answer": "am drawing",
+    "why": "الرسم مستمر الآن."
+   },
+   {
+    "prompt": "Yesterday, we ___ football.",
+    "choices": [
+     "played",
+     "play"
+    ],
+    "answer": "played",
+    "why": "أمس وقت انتهى."
+   },
+   {
+    "prompt": "Look! She ___ a bike now.",
+    "choices": [
+     "rode",
+     "is riding"
+    ],
+    "answer": "is riding",
+    "why": "نستعمل is مع she ثم riding للحدث الجاري."
+   },
+   {
+    "prompt": "Last night I ___ a picture.",
+    "choices": [
+     "draw",
+     "drew"
+    ],
+    "answer": "drew",
+    "why": "ماضي draw هو drew."
+   }
+  ]
+ ],
+ "96f44d3a": [
+  "5",
+  "46",
+  "مكونات الوصفة وخطواتها",
+  "فرّق بين المكوّن الذي نضيفه والأداة التي نستعملها والفعل الذي يخبرنا بما نفعل.",
+  "اختر ما يناسب الوصفة.",
+  [
+   [
+    "We need *flour*.",
+    "الدقيق مكوّن جاف."
+   ],
+   [
+    "Pour in the *milk*.",
+    "الحليب سائل نصبّه."
+   ],
+   [
+    "*Stir* the soup.",
+    "حرّك الحساء بملعقة."
+   ],
+   [
+    "Mix it in a *bowl*.",
+    "الوعاء أداة للخلط."
+   ]
+  ],
+  [
+   {
+    "prompt": "Which is an ingredient?",
+    "choices": [
+     "flour",
+     "bowl"
+    ],
+    "answer": "flour",
+    "why": "الدقيق يدخل في الطعام، والوعاء أداة."
+   },
+   {
+    "prompt": "Which one can you pour into a cup?",
+    "choices": [
+     "fork",
+     "milk"
+    ],
+    "answer": "milk",
+    "why": "الحليب سائل يمكن صبّه."
+   },
+   {
+    "prompt": "Use a spoon to ___ the soup.",
+    "choices": [
+     "stir",
+     "cut"
+    ],
+    "answer": "stir",
+    "why": "نحرّك الحساء بالملعقة."
+   },
+   {
+    "prompt": "Which one is a vegetable?",
+    "choices": [
+     "sugar",
+     "carrot"
+    ],
+    "answer": "carrot",
+    "why": "الجزر من الخضروات."
+   },
+   {
+    "prompt": "Mix the eggs in a ___.",
+    "choices": [
+     "bowl",
+     "carrot"
+    ],
+    "answer": "bowl",
+    "why": "نحتاج إلى وعاء للخلط."
+   }
+  ]
+ ],
+ "1bf003aa": [
+  "5",
+  "34",
+  "المهنة ومكان العمل",
+  "حدّد العمل أولا ثم ابحث عن المكان أو الأداة التي تدل عليه.",
+  "اختر المهنة أو المكان المناسب.",
+  [
+   [
+    "A *pilot* flies a plane.",
+    "الطيار يقود طائرة."
+   ],
+   [
+    "A *chef* cooks in a kitchen.",
+    "الطاهي يعد الوجبات في المطبخ."
+   ],
+   [
+    "A *teacher* works at a school.",
+    "المعلم يدرّس في المدرسة."
+   ],
+   [
+    "A *dentist* checks teeth.",
+    "طبيب الأسنان يفحص الأسنان."
+   ]
+  ],
+  [
+   {
+    "prompt": "I fly planes. I am a ___.",
+    "choices": [
+     "chef",
+     "pilot"
+    ],
+    "answer": "pilot",
+    "why": "قيادة الطائرات عمل الطيار."
+   },
+   {
+    "prompt": "A chef prepares meals in a ___.",
+    "choices": [
+     "kitchen",
+     "classroom"
+    ],
+    "answer": "kitchen",
+    "why": "المطبخ مكان إعداد الطعام."
+   },
+   {
+    "prompt": "Who checks your teeth?",
+    "choices": [
+     "dentist",
+     "pilot"
+    ],
+    "answer": "dentist",
+    "why": "فحص الأسنان عمل طبيب الأسنان."
+   },
+   {
+    "prompt": "I teach English in a classroom. I work at a ___.",
+    "choices": [
+     "farm",
+     "school"
+    ],
+    "answer": "school",
+    "why": "التدريس يدل على المدرسة."
+   },
+   {
+    "prompt": "I grow vegetables on a farm. I am a ___.",
+    "choices": [
+     "farmer",
+     "dentist"
+    ],
+    "answer": "farmer",
+    "why": "زراعة الخضروات من أعمال المزارع."
+   }
+  ]
+ ],
+ "14a9d645": [
+  "5",
+  "41",
+  "السؤال المذيّل",
+  "في سؤال التأكيد نعكس الإثبات والنفي ونستبدل الاسم بضمير. مع is نستخدم isn’t، ومع فعل عادي مثل plays نستخدم doesn’t.",
+  "اختر سؤال التأكيد الذي يعكس الإثبات والنفي.",
+  [
+   [
+    "Ali is a pilot, *isn’t he?*",
+    "بدأنا بإثبات واستبدلنا علي بالضمير he."
+   ],
+   [
+    "They aren’t late, *are they?*",
+    "بعد النفي نأتي بسؤال مثبت."
+   ],
+   [
+    "She likes art, *doesn’t she?*",
+    "مع likes نحتاج إلى does ثم ننفيه."
+   ],
+   [
+    "You work here, *don’t you?*",
+    "مع you وفعل عادي نستخدم do."
+   ]
+  ],
+  [
+   {
+    "prompt": "Sara is a teacher, ___",
+    "choices": [
+     "is she?",
+     "isn’t she?"
+    ],
+    "answer": "isn’t she?",
+    "why": "الجملة مثبتة، وضمير سارة she."
+   },
+   {
+    "prompt": "They are busy, ___",
+    "choices": [
+     "aren’t they?",
+     "isn’t he?"
+    ],
+    "answer": "aren’t they?",
+    "why": "نحافظ على are وضمير الجمع ثم ننفي."
+   },
+   {
+    "prompt": "He isn’t a chef, ___",
+    "choices": [
+     "isn’t he?",
+     "is he?"
+    ],
+    "answer": "is he?",
+    "why": "بعد isn’t نستخدم is."
+   },
+   {
+    "prompt": "She works here, ___",
+    "choices": [
+     "doesn’t she?",
+     "isn’t she?"
+    ],
+    "answer": "doesn’t she?",
+    "why": "الفعل works يحتاج إلى does."
+   },
+   {
+    "prompt": "You like science, ___",
+    "choices": [
+     "do you?",
+     "don’t you?"
+    ],
+    "answer": "don’t you?",
+    "why": "ننفي do لأن الجملة مثبتة."
+   }
+  ]
+ ],
+ "94ea8753": [
+  "5",
+  "36",
+  "خطط العمل",
+  "هل قرر المتحدث فعلا؟ للخطة التي حسمها استخدم be going to. للتردد استخدم may أو might ثم الفعل الأصلي.",
+  "اختر العبارة التي توضح درجة التأكد.",
+  [
+   [
+    "I *am going to* be a pilot.",
+    "هذه خطتي التي قررتها."
+   ],
+   [
+    "She *is going to* study art.",
+    "استعملنا is مع she."
+   ],
+   [
+    "We *might* work together.",
+    "قد نعمل معا، ولم نحسم الأمر."
+   ],
+   [
+    "He *may not* join us.",
+    "ربما لا ينضم إلينا."
+   ]
+  ],
+  [
+   {
+    "prompt": "I haven’t decided. I ___ be a chef.",
+    "choices": [
+     "might",
+     "am definitely going to"
+    ],
+    "answer": "might",
+    "why": "لم أحسم أمري، فالاختيار احتمال."
+   },
+   {
+    "prompt": "She ___ going to study science.",
+    "choices": [
+     "are",
+     "is"
+    ],
+    "answer": "is",
+    "why": "نستعمل is مع she."
+   },
+   {
+    "prompt": "We ___ going to visit a farm.",
+    "choices": [
+     "are",
+     "am"
+    ],
+    "answer": "are",
+    "why": "الضمير we يأخذ are."
+   },
+   {
+    "prompt": "He may ___ at a school.",
+    "choices": [
+     "works",
+     "work"
+    ],
+    "answer": "work",
+    "why": "بعد may نضع الفعل في أصله."
+   },
+   {
+    "prompt": "I have decided. I ___ going to be a pilot.",
+    "choices": [
+     "am",
+     "is"
+    ],
+    "answer": "am",
+    "why": "نستعمل am مع I للخطة المحددة."
+   }
+  ]
+ ],
+ "cd434698": [
+  "5",
+  "42",
+  "خطة أم احتمال؟",
+  "ابحث عن دليل القرار أو التردد قبل اختيار العبارة. انتبه إلى أن might not تعني احتمال عدم حدوث الشيء.",
+  "اختر المعنى أو التركيب المناسب. بعد التصحيح اكتب خطة لمهنتك واحتمالا آخر.",
+  [
+   [
+    "I’ve decided. I *am going to* study medicine.",
+    "اتخذت قرار دراسة الطب."
+   ],
+   [
+    "I *might* become a dentist.",
+    "طب الأسنان احتمال."
+   ],
+   [
+    "She *may* work in a hospital.",
+    "العمل في المستشفى أمر وارد."
+   ],
+   [
+    "We *might not* move.",
+    "ربما لا ننتقل، ولم نحسم ذلك."
+   ]
+  ],
+  [
+   {
+    "prompt": "I might become a pilot.",
+    "choices": [
+     "خطة محسومة",
+     "احتمال"
+    ],
+    "answer": "احتمال",
+    "why": "كلمة might تدل على الاحتمال."
+   },
+   {
+    "prompt": "She may not work here.",
+    "choices": [
+     "ربما لن تعمل هنا",
+     "لن تعمل هنا قطعا"
+    ],
+    "answer": "ربما لن تعمل هنا",
+    "why": "النفي مع may لا يعني التأكد."
+   },
+   {
+    "prompt": "We have decided. We ___ going to study art.",
+    "choices": [
+     "are",
+     "is"
+    ],
+    "answer": "are",
+    "why": "الفاعل we يأخذ are."
+   },
+   {
+    "prompt": "He might ___ a teacher.",
+    "choices": [
+     "becomes",
+     "become"
+    ],
+    "answer": "become",
+    "why": "نستعمل أصل الفعل بعد might."
+   },
+   {
+    "prompt": "Which shows a plan you have decided on?",
+    "choices": [
+     "I may train as a chef.",
+     "I am going to train as a chef."
+    ],
+    "answer": "I am going to train as a chef.",
+    "why": "الخطة المقررة تناسبها am going to."
+   }
+  ]
+ ],
+ "cc4843f5": [
+  "5",
+  "41",
+  "تأكيد خطط المهنة",
+  "في جمل going to ابحث عن is أو are قبل going. اعكس الإثبات والنفي ثم اختر ضمير صاحب الخطة.",
+  "أكمل سؤال التأكيد بعكس الإثبات والنفي بعكس الإثبات والنفي بعكس الإثبات والنفي بعكس الإثبات والنفي بعكس الإثبات والنفي ثم أضفه إلى جملة من إنشائك عن مهنة.",
+  [
+   [
+    "Huda is going to teach, *isn’t she?*",
+    "نعود إلى is ونستبدل هدى بالضمير she."
+   ],
+   [
+    "The boys are going to cook, *aren’t they?*",
+    "الأولاد جمع، فنختار they."
+   ],
+   [
+    "Omar isn’t going to fly, *is he?*",
+    "النفي يحتاج سؤالا مثبتا."
+   ],
+   [
+    "You aren’t going to move, *are you?*",
+    "نستعمل are ونبقي you."
+   ]
+  ],
+  [
+   {
+    "prompt": "Ali is going to train, ___",
+    "choices": [
+     "isn’t he?",
+     "doesn’t he?"
+    ],
+    "answer": "isn’t he?",
+    "why": "نستخدم is الموجودة قبل going."
+   },
+   {
+    "prompt": "Mona isn’t going to teach, ___",
+    "choices": [
+     "isn’t she?",
+     "is she?"
+    ],
+    "answer": "is she?",
+    "why": "نحوّل النفي إلى إثبات."
+   },
+   {
+    "prompt": "The girls are going to study, ___",
+    "choices": [
+     "aren’t they?",
+     "isn’t she?"
+    ],
+    "answer": "aren’t they?",
+    "why": "البنات جمع وهنّ they."
+   },
+   {
+    "prompt": "You are going to be a chef, ___",
+    "choices": [
+     "are you?",
+     "aren’t you?"
+    ],
+    "answer": "aren’t you?",
+    "why": "بعد are المثبتة نختار aren’t."
+   },
+   {
+    "prompt": "We aren’t going to work here, ___",
+    "choices": [
+     "are they?",
+     "are we?"
+    ],
+    "answer": "are we?",
+    "why": "نثبت are ونحافظ على we."
+   }
+  ]
+ ],
+ "c51670a5": [
+  "6",
+  "40",
+  "الاهتمامات",
+  "تخيّل النشاط. هل تقرأ شيئا أم تحل لغزا أم تعزف؟ تعلّم كل نشاط مع فعله.",
+  "اختر الفعل أو النشاط المناسب.",
+  [
+   [
+    "I *read comics*.",
+    "أقرأ القصص المصورة."
+   ],
+   [
+    "We *do puzzles*.",
+    "نحل الألغاز."
+   ],
+   [
+    "She *plays the guitar*.",
+    "تعزف على الجيتار."
+   ],
+   [
+    "They *take photos*.",
+    "يلتقطون صورا."
+   ]
+  ],
+  [
+   {
+    "prompt": "I ___ comics before bed.",
+    "choices": [
+     "read",
+     "ride"
+    ],
+    "answer": "read",
+    "why": "القصص المصورة نقرؤها."
+   },
+   {
+    "prompt": "We ___ puzzles on weekends.",
+    "choices": [
+     "take",
+     "do"
+    ],
+    "answer": "do",
+    "why": "نقول do puzzles لحل الألغاز."
+   },
+   {
+    "prompt": "He uses a camera to ___ photos.",
+    "choices": [
+     "take",
+     "play"
+    ],
+    "answer": "take",
+    "why": "نلتقط الصور بالكاميرا."
+   },
+   {
+    "prompt": "She can ___ the guitar.",
+    "choices": [
+     "read",
+     "play"
+    ],
+    "answer": "play",
+    "why": "نعزف على الآلة باستخدام play."
+   },
+   {
+    "prompt": "I like reading stories with pictures. I like ___.",
+    "choices": [
+     "comics",
+     "cameras"
+    ],
+    "answer": "comics",
+    "why": "القصص التي ترويها الرسوم هي comics."
+   }
+  ]
+ ],
+ "12c5cf8f": [
+  "6",
+  "22",
+  "أجزاء الجسم",
+  "أشر إلى الجزء في جسمك. انتبه إلى الفرق بين مفاصل الذراع ومفاصل الساق.",
+  "اختر الجزء الذي يصفه السؤال.",
+  [
+   [
+    "Bend your *elbow*.",
+    "المرفق في الذراع."
+   ],
+   [
+    "Bend your *knee*.",
+    "الركبة في الساق."
+   ],
+   [
+    "My watch is on my *wrist*.",
+    "المعصم يصل اليد بالذراع."
+   ],
+   [
+    "My *ankle* hurts.",
+    "الكاحل يصل القدم بالساق."
+   ]
+  ],
+  [
+   {
+    "prompt": "Which joint connects your hand to your arm?",
+    "choices": [
+     "ankle",
+     "wrist"
+    ],
+    "answer": "wrist",
+    "why": "المعصم بجانب اليد."
+   },
+   {
+    "prompt": "Which joint connects your upper and lower leg?",
+    "choices": [
+     "knee",
+     "elbow"
+    ],
+    "answer": "knee",
+    "why": "الركبة هي التي تنثني في الساق."
+   },
+   {
+    "prompt": "Which one is part of your arm?",
+    "choices": [
+     "elbow",
+     "ankle"
+    ],
+    "answer": "elbow",
+    "why": "المرفق من الذراع."
+   },
+   {
+    "prompt": "Which joint is just above your foot?",
+    "choices": [
+     "wrist",
+     "ankle"
+    ],
+    "answer": "ankle",
+    "why": "الكاحل فوق القدم."
+   },
+   {
+    "prompt": "Which one is on your hand?",
+    "choices": [
+     "toe",
+     "finger"
+    ],
+    "answer": "finger",
+    "why": "إصبع اليد finger وإصبع القدم toe."
+   }
+  ]
+ ],
+ "93b3cb2d": [
+  "6",
+  "23",
+  "الإصابات",
+  "ميّز بين الجزء المصاب وما حدث له وما استعمله الشخص لتغطيته.",
+  "اختر الكلمة التي تناسب الموقف.",
+  [
+   [
+    "I have a *cut* on my hand.",
+    "الجرح هو الإصابة."
+   ],
+   [
+    "There is a *bandage* on my hand.",
+    "الضماد هو ما يغطي الإصابة."
+   ],
+   [
+    "I *hurt* my knee.",
+    "أصبت في ركبتي."
+   ],
+   [
+    "I have a *bruise* on my arm.",
+    "الكدمة أثر يظهر على الجلد بعد ارتطام."
+   ]
+  ],
+  [
+   {
+    "prompt": "What can cover a cut?",
+    "choices": [
+     "a bandage",
+     "a bruise"
+    ],
+    "answer": "a bandage",
+    "why": "الضماد غطاء والكدمة إصابة."
+   },
+   {
+    "prompt": "A small wound from paper is a ___.",
+    "choices": [
+     "wrist",
+     "cut"
+    ],
+    "answer": "cut",
+    "why": "جرح الورق يسمى cut."
+   },
+   {
+    "prompt": "I fell and ___ my knee.",
+    "choices": [
+     "hurt",
+     "bandage"
+    ],
+    "answer": "hurt",
+    "why": "نحتاج إلى فعل ماض بمعنى أصبت، وصيغة الماضي من hurt هي hurt."
+   },
+   {
+    "prompt": "A purple mark after a bump is a ___.",
+    "choices": [
+     "bandage",
+     "bruise"
+    ],
+    "answer": "bruise",
+    "why": "العلامة الملونة بعد الارتطام كدمة."
+   },
+   {
+    "prompt": "There is a bandage on my elbow. Where is it?",
+    "choices": [
+     "on my arm",
+     "on my foot"
+    ],
+    "answer": "on my arm",
+    "why": "المرفق جزء من الذراع."
+   }
+  ]
+ ],
+ "a87480e9": [
+  "6",
+  "36",
+  "منذ متى؟",
+  "اسأل هل أستطيع عدّ المدة أم أن الكلمة تحدد وقت البداية؟ نستخدم for للمدة وsince للبداية.",
+  "اختر for أو since.",
+  [
+   [
+    "I have lived here *for two years*.",
+    "سنتان مدة نعدها."
+   ],
+   [
+    "I have lived here *since 2024*.",
+    "السنة تحدد البداية."
+   ],
+   [
+    "She has waited *for ten minutes*.",
+    "عشر دقائق طول الانتظار."
+   ],
+   [
+    "She has waited *since noon*.",
+    "الظهر نقطة البداية."
+   ]
+  ],
+  [
+   {
+    "prompt": "I have studied here ___ September.",
+    "choices": [
+     "since",
+     "for"
+    ],
+    "answer": "since",
+    "why": "سبتمبر شهر بدأت فيه الدراسة."
+   },
+   {
+    "prompt": "He has played ___ an hour.",
+    "choices": [
+     "since",
+     "for"
+    ],
+    "answer": "for",
+    "why": "ساعة واحدة مدة."
+   },
+   {
+    "prompt": "We have known her ___ five years.",
+    "choices": [
+     "for",
+     "since"
+    ],
+    "answer": "for",
+    "why": "خمس سنوات مدة يمكن عدها."
+   },
+   {
+    "prompt": "She has been here ___ Monday.",
+    "choices": [
+     "for",
+     "since"
+    ],
+    "answer": "since",
+    "why": "الاثنين يوم البداية."
+   },
+   {
+    "prompt": "I have had this bike ___ I was six.",
+    "choices": [
+     "since",
+     "for"
+    ],
+    "answer": "since",
+    "why": "عندما كان عمري ست سنوات يحدد البداية."
+   }
+  ]
+ ],
+ "0ddac93c": [
+  "6",
+  "25",
+  "الشرط والنتيجة",
+  "ابحث عن if حتى لو جاءت في منتصف الجملة. الجزء الذي يبدأ بها هو الشرط، والجزء الآخر يوضح النتيجة.",
+  "صنّف الجزء البارز إلى شرط (Condition) أو نتيجة (Result).",
+  [
+   [
+    "*If it rains*, we will stay in.",
+    "المطر شرط البقاء في المنزل."
+   ],
+   [
+    "If it rains, *we will stay in*.",
+    "البقاء في المنزل هو النتيجة."
+   ],
+   [
+    "I will call you *if I arrive early*.",
+    "الوصول مبكرا شرط، ولو جاء في النهاية."
+   ],
+   [
+    "*I will call you* if I arrive early.",
+    "الاتصال نتيجة جاءت أولا."
+   ]
+  ],
+  [
+   {
+    "prompt": "*If I study*, I will pass.",
+    "choices": [
+     "Condition",
+     "Result"
+    ],
+    "answer": "Condition",
+    "why": "الدراسة شرط لأنها تبدأ بـ If."
+   },
+   {
+    "prompt": "If it is sunny, *we will swim*.",
+    "choices": [
+     "Condition",
+     "Result"
+    ],
+    "answer": "Result",
+    "why": "السباحة نتيجة تحقق الشرط."
+   },
+   {
+    "prompt": "I will help *if you ask*.",
+    "choices": [
+     "Result",
+     "Condition"
+    ],
+    "answer": "Condition",
+    "why": "طلب المساعدة شرط جاء في آخر الجملة."
+   },
+   {
+    "prompt": "*We will walk* if it is cool.",
+    "choices": [
+     "Result",
+     "Condition"
+    ],
+    "answer": "Result",
+    "why": "المشي هو ما سيحدث عند اعتدال الجو."
+   },
+   {
+    "prompt": "*If she wins*, she will smile.",
+    "choices": [
+     "Condition",
+     "Result"
+    ],
+    "answer": "Condition",
+    "why": "الفوز شرط والابتسامة نتيجة."
+   }
+  ]
+ ],
+ "5cac67ef": [
+  "6",
+  "49",
+  "ماذا كان يحدث؟",
+  "تخيّل مشهدا متحركا ثم حدثا قصيرا وسطه. صف المشهد بـ was أو were مع ing، والحدث القصير بالماضي البسيط.",
+  "اختر الصيغة التي تبيّن ما كان مستمرا وما حدث فجأة.",
+  [
+   [
+    "I *was reading* when the bell rang.",
+    "كنت أقرأ قبل رنين الجرس."
+   ],
+   [
+    "I was reading when the bell *rang*.",
+    "رنّ الجرس أثناء القراءة."
+   ],
+   [
+    "They *were walking* when it started to rain.",
+    "كانوا يمشون حين بدأ المطر، ومع they نستخدم were."
+   ],
+   [
+    "While she was drawing, the pencil *broke*.",
+    "انكسر القلم فجأة أثناء الرسم."
+   ]
+  ],
+  [
+   {
+    "prompt": "I ___ sleeping when the phone rang.",
+    "choices": [
+     "was",
+     "were"
+    ],
+    "answer": "was",
+    "why": "مع I نستخدم was."
+   },
+   {
+    "prompt": "While we were playing, the lights ___ out.",
+    "choices": [
+     "go",
+     "went"
+    ],
+    "answer": "went",
+    "why": "انطفاء الأنوار حدث قصير في الماضي."
+   },
+   {
+    "prompt": "They were ___ when I arrived.",
+    "choices": [
+     "ate",
+     "eating"
+    ],
+    "answer": "eating",
+    "why": "بعد were في الماضي المستمر نستخدم ing."
+   },
+   {
+    "prompt": "While he was running, he ___.",
+    "choices": [
+     "fell",
+     "falls"
+    ],
+    "answer": "fell",
+    "why": "السقوط حدث قصير ماض."
+   },
+   {
+    "prompt": "She was singing when I called. What was already happening?",
+    "choices": [
+     "singing",
+     "calling"
+    ],
+    "answer": "singing",
+    "why": "كان الغناء جاريا قبل الاتصال."
+   }
+  ]
+ ],
+ "2a8a604c": [
+  "6",
+  "25",
+  "توقع نتيجة",
+  "للتحدث عن احتمال في المستقبل استخدم المضارع البسيط بعد if. في النتيجة استخدم will ثم أصل الفعل.",
+  "اختر ما يكمل المعنى ثم اكتب شرطا ونتيجته من حياتك.",
+  [
+   [
+    "If she *studies*, she will pass.",
+    "نستخدم المضارع مع she في الشرط."
+   ],
+   [
+    "If it rains, we *will stay* home.",
+    "بعد will نستخدم stay دون إضافات."
+   ],
+   [
+    "I will help if you *ask*.",
+    "الشرط يبقى مضارعا حتى في النهاية."
+   ],
+   [
+    "If we hurry, we *will catch* the bus.",
+    "اللحاق بالحافلة نتيجة متوقعة."
+   ]
+  ],
+  [
+   {
+    "prompt": "If he ___ early, we will play.",
+    "choices": [
+     "will arrive",
+     "arrives"
+    ],
+    "answer": "arrives",
+    "why": "بعد if نستخدم المضارع مع he."
+   },
+   {
+    "prompt": "If you practice, you will ___ better.",
+    "choices": [
+     "get",
+     "gets"
+    ],
+    "answer": "get",
+    "why": "الفعل بعد will في صورته الأساسية."
+   },
+   {
+    "prompt": "We will go out if it ___ sunny.",
+    "choices": [
+     "is",
+     "will be"
+    ],
+    "answer": "is",
+    "why": "الجزء الذي يبدأ بـ if يأخذ المضارع."
+   },
+   {
+    "prompt": "If the bus is late, I ___ walk home.",
+    "choices": [
+     "am",
+     "will"
+    ],
+    "answer": "will",
+    "why": "هذه نتيجة مستقبلية وبعد will يأتي walk."
+   },
+   {
+    "prompt": "If she ___ hard, she will win.",
+    "choices": [
+     "train",
+     "trains"
+    ],
+    "answer": "trains",
+    "why": "نضيف s مع she في المضارع البسيط."
+   }
+  ]
+ ],
+ "c38be018": [
+  "6",
+  "48",
+  "حدث قطع حدثا مستمرا",
+  "ابدأ بما كان يجري، ثم أضف ما حدث فجأة. انتبه إلى الفاعل عند اختيار was أو were.",
+  "أكمل الجمل ثم اكتب جملة تجمع الحدثين باستعمال while أو when.",
+  [
+   [
+    "While I *was cooking*, the phone rang.",
+    "الطهي كان مستمرا."
+   ],
+   [
+    "They *were playing* when the ball burst.",
+    "نستخدم were مع الجمع."
+   ],
+   [
+    "When I arrived, she *was studying*.",
+    "ذكرنا الوصول أولا مع أن الدراسة بدأت قبله."
+   ],
+   [
+    "We were talking when the door *opened*.",
+    "فتح الباب حدث قصير."
+   ]
+  ],
+  [
+   {
+    "prompt": "While Ali ___ reading, I arrived.",
+    "choices": [
+     "was",
+     "were"
+    ],
+    "answer": "was",
+    "why": "علي شخص واحد."
+   },
+   {
+    "prompt": "The girls ___ singing when I arrived.",
+    "choices": [
+     "was",
+     "were"
+    ],
+    "answer": "were",
+    "why": "البنات جمع."
+   },
+   {
+    "prompt": "When the bell rang, I was ___ a story.",
+    "choices": [
+     "writing",
+     "wrote"
+    ],
+    "answer": "writing",
+    "why": "نستخدم ing بعد was في الحدث المستمر."
+   },
+   {
+    "prompt": "While we were walking, we ___ a rainbow.",
+    "choices": [
+     "see",
+     "saw"
+    ],
+    "answer": "saw",
+    "why": "رؤية قوس المطر حدث في الماضي."
+   },
+   {
+    "prompt": "We were eating when the phone rang. What happened suddenly?",
+    "choices": [
+     "We were eating.",
+     "The phone rang."
+    ],
+    "answer": "The phone rang.",
+    "why": "الرنين وقع أثناء الأكل."
+   }
+  ]
+ ]
+};
 const $=s=>document.querySelector(s);
 const key=location.hash.slice(1);
 window.addEventListener('hashchange',()=>location.reload());
 if(Object.hasOwn(bank,key)) setup(bank[key]);
 function setup([grade,page,title,tip,task,examples,questions]){
+ if(questions.length!==5 || questions.some(({choices,answer})=>!answer || choices.length!==2 || choices.filter(c=>c===answer).length!==1)){
+  $('#tip').textContent='تعذر التحقق من إجابات هذا التدريب. لن تُحسب درجة.';
+  return;
+ }
  const form=$('form'), study=$('#study'), result=$('#result'),start=$('#start'),again=$('#again');
  const add=(parent,tag,text='')=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el};
  function line(parent,text){
@@ -44,10 +1489,10 @@ function setup([grade,page,title,tip,task,examples,questions]){
   result.hidden=true;form.hidden=false;study.hidden=true;start.hidden=true;again.hidden=false;
   $('#task').textContent=task+' اختر إجابة لكل سؤال ثم اضغط «تصحيح الاختبار».';
   $('#questions').replaceChildren();
-  questions.forEach(([prompt,correct,wrong],i)=>{
+  questions.forEach(({prompt,choices},i)=>{
    const group=add($('#questions'),'fieldset');add(group,'legend','السؤال '+(i+1)+' من 5');
    line(group,prompt);
-   const pair=[correct,wrong];if(Math.random()<.5)pair.reverse();
+   const pair=[...choices];if(Math.random()<.5)pair.reverse();
    for(const choice of pair){
     const label=add(group,'label');const radio=add(label,'input');
     radio.type='radio';radio.required=true;radio.name='q'+i;radio.value=choice;
@@ -66,7 +1511,7 @@ function setup([grade,page,title,tip,task,examples,questions]){
   e.preventDefault();if(form.querySelector('fieldset:disabled'))return;
   let score=0;
   form.querySelectorAll('fieldset').forEach((group,i)=>{
-   const [,answer,,why]=questions[i];
+   const {answer,why}=questions[i];
    const ok=group.querySelector(':checked').value===answer;
    if(ok)score++;
    group.disabled=true;
