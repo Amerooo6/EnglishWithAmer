@@ -9,3 +9,7 @@ pages = "54–55"
 +++
 
 {{< local-video src="videos/Top_Goal_1_Pages_54-55.mp4" >}}
+
+### تدرب على وصف هواياتك
+
+[٤ أمثلة مشروحة عن العادة والآن والماضي](../../skills/#hobbies) · [اختبرني في ٥ أسئلة](../../skills/?quiz=1#hobbies)
