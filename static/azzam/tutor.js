@@ -805,10 +805,18 @@
       if(source)say(source);
       say(skill.tip);
       for(const page of pages)addSources(page);
+      const hasPlan=('4227a8e0 8f96c7ca 2ea85471 cbdca398 2dd2de08 96f44d3a 1bf003aa 14a9d645 94ea8753 cd434698 cc4843f5 c51670a5 12c5cf8f 93b3cb2d a87480e9 0ddac93c 5cac67ef 2a8a604c c38be018').split(' ').includes(key);
+      function openPlan(quiz) {
+        const url=new URL('../skills/',indexBase);
+        if(quiz)url.searchParams.set('quiz','1');
+        url.hash=key;
+        location.assign(url.href);
+      }
       let shown=0;
       function menu() {
         const items=[];
-        if(shown<skill.examples.length)items.push([shown?'مثال آخر':'مثال على هذه المهارة',()=>{
+        if(hasPlan)items.push(['٤ أمثلة مشروحة',()=>openPlan(false)],['اختبرني في المهارة',()=>openPlan(true)]);
+        if(!hasPlan && shown<skill.examples.length)items.push([shown?'مثال آخر':'مثال على هذه المهارة',()=>{
           say(skill.examples[shown++],'b','en');
           menu();
         }]);
