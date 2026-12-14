@@ -1,0 +1,13 @@
+{{- $src := .Get "src" -}}
+{{- if not $src -}}
+  {{- errorf "local-video: src is required at %s" .Position -}}
+{{- else if not (fileExists (printf "static/%s" $src)) -}}
+  {{- errorf "local-video: missing static file %q at %s" $src .Position -}}
+{{- else -}}
+  {{- $url := $src | relURL -}}
+  <video controls playsinline preload="metadata" aria-label="{{ .Page.Title }}">
+    <source src="{{ $url }}" type="video/mp4">
+    متصفحك لا يدعم تشغيل الفيديو. يمكنك تنزيل المقطع من الرابط أدناه.
+  </video>
+  <p><a href="{{ $url }}" download>تنزيل المقطع</a></p>
+{{- end -}}
