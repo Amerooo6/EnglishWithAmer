@@ -140,6 +140,10 @@ class AzzamTest(unittest.TestCase):
     def test_more_questions_stay_on_selected_page(self):
         self.page.goto(self.site + "resources/top-goal-3-page-54/")
         self.page.get_by_role("link", name=re.compile("اختبرني يا عزّام")).click()
+        self.see("اقرأ هذا المقتطف من كتابك.")
+        self.see("Top Goal 3 · Student's Book · p. 54")
+        self.see("One day, I was eating breakfast when a video message")
+        expect(self.messages.filter(has_text="اقرأ هذا المثال التدريبي.")).to_have_count(0)
         self.choose("A video message.")
         self.choose("السؤال التالي")
         self.choose("Her cousin.")

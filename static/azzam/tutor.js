@@ -521,7 +521,7 @@
 
   function questionsForPage(page,data) {
     const bank = data.grades[grade].filter(block=>block.pages.includes(page.p))
-      .flatMap(block=>block.items.map(([prompt,answer,other,why])=>({prompt,answer,other,why,passage:block.passage})));
+      .flatMap(block=>block.items.map(([prompt,answer,other,why])=>({prompt,answer,other,why,passage:block.passage,passageSource:block.passageSource})));
     bank.push(...data.units.filter(item=>item.grade===grade && item.page===page.p));
     for (const row of lessons.filter(row=>row[0]===grade && row[1]===page.p)) {
       bank.push({prompt:row[7],answer:row[8][row[9]],other:row[8][1-row[9]],why:row[10]});
@@ -579,7 +579,8 @@
       const q = questions[i];
       say('السؤال '+(i+1)+' · ص '+first);
       if (q.passage && q.passage!==previousPassage) {
-        say('اقرأ هذا المثال التدريبي.');
+        say(q.passageSource?'اقرأ هذا المقتطف من كتابك.':'اقرأ هذا المثال التدريبي.');
+        if (q.passageSource) say(q.passageSource,'b','en');
         say(q.passage,'b','en');
       }
       previousPassage = q.passage;

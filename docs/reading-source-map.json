@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-14",
+  "scope": "Source provenance for 13 bank reading items and the three page 54 reading blocks. The original textbooks are not included.",
+  "page_numbering": "PDF pages are 1-indexed. Printed page numbers refer to Student Book pages, not Workbook pages. All mapped pages use PDF page = printed page + 4.",
+  "excerpt_policy": "Quoted prose is matched literally after whitespace normalization and splitting at the explicit omission marker […]. Attribution headings and the single documented PDF layout artifact below are handled separately; no prose is paraphrased by the verifier.",
+  "expected_bank_counts": {
+    "4": 51,
+    "5": 61,
+    "6": 54
+  },
+  "books": {
+    "TG1": {
+      "title": "Top Goal, Student Book 1",
+      "filename": "top goal 1 student's book_compressed.pdf",
+      "sha256": "f2bed11d91bbeab9a3244a183ae6377916a2bce0433fb64b7fdd76069fc3fd2d",
+      "copyright_year": 2025,
+      "copyright_pdf_page": 2,
+      "isbn13": "9781398962507",
+      "publisher": "McGraw-Hill Education (UK) Limited",
+      "page_count": 232,
+      "level": 1
+    },
+    "TG2": {
+      "title": "Top Goal, Student Book 2",
+      "filename": "Top Goal, Student Book 2_compressed.pdf",
+      "sha256": "2ec191971d62e34872bde54107a66bde1feaed275d1b2c579d42faf61ce03a43",
+      "copyright_year": 2025,
+      "copyright_pdf_page": 2,
+      "isbn13": "9781398962514",
+      "publisher": "McGraw-Hill Education (UK) Limited",
+      "page_count": 234,
+      "level": 2
+    },
+    "TG3": {
+      "title": "Top Goal, Student Book 3",
+      "filename": "Top Goal 3_compressed.pdf",
+      "sha256": "ad6308430eabdb1059e61d85bf8fb06ccdf4671d369f4a4be7651426dc0d09f7",
+      "copyright_year": 2026,
+      "copyright_pdf_page": 2,
+      "isbn13": "9781526851093",
+      "publisher": "McGraw-Hill Education (UK) Limited",
+      "page_count": 235,
+      "level": 3
+    }
+  },
+  "bank_readings": [
+    {
+      "grade": 4,
+      "help": "c3dcaa62",
+      "book": "TG1",
+      "printed_page": 14,
+      "pdf_page": 18
+    },
+    {
+      "grade": 4,
+      "help": "6f7a9999",
+      "book": "TG1",
+      "printed_page": 26,
+      "pdf_page": 30
+    },
+    {
+      "grade": 4,
+      "help": "4743ce45",
+      "book": "TG1",
+      "printed_page": 54,
+      "pdf_page": 58
+    },
+    {
+      "grade": 4,
+      "help": "442c90f5",
+      "book": "TG1",
+      "printed_page": 54,
+      "pdf_page": 58
+    },
+    {
+      "grade": 4,
+      "help": "58d84562",
+      "book": "TG1",
+      "printed_page": 44,
+      "pdf_page": 48
+    },
+    {
+      "grade": 4,
+      "help": "929010c3",
+      "book": "TG1",
+      "printed_page": 42,
+      "pdf_page": 46
+    },
+    {
+      "grade": 5,
+      "help": "e280fafc",
+      "book": "TG2",
+      "printed_page": 14,
+      "pdf_page": 18
+    },
+    {
+      "grade": 5,
+      "help": "556700cc",
+      "book": "TG2",
+      "printed_page": 50,
+      "pdf_page": 54
+    },
+    {
+      "grade": 5,
+      "help": "b581a912",
+      "book": "TG2",
+      "printed_page": 54,
+      "pdf_page": 58
+    },
+    {
+      "grade": 6,
+      "help": "44378062",
+      "book": "TG3",
+      "printed_page": 54,
+      "pdf_page": 58
+    },
+    {
+      "grade": 6,
+      "help": "30e52320",
+      "book": "TG3",
+      "printed_page": 54,
+      "pdf_page": 58
+    },
+    {
+      "grade": 6,
+      "help": "082d3474",
+      "book": "TG3",
+      "printed_page": 26,
+      "pdf_page": 30
+    },
+    {
+      "grade": 6,
+      "help": "86accde8",
+      "book": "TG3",
+      "printed_page": 26,
+      "pdf_page": 30
+    }
+  ],
+  "page_practice_readings": [
+    {
+      "grade": 4,
+      "pages": [
+        54
+      ],
+      "book": "TG1",
+      "printed_page": 54,
+      "pdf_page": 58,
+      "expected_item_count": 3,
+      "attribution_headings": [
+        "Emma",
+        "Jim"
+      ],
+      "attribution_note": "Emma and Jim are the signatures printed with their respective blog entries on the source page. They are displayed as attribution headings before separate excerpts, not as added quoted prose. The two labelled excerpts may be reordered. The attribution was visually checked against the source page."
+    },
+    {
+      "grade": 5,
+      "pages": [
+        54
+      ],
+      "book": "TG2",
+      "printed_page": 54,
+      "pdf_page": 58,
+      "expected_item_count": 3,
+      "source_layout_replacements": [
+        {
+          "from": "Do: Do:",
+          "to": "Do:",
+          "reason": "PyMuPDF extracts the decorative Do: heading twice. The printed source page visibly contains one heading. Collapse this one extraction artifact before matching the unaltered prose."
+        }
+      ]
+    },
+    {
+      "grade": 6,
+      "pages": [
+        54
+      ],
+      "book": "TG3",
+      "printed_page": 54,
+      "pdf_page": 58,
+      "expected_item_count": 5
+    }
+  ]
+}

@@ -2,6 +2,8 @@
   "4": [
     {
       "pages": [54],
+      "passageSource": "Top Goal 1 · Student's Book · p. 54",
+      "passage": "Emma\nI love playing the piano. […] I go to piano lessons after school on Tuesdays, but I also practice at home every day. I always play new tunes carefully, so I don’t make any mistakes. I enjoy playing my music. My brother loves playing his guitar, but he plays loudly.\n\nJim\n[…] After school, I play dominoes at a club. I enjoy playing in competitions on the weekends.",
       "items": [
         ["Which instrument does Emma practice every day?","The piano.","The guitar.","تتدرّب إيما على البيانو كل يوم، وأخوها هو الذي يعزف على الغيتار."],
         ["Where does Jim play dominoes after school?","At a club.","At a piano lesson.","يقول جِم إنه يلعب الدومينو في النادي بعد المدرسة."],
@@ -241,10 +243,12 @@
   "5": [
     {
       "pages": [54],
+      "passageSource": "Top Goal 2 · Student's Book · p. 54",
+      "passage": "Everyone knows people in sports should eat healthily to stay strong and full of energy. We asked a football player and a tennis player what they think.\n\nDo:\n1 You should drink lots of water. […] If you don’t like the taste of water, mix in some fruits or herbs.\n2 You should eat enough fruit and vegetables. If you want a snack, you can cut up some carrots or apples.",
       "items": [
         ["Who gives advice in the magazine article?","A football player and a tennis player.","Two cooks.","سأل كاتب المقال لاعب كرة قدم ولاعب تنس عن نصائحهما."],
         ["Which snack does the article suggest cutting up?","Carrots or apples.","Bread or cheese.","يقترح المقال تقطيع carrots (الجزر) أو apples (التفاح) لوجبة خفيفة."],
-        ["What do the players suggest adding if you dislike the taste of water?","Fruit or herbs.","Meat or bread.","يقترح اللاعبان إضافة الفاكهة أو الأعشاب إلى الماء لتغيير مذاقه."]
+        ["What do the players suggest adding if you dislike the taste of water?","Fruit or herbs.","Milk or honey.","يقترح اللاعبان إضافة الفاكهة أو الأعشاب إلى الماء لتغيير مذاقه."]
       ]
     },
     {
@@ -589,11 +593,13 @@
     },
     {
       "pages": [54],
+      "passageSource": "Top Goal 3 · Student's Book · p. 54",
+      "passage": "One day, I was eating breakfast when a video message arrived on my cell phone. I thought the message was from my cousin who lives in another country.\n[…]\nWhile I was watching the video message, I thought it seemed strange. My name was spelled wrong and the message asked me to visit a new website and type in lots of personal information. I closed the message and told my mom about it.\n[…]\nI was glad that I didn’t click on the link in the message. The next day, I told my cousin about the message. My cousin was confused. “That message wasn’t from me, Rana!” she said.",
       "items": [
         ["What arrived while Rana was eating breakfast?", "A video message.", "A phone call.", "وصلت رنا رسالة فيديو (video message) أثناء الإفطار."],
         ["Who did Rana first think had sent the message?", "Her cousin.", "Her mother.", "في البداية ظنّت رنا أن الرسالة من قريبتها التي تعيش في بلد آخر."],
         ["What made Rana think the message was unusual?", "Her name was spelled wrong.", "Her cousin sent a photo.", "لاحظت رنا خطأ في كتابة اسمها، ثم استغربت طلب معلوماتها الشخصية."],
-        ["What did Rana do before opening the link?", "She closed the message and told her mom.", "She typed in her password.", "أغلقت رنا الرسالة وأخبرت والدتها قبل أن تضغط على الرابط."],
+        ["What did Rana do with the unusual message?", "She closed the message and told her mom.", "She typed in her password.", "أغلقت رنا الرسالة وأخبرت والدتها. لم تضغط على الرابط ولم تُدخل كلمة المرور."],
         ["How did her cousin react when Rana told her about the message?", "She was confused.", "She was pleased.", "ارتبكت قريبتها (confused) لأنها لم ترسل الرسالة."]
       ]
     },
