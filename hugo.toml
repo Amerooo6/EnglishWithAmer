@@ -4,3 +4,6 @@ defaultContentLanguage = "ar"
 disableKinds = ["section", "taxonomy", "term", "RSS"]
 [params]
   telegram = "https://t.me/English_With_Amer"
+
+[privacy.youtube]
+  privacyEnhanced = true
