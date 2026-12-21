@@ -15,6 +15,15 @@ article{overflow-wrap:anywhere}.mini7{margin:10px 0;padding:12px;background:#eff
 button.finale{display:block;width:100%;margin:15px auto 7px;overflow-wrap:normal}
 button.finale:disabled{opacity:1;background:#edf3f5;color:#475c6a;border-color:#ccdde2;box-shadow:none}
 .finale small{display:block;font-size:14px;color:inherit}
+
+button.go.finale:not(:disabled){padding:13px 10px;line-height:1.45}
+button.go.finale small{font-size:15px;color:#604312}
+.replay{margin-top:26px;padding-top:10px;border-top:1px solid #dae6ea;color:#465e6b;font-size:16px}
+.replay summary{cursor:pointer;min-height:46px;padding:11px 2px;text-decoration:underline;text-underline-offset:4px}
+.replay label{display:flex;align-items:center;gap:9px;text-align:right;min-height:48px;margin:10px 0}
+.replay input{width:23px;height:23px;min-height:23px;flex:none;accent-color:#036e78}
+.replay button{min-height:46px}
+.replay .erase{color:#8c331b;border-color:#e6c1b5;box-shadow:none}
 </style>
 <main><header><span>🧭 EnglishWithAmer</span><span id="coins" class="gold"></span></header><div id="status" role="status"></div><section id="app" aria-live="polite">نجهز خريطة الرحلة…</section><footer id="foot"></footer></main>
 <template id="art">
@@ -39,6 +48,12 @@ button.finale:disabled{opacity:1;background:#edf3f5;color:#475c6a;border-color:#
 # رحلة الكنز | مرجع تصميم الجزر القادمة
 
 صمّم لكل درس من دروس Top Goal رحلة قصيرة لطلاب الصفوف الرابع والخامس والسادس. استخدم محرك challenge.html وملف بيانات مستقل لكل صف ووحدة. أبقِ التعليمات والتفسير بالعربية والمادة المستهدفة بالإنجليزية، وخفف الدعم العربي تدريجيًا.
+
+## المواصلة وإعادة اللعب
+- اجعل مواصلة الرحلة إلى الجزيرة الختامية الخيار الأبرز بعد النتيجة وتحت الشهادة، وغيّر النص عند وجود تقدّم أو نتيجة سابقة.
+- افصل الطباعة عن البدء من جديد. ضع الإعادة في قسم مطويّ أسفل الصفحة، وسمّ الجزيرة بوضوح.
+- لا تمسح التقدّم عند فتح القسم أو إغلاقه. وضّح الأثر واطلب اختيارًا صريحًا ثم تأكيدًا مستقلًا، مع خيار تراجع واضح. طبّق ذلك على الجزيرتين.
+- عند إعادة الأولى احتفظ بفتح الختامية ومكان الطالب فيها. اختبر التراجع والاستئناف بعد تحديث الصفحة لكل صف.
 
 ## مسار الصف
 اعرض الجزيرة الختامية مقفلة في البداية وافتحها بعد إجابة آخر سؤال من الأولى، حتى قبل الاستراحة الاختيارية. اعرض مدخلها في الاستراحة والنتائج وعند العودة. احفظ تقدم الختامية عند إعادة الأولى.
@@ -83,7 +98,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.r
 let d,I,s,key,voice,chosen=[],timer;
 const types=['اكتشف','تعرّف','افهم','طبّق','أنتج'];
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('status').textContent='الحفظ غير متاح في هذا المتصفح. أكمل في الجلسة نفسها.'}}
-function reset(){B.first=false;B.active=false;storeEnd();s={mode:'home',seen:0,score:0,won:{},mistakes:{},done:0,queue:[],history:[],bonus:0,training:false};save();draw()}
+function reset(){B.active=false;storeEnd();s={mode:'home',seen:0,score:0,won:{},mistakes:{},done:0,queue:[],history:[],bonus:0,training:false};save();draw()}
 function show(html){clearTimeout(coachTimer);voice?.pause();clearTimeout(timer);$('coins').textContent='🪙 '+s.score+' نقطة';app.innerHTML=html;window.scrollTo(0,0);save()}
 function btn(text,fn,c='go'){return '<button class="'+c+'" onclick="'+fn+'">'+text+'</button>'}
 function sound(i,ex=false){voice?.pause();voice=new Audio(ex?I[i].sentenceAudio:I[i].audio);voice.play().catch(()=>{$('status').textContent='تعذّر تشغيل الصوت. تحقق من إعدادات الصوت ثم أعد المحاولة.'})}
@@ -96,8 +111,8 @@ function home(){s.back=s.mode;s.mode='home';draw()}
 function start(){s.mode=s.back||'learn';s.back=null;draw()}
 function finale(){
  if(!B.first)return '<button disabled class="finale">🔒 الجزيرة الختامية<small>أكمل الجزيرة الأولى لفتحها</small></button>';
- const label=B.award||B.pos||B.progress||B.view?'تابع الجزيرة الختامية':'انتقل إلى الجزيرة الختامية';
- return btn('🔓 '+label+'<small>المفردات والقواعد</small>','enterEnd()','sea finale')
+ const label=B.date&&!B.practice?.length?'شاهد نتيجة الجزيرة الختامية':B.award||B.pos||B.progress||B.view?'أكمل رحلتك في الجزيرة الختامية':'واصل الرحلة إلى الجزيرة الختامية';
+ return btn('🏝️ '+label+' ←<small>المفردات والقواعد</small>','enterEnd()','go finale')
 }
 function draw(){
  if(s.mode==='home')return show('<div class="hero"><span class="tag">الصف '+grades[d.grade]+'　•　الوحدة الأولى</span><h1>رحلة الكنز</h1><p>تحدّي المفردات والقواعد</p>'+$('art').innerHTML+'</div><article><h2>'+d.island+'<br>'+en(d.lesson)+'</h2><small>٥ كلمات • ١٥ تحديًا •  <bdi dir="ltr">5–7</bdi> دقائق　 •　 ص <bdi dir="ltr">10–11</bdi></small><p><span class="friend">🦜</span> أنا أبو عزمة! لنفتح الصندوق معًا.</p>'+btn(s.back?'تابع من حيث توقفت ←':'ابدأ المغامرة ←','start()')+finale()+'</article>');
@@ -296,11 +311,27 @@ function results(){
  h+='<div class="error"><b>'+en(v.target)+' · '+v.meaning+'</b><br>إجابتك السابقة '+en(e.value)+'<br>الصحيح '+en(e.answer)+'<br>'+v.explanation+'<div lang="en">'+v.example+'</div>'+links(v)+'</div>'}
  if(!unresolved.length)h+=links(I[0]);
 
- h=h.replace('</h2>','</h2>'+finale());h+='<div class="cert"><div class="map">🏅</div><h2>شهادة إتمام '+d.island+'</h2><input id="student" oninput="syncName()" dir="auto" style="direction:inherit" placeholder="اسم الطالب (اختياري)" aria-label="اسم الطالب" maxlength="48"><h2 id="printedName" dir="auto"></h2><p>أكمل رحلة '+en(d.lesson)+' واكتسب '+count+' من '+I.length+' كلمات.</p><bdi>English with teacher Amer Alhelali</bdi></div>'+btn('اطبع الشهادة','printAward()','sea')+' '+btn('رحلة جديدة','restart()','light')+'</article>';
+ h=h.replace('</h2>','</h2>'+finale());h+='<div class="cert"><div class="map">🏅</div><h2>شهادة إتمام '+d.island+'</h2><input id="student" oninput="syncName()" dir="auto" style="direction:inherit" placeholder="اسم الطالب (اختياري)" aria-label="اسم الطالب" maxlength="48"><h2 id="printedName" dir="auto"></h2><p>أكمل رحلة '+en(d.lesson)+' واكتسب '+count+' من '+I.length+' كلمات.</p><bdi>English with teacher Amer Alhelali</bdi></div>'+finale()+btn('اطبع الشهادة','printAward()','light')+replayPanel(false)+'</article>';
  show(h)
 }
 function links(v){return '<div class="flex"><a target="_blank" rel="noopener" href="'+v.video+'">▶ فيديو الدرس</a><a target="_blank" rel="noopener" href="'+v.book+'">الكتاب ص '+v.page+'</a></div>'}
-function restart(){if(confirm('هل تبدأ رحلة جديدة وتمسح تقدم هذه الجزيرة؟'))reset()}
+function replayPanel(end){
+ const name=end?'الجزيرة الختامية':'الجزيرة الأولى';
+ const note=end?'ستبقى نتيجة الجزيرة الأولى كما هي.':'ستبقى الجزيرة الختامية مفتوحة، وستحتفظ بمكانك فيها.';
+ return '<details class="replay" ontoggle="if(!this.open)clearReplay(this)"><summary>البدء من جديد في '+name+'</summary><p>ستُمسح نتيجتك وإجاباتك في هذه الجزيرة فقط. '+note+'</p><label><input type="checkbox" autocomplete="off" onchange="this.closest(&quot;details&quot;).querySelector(&quot;.erase&quot;).disabled=!this.checked">أريد مسح نتيجتي في '+name+'</label><div class="flex">'+btn('تراجع','cancelReplay(this)','sea')+'<button class="erase" disabled onclick="confirmReplay(this,'+end+')">تأكيد البدء من جديد</button></div></details>'
+}
+function clearReplay(panel){
+ panel.querySelector('input').checked=false;
+ panel.querySelector('.erase').disabled=true
+}
+function cancelReplay(button){
+ const panel=button.closest('details');clearReplay(panel);panel.open=false;panel.querySelector('summary').focus()
+}
+function confirmReplay(button,end){
+ const panel=button.closest('details');
+ if(!panel.open||button.disabled||!panel.querySelector('input').checked)return;
+ if(end)againEnd();else reset()
+}
 // الجزيرة الختامية، جولتان فقط، لكل محطة حفظ مستقل عن تقدم الجزيرة الأولى.
 let F,B={},fk,cur,seq=[],opt=[],tick;
 const titles=['كنز المفردات','كنز القواعد'],num=n=>n.toLocaleString('ar-SA');
@@ -532,9 +563,9 @@ function summaryEnd(){
  for(let i of errors.slice(0,3)){
   let x=F.items[i],e=B.errors[i];h+='<div class="error">'+(e.resolved?'✅ تمت المراجعة · ':'')+en(x.target)+'<p dir="auto">'+esc(e.prompt===x.target?x.meaning:e.prompt)+'</p>إجابتك '+en(e.value)+'<br>الصحيح '+en(e.answer)+'<p>'+x.explanation+'</p><div lang="en">'+esc(x.example)+'</div>'+links(x)+'</div>'
  }
- h+='<div class="cert"><h2>🏅 شهادة إتمام الجزيرة الختامية</h2><p>الصف '+grades[d.grade]+' · الوحدة الأولى · '+en('Top Goal '+(d.grade-3))+'</p><input id="student" dir="auto" oninput="syncName()" placeholder="اسم الطالب (اختياري)" aria-label="اسم الطالب" maxlength="48"><h2 id="printedName" dir="auto"></h2><p>'+en(d.title)+'</p><p>'+results.join(' · ')+'</p><small>'+new Date(B.date??=Date.now()).toLocaleDateString('ar-SA')+'</small><br>'+en('English with teacher Amer Alhelali')+'</div>'+btn('اطبع الشهادة','printAward()','sea')+' '+btn('الجزيرة الأولى','leaveEnd()','light')+btn('إعادة الجزيرة الختامية','againEnd()','light');paint(h)
+ h+='<div class="cert"><h2>🏅 شهادة إتمام الجزيرة الختامية</h2><p>الصف '+grades[d.grade]+' · الوحدة الأولى · '+en('Top Goal '+(d.grade-3))+'</p><input id="student" dir="auto" oninput="syncName()" placeholder="اسم الطالب (اختياري)" aria-label="اسم الطالب" maxlength="48"><h2 id="printedName" dir="auto"></h2><p>'+en(d.title)+'</p><p>'+results.join(' · ')+'</p><small>'+new Date(B.date??=Date.now()).toLocaleDateString('ar-SA')+'</small><br>'+en('English with teacher Amer Alhelali')+'</div>'+btn('اطبع الشهادة','printAward()','sea')+' '+btn('الجزيرة الأولى','leaveEnd()','light')+replayPanel(true);paint(h)
 }
-function againEnd(){if(confirm('إعادة محطات الجزيرة الختامية ومسح نتائجها فقط؟')){B={first:B.first,active:true};try{localStorage.removeItem(fk)}catch{}setupEnd();enterEnd()}}
+function againEnd(){B={first:B.first,active:true};storeEnd();setupEnd();enterEnd()}
 
 async function load(){
  if(!unit){location.replace('./#grades');return}
