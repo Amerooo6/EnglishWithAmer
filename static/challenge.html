@@ -44,23 +44,42 @@ body.u2{background:linear-gradient(#d6edff,#fff0d1) fixed}
 #routes svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 #routes button{margin-inline-start:auto}
 #brand{font:inherit;color:inherit;background:transparent;border:0;box-shadow:none;padding:0;min-height:44px}
-#brand:disabled{opacity:1;cursor:default;filter:none}
+@media screen{
+html{scroll-padding-top:62px}
+header{position:sticky;top:0;z-index:12;background:#e4f5fc;padding:4px 8px;border-radius:16px;gap:4px}
+#brand{display:flex;align-items:center;gap:7px;font-size:15px;white-space:nowrap}
+#brand b{color:#07576a;background:white;border-radius:14px;padding:5px 9px}
+#coins{font-size:14px;padding:5px 8px}
+}
+@media(max-width:370px){#brand span{font-size:12px}#brand{gap:3px}#coins{font-size:12px;padding:5px}}
+#exitGame a{display:block;width:100%;margin-top:10px;font-size:17px}
+#exitGame [hidden]{display:none}
+#exitGame #menuHome{box-shadow:none;border-color:transparent;color:#31576d}
+#exitGame{max-height:90dvh;overflow:auto;overscroll-behavior:contain}
 #exitGame{width:min(92vw,390px);padding:24px 18px;border:none;border-radius:24px;color:#163f51;text-align:center;box-shadow:0 20px 65px #052d4740}
 #exitGame::backdrop{background:#0f314b80}
 #exitGame h2{font-size:23px;line-height:1.5}
 #exitGame p{font-size:17px;line-height:1.6;margin:12px 0}
 #exitGame button{width:100%;margin-top:10px;font-size:18px}
-#keepPlaying{background:#006c65;color:white;border-color:#006c65}
+#keepPlaying,#stay{background:#006c65;color:white;border-color:#006c65}
 @media print{#routes{display:none!important}}
 </style>
-<main><header><button id="brand" disabled aria-haspopup="dialog" aria-label="EnglishWithAmer، العودة إلى الرئيسية">🧭 EnglishWithAmer</button><span id="coins" class="gold"></span></header><nav id="routes" hidden aria-label="ألعاب الصف">
+<main><header><button id="brand" disabled aria-haspopup="dialog" aria-label="رجوع، خيارات اللعبة" aria-controls="exitGame"><b>↪ رجوع</b><span>🧭 EnglishWithAmer</span></button><span id="coins" class="gold"></span></header><nav id="routes" hidden aria-label="ألعاب الصف">
 <a id="similar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4l6-2 6 3 6-2v16l-6 2-6-3zM9 2v16m6-13v16"/></svg><span id="otherUnit"></span></a>
 <button id="siteHome" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11l10-9 10 9M5 9v12h5v-7h4v7h5V9"/></svg><span>الرئيسية</span></button></nav>
 <dialog id="exitGame" aria-labelledby="exitTitle" aria-describedby="exitNote">
-<h2 id="exitTitle">هل تريد الخروج من اللعبة والعودة إلى الرئيسية؟</h2>
-<p id="exitNote"></p>
-<button id="keepPlaying" autofocus>لا، أريد متابعة اللعب</button>
+<h2 id="exitTitle">إلى أين تريد الذهاب؟</h2>
+<div id="menuChoices">
+<button id="keepPlaying" autofocus>متابعة اللعب</button>
+<a id="otherGame"></a>
+<a id="askTutor" target="_blank" rel="noopener">🦅 اسأل عزّام</a>
+<button id="menuHome">🏠 الصفحة الرئيسية</button>
+</div>
+<div id="confirmHome" hidden>
+<button id="stay">لا، أريد متابعة اللعب</button>
 <button id="leaveGame">نعم، أريد الخروج</button>
+</div>
+<p id="exitNote"></p>
 </dialog><div id="status" role="status"></div><section id="app" aria-live="polite">نجهز خريطة الرحلة…</section><footer id="foot"></footer></main>
 <template id="art">
 <svg viewBox="0 0 700 252" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -135,26 +154,50 @@ let d,I,s,key,voice,chosen=[],timer;
 const types=['اكتشف','تعرّف','افهم','طبّق','أنتج'];
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('status').textContent='الحفظ غير متاح في هذا المتصفح. أكمل في الجلسة نفسها.'}}
 function reset(){B.active=false;storeEnd();s={mode:'home',seen:0,score:0,won:{},mistakes:{},done:0,queue:[],history:[],bonus:0,training:false};save();draw()}
-function askExit(){
- if($('routes').hidden)return;
+function lessonPage(){
+ const item=B.active?F?.items[currentEnd()]:s.mode==='learn'?I[s.seen]:s.mode==='game'?I[current()?.i]:null;
+ return item?.page||I[0]?.page
+}
+function otherLink(){
+ const u=d.unit===1?2:1;
+ return ['challenge.html?unit=g'+d.grade+'-u'+u+'&v=9','تحدّي الوحدة '+(u===2?'الثانية':'الأولى')]
+}
+function openMenu(confirm=false){
+ const dialog=$('exitGame');
+ voice?.pause();clearTimeout(coachTimer);clearTimeout(tick);
+ $('exitTitle').textContent=confirm?'هل تريد الخروج من اللعبة والعودة إلى الرئيسية؟':'إلى أين تريد الذهاب؟';
+ $('menuChoices').hidden=confirm;$('confirmHome').hidden=!confirm;
+ const [href,label]=otherLink();
+ $('otherGame').href=href;
+ $('otherGame').textContent='🗺️ '+label+' · الصف '+grades[d.grade];
+ const page=lessonPage();
+ $('askTutor').href='./?grade='+d.grade+'&ask=1'+(page?'&p='+page:'');
+ $('askTutor').textContent='🦅 اسأل عزّام'+(page?' · ص '+page:'')+' ↗';
  let saved=false;
  try{
   saved=localStorage.getItem(key)===JSON.stringify(s)&&(!B.active||localStorage.getItem(fk)===JSON.stringify(B))
  }catch{}
- $('exitNote').textContent=saved?'تقدّمك محفوظ. يمكنك العودة لاحقًا على هذا الجهاز من المتصفح نفسه.':'قد تفقد تقدّمك إذا خرجت الآن.';
- $('exitGame').showModal()
+ $('exitNote').textContent=confirm?(saved?'تقدّمك محفوظ. يمكنك العودة لاحقًا على هذا الجهاز من المتصفح نفسه.':'قد تفقد تقدّمك إذا خرجت الآن.'):'يفتح عزّام في تبويب جديد وتبقى لعبتك هنا.';
+ if(!dialog.open)dialog.showModal();
+ $(confirm?'stay':'keepPlaying').focus()
 }
-$('siteHome').onclick=$('brand').onclick=askExit;
-$('keepPlaying').onclick=()=>$('exitGame').close();
+$('siteHome').onclick=$('menuHome').onclick=()=>openMenu(true);
+$('brand').onclick=()=>openMenu();
+$('keepPlaying').onclick=$('stay').onclick=$('askTutor').onclick=()=>$('exitGame').close();
+$('otherGame').onclick=()=>{$('exitGame').close()};
 $('leaveGame').onclick=()=>{$('exitGame').close();location.assign('./')};
+function resumeHints(){
+ if(document.hidden||$('exitGame').open)return;
+ if(B.active){if($('hint7'))armEndHint()}else if(s)armCoach()
+}
+$('exitGame').onclose=resumeHints;
 function routes(){
  if(inline||![1,2].includes(d.unit))return;
- const nextUnit=d.unit===1?2:1;
- $('similar').href='challenge.html?unit=g'+d.grade+'-u'+nextUnit+'&v=8';
- $('otherUnit').textContent='تحدّي الوحدة '+(nextUnit===2?'الثانية':'الأولى');
+ const [href,label]=otherLink();
+ $('similar').href=href;$('otherUnit').textContent=label;
  $('routes').hidden=false;$('brand').disabled=false
 }
-function show(html){$('routes').hidden=true;$('brand').disabled=true;clearTimeout(coachTimer);voice?.pause();clearTimeout(timer);$('coins').textContent='🪙 '+s.score+' نقطة';app.innerHTML=html;window.scrollTo(0,0);save()}
+function show(html){$('routes').hidden=true;$('brand').disabled=!!inline;clearTimeout(coachTimer);voice?.pause();clearTimeout(timer);$('coins').textContent='🪙 '+s.score+' نقطة';app.innerHTML=html;window.scrollTo(0,0);save()}
 function btn(text,fn,c='go'){return '<button class="'+c+'" onclick="'+fn+'">'+text+'</button>'}
 function recorded(src){
  voice?.pause();
@@ -233,7 +276,7 @@ function armCoach(){
  const delays={meaning:9,picture:9,match:12,gap:14,correct:14,order:18};
  if(delays[a.t])coachTimer=setTimeout(()=>{if(current()===a&&s.mode==='game')guide(true)},delays[a.t]*1000)
 }
-document.addEventListener('visibilitychange',()=>{if(s)armCoach()});
+document.addEventListener('visibilitychange',resumeHints);
 function task(){
  const a=current(),{i,t,n}=a,v=I[i],q=getQ(a),opts=a.opts??=shuffle([i,...shuffle(I.map((_,j)=>j).filter(j=>j!==i)).slice(0,2)]);
  if(d.grade===6&&t==='picture'&&i===1&&opts.includes(2))opts[opts.indexOf(2)]=[3,4].find(j=>!opts.includes(j));
@@ -522,6 +565,12 @@ function askEnd(){
  }
  paint(h+'<div id="hint7"></div>'+btn('🦜 تلميح أبو عزمة','hintEnd()','light'));
  if(p.tries||p.help)hintEnd();
+ armEndHint()
+}
+function armEndHint(){
+ clearTimeout(tick);
+ const p=B.progress,m=cur?.mode;
+ if(!p||p.help||p.result||$('exitGame').open)return;
  let delay={order:18,meaning:9,reverse:9,gap:14,classify:12,correct:14}[m];
  if(delay&&!p.tries&&!document.hidden)tick=setTimeout(()=>{if(!document.hidden&&$('hint7'))hintEnd()},delay*1000)
 }
@@ -547,7 +596,7 @@ function hintEnd(){
  else if(cur.mode==='listen')msg='استمع للبداية مرة أخرى. أول حرف '+en(x.target[0]);
  $('hint7').innerHTML='<div class="help">🦜 أبو عزمة · '+msg+'</div>';p.help=true;storeEnd()
 }
-document.addEventListener('visibilitychange',()=>{clearTimeout(tick);if(!document.hidden&&B.active&&$('hint7'))askEnd()})
+
 function submitEnd(value){
  let p=B.progress,i=currentEnd(),x=F.items[i];if(!p||p.result)return;if(!value.trim()){if($('word7'))$('word7').focus();return}
  const norm=v=>normal(v).replace(/\bdon't\b/g,'do not').replace(/\bdidn't\b/g,'did not').replace(/\bwon't\b/g,'will not').replace(/\bcan't\b/g,'cannot').replace(/\baren't\b/g,'are not');

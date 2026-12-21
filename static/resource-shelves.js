@@ -48,13 +48,13 @@
     kind:'gift', grade:i+1, game:true, unit:1,
     title:'رحلة الكنز · جزيرة '+island,
     description:'الوحدة الأولى · جزيرتان مع أبو عزمة · مفردات وقواعد',
-    url:new URL('challenge.html?unit=g'+(i+4)+'-u1&v=8',document.currentScript.src).href
+    url:new URL('challenge.html?unit=g'+(i+4)+'-u1&v=9',document.currentScript.src).href
   }));
   games.push(...['الزيارة','المنزل','الصحة'].map((island,i)=>({
     kind:'gift', grade:i+1, game:true, unit:2,
     title:'رحلة الكنز · جزيرة '+island,
     description:'الوحدة الثانية · جزيرتان مع أبو عزمة · مفردات وقواعد',
-    url:new URL('challenge.html?unit=g'+(i+4)+'-u2&v=8',document.currentScript.src).href
+    url:new URL('challenge.html?unit=g'+(i+4)+'-u2&v=9',document.currentScript.src).href
   })));
   const scoped = [...games,...libraryResources].filter(inScope);
   function displayTitle(resource) {
