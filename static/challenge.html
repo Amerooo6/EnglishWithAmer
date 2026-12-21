@@ -44,7 +44,7 @@ function bar(n){return '<div class="row"><b>'+d.island+'</b>'+btn('الخريط�
 function home(){s.back=s.mode;s.mode='home';draw()}
 function start(){s.mode=s.back||'learn';s.back=null;draw()}
 function draw(){
- if(s.mode==='home')return show('<div class="hero"><span class="tag">الصف الرابع　•　الوحدة الأولى</span><h1>رحلة الكنز</h1><p>تحدّي المفردات والقواعد</p>'+$('art').innerHTML+'</div><article><h2>'+d.island+' · '+en(d.lesson)+'</h2><small>٥ كلمات • ١٥ تحديًا •  <bdi dir="ltr">5–7</bdi> دقائق　 •　 <bdi dir="ltr">ص 10–11</bdi></small><p><span class="friend">🦜</span> أنا عزّام! لنفتح الصندوق معًا.</p>'+btn(s.back?'تابع من حيث توقفت ←':'ابدأ المغامرة ←','start()')+'</article>');
+ if(s.mode==='home')return show('<div class="hero"><span class="tag">الصف الرابع　•　الوحدة الأولى</span><h1>رحلة الكنز</h1><p>تحدّي المفردات والقواعد</p>'+$('art').innerHTML+'</div><article><h2>'+d.island+' · '+en(d.lesson)+'</h2><small>٥ كلمات • ١٥ تحديًا •  <bdi dir="ltr">5–7</bdi> دقائق　 •　 <bdi dir="ltr">ص 10–11</bdi></small><p><span class="friend">🦜</span> أنا أبو عزمة! لنفتح الصندوق معًا.</p>'+btn(s.back?'تابع من حيث توقفت ←':'ابدأ المغامرة ←','start()')+'</article>');
  if(s.mode==='learn'){
  let i=s.seen,v=I[i];return show('<article>'+bar(0)+'<small>بطاقة '+(i+1)+' من '+I.length+'</small>'+pic(i)+'<div class="word" lang="en">'+v.target+'</div><h2>'+v.meaning+'</h2>'+hear(i)+'<div class="sample" lang="en">'+v.example.replace(v.target,'<mark>'+v.target+'</mark>')+'</div>'+hear(i,true)+'<div class="row">'+(i?btn('السابق','s.seen--;draw()','light'):'')+btn(i===I.length-1?'لنراجع معًا ←':'الكلمة التالية ←','advance()')+'</div></article>')}
  if(s.mode==='game')return task()
