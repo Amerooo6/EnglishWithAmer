@@ -48,6 +48,12 @@ progress{accent-color:#049d89;width:100%;height:14px}bdi,[lang=en],input{font-fa
 - في I like … قل «ابدأ بالفاعل. مَن يتحدث عن نفسه؟ استخدم I». ثم «ما الفعل الذي يعني أحبّ؟». وفي Our grandson … بيّن أن الفاعل مجموعة كلمات تبدأ بالملكية. وفي How big is your family? ابدأ بكلمة السؤال How. لا تعمّم قاعدة الفاعل أولًا على الاستفهام والأمر.
 - شجّع الطالب عند التصحيح. لا تخصم نقاطًا على الانتظار أو الخطأ. لا تحتسب الإجابة الملقّنة دليلًا على الإتقان المستقل.
 
+## مراجعة الأخطاء القصيرة
+
+- خصّص سؤالًا واحدًا لكل كلمة لم تُكتسب بعد، وبحد أقصى ثلاثة أسئلة في المرة الواحدة. استبعد الأخطاء التي عالجها الطالب بالفعل، ولا تكرر السؤال بسبب تكرار الخطأ.
+- اختبر الصيغة الناقصة فقط. اختصر توصيل المجموعة إلى اختيار معنى الكلمة المعنية. احفظ النجاحات السابقة ولا تمنح الإتقان إلا بعد استيفاء شروطه.
+- قدّم تلميح أبو عزمة في السؤال نفسه دون إضافة جولة أو استراحة. أظهر عدد الأسئلة قبل البدء. إذا بقيت كلمات فاجعل مراجعتها اختيارية وقدّم ما لم يُراجع أولًا.
+
 ## النتيجة والإتاحة
 
 - المكتسب هو ما نجح فيه الطالب بثلاث صيغ مختلفة، آخرها إنتاج مستقل بلا خيارات. افصل نتائج المهارات ولا تسجل صفرًا لمهارة لم تُختبر.
@@ -86,7 +92,7 @@ const LIMIT=20,room=()=>s.done+s.queue.length<LIMIT;
 function begin(){
  s.mode='game';s.done=0;s.history=[];s.queue=[];
  const add=(i,t,n,extra={})=>s.queue.push({i,t,n,...extra})
- const ids=s.training?s.practice:I.map((_,i)=>i);
+ const ids=I.map((_,i)=>i);
  const first=['meaning','picture','gap','listen','match'];
  const apply=['order','correct','order','correct','order'];
  const final=['write','dictate','write','dictate','write'];
@@ -132,7 +138,7 @@ document.addEventListener('visibilitychange',()=>{if(s)armCoach()});
 function task(){
  const a=current(),{i,t,n}=a,v=I[i],q=getQ(a),opts=a.opts??=shuffle([i,...shuffle(I.map((_,j)=>j).filter(j=>j!==i)).slice(0,2)]);
  if(t==="picture"&&i===1&&opts.includes(2))opts[opts.indexOf(2)]=[3,4].find(j=>!opts.includes(j));
- const label=a.easy?'خطوة أسهل':a.retry?'حاول من جديد':a.warm?'مراجعة البطاقات':a.gold?'🌟 سؤال ذهبي • نقاط مضاعفة':'تحدّي '+(s.done+1)+' من '+(s.done+s.queue.length);
+ const label=s.training?'مراجعة قصيرة · '+(s.done+1)+' من '+(s.done+s.queue.length):a.easy?'خطوة أسهل':a.retry?'حاول من جديد':a.warm?'مراجعة البطاقات':a.gold?'🌟 سؤال ذهبي • نقاط مضاعفة':'تحدّي '+(s.done+1)+' من '+(s.done+s.queue.length);
  const instructions={meaning:'ماذا تعني الكلمة؟',picture:'أيّ صورة تمثّل الكلمة؟',listen:'استمع ثم اختر ما سمعته',match:'صِل كل كلمة بمعناها',gap:'أكمل الجملة',order:'رتّب الكلمات بالضغط عليها',correct:'صحّح الكلمة المظلّلة',write:'اكتب بالإنجليزية',dictate:'استمع واكتب الكلمة'};
  let h='<article>'+bar(n)+'<progress max="'+(s.done+s.queue.length)+'" value="'+s.done+'"></progress><div class="tag">'+label+'</div><h2>'+instructions[t]+'</h2>';
  if(n>=3&&!a.hinted)h+='<small lang="en">'+({order:'Put the words in order.',correct:'Fix the word.',write:'Write the word.',dictate:'Listen and write.'}[t]||'')+'</small>';
@@ -184,7 +190,7 @@ function grade(value){
  a.points=a.gold?20:10;s.score+=a.points;
  }
  
- if(a.hinted&&!a.retry&&!a.easy){
+ if(!s.training&&a.hinted&&!a.retry&&!a.easy){
  const easy={i,t:t==='meaning'?'picture':'meaning',n:1,easy:true};
  const retry={i:a.original??i,t,n:a.n,retry:true,gold:a.gold};
  if(room())s.queue.splice(1,0,easy);
@@ -197,13 +203,13 @@ function feedback(){
  const a=current(),v=I[a.i],q=getQ(a),ok=a.result==='yes';
  document.querySelectorAll('article button:not(.light),input').forEach(b=>b.disabled=true);
  $('coins').textContent='🪙 '+s.score+' نقطة';
- $('fb').innerHTML='<div class="'+(ok?'good':'help')+'"><b>'+(ok?(a.points?'Excellent! ⭐ +'+a.points:'أحسنت المحاولة!'):'🦜 أبو عزمة · لنتعلّمها معًا')+'</b><div>'+en(v.target)+(a.n<=2||a.hinted||!ok?' · '+v.meaning:'')+'</div>'+((a.hinted||!ok||a.n<=2)?v.explanation:'')+'<div lang="en">'+v.example+'</div>'+hear(a.i,true)+'</div>'+btn('تابع ←','next()');
+ $('fb').innerHTML='<div class="'+(ok?'good':'help')+'"><b>'+(ok?(a.points?'Excellent! ⭐ +'+a.points:'أحسنت المحاولة!'):'🦜 أبو عزمة · لنتعلّمها معًا')+'</b><div>'+en(v.target)+(a.n<=2||a.hinted||!ok?' · '+v.meaning:'')+'</div>'+((a.hinted||!ok||a.n<=2)?v.explanation:'')+'<div lang="en">'+v.example+'</div>'+hear(a.i,true)+'</div>'+btn(s.training&&s.queue.length===1?'النتيجة ←':'تابع ←','next()');
  $('fb').scrollIntoView({block:'nearest'})
 }
 function next(){
  const a=s.queue.shift();s.done++;s.history.push(a.t);
  if(!s.queue.length){s.mode=s.training?'results':'break';s.training=false;return draw()}
- if(s.history.slice(-2).length===2&&s.history.slice(-2).every(t=>t===current().t)){
+ if(!s.training&&s.history.slice(-2).length===2&&s.history.slice(-2).every(t=>t===current().t)){
  let k=s.queue.findIndex(x=>x.t!==current().t);
  if(k>0)s.queue.unshift(s.queue.splice(k,1)[0]);else if(room())s.queue.unshift({i:current().i,n:1,t:current().t==='listen'?'picture':'listen',easy:true});
  else {const c=current();c.t=({write:'dictate',dictate:'write',picture:'meaning',meaning:'picture',order:'gap',correct:'gap'})[c.t]||'picture'}
@@ -227,23 +233,39 @@ function flip(k,b){
 function finish(){s.mode='results';draw()}
 function vStatus(i,ok){s.final??={};s.final[i]=ok}
 function learned(i){let w=s.won[i]||[];return s.final?.[i]&&w.length>=3&&w.some(x=>['write','dictate'].includes(x))}
-function train(){s.training=true;begin()}
+function practiceQuestion(i){
+ const won=s.won[i]||[],last=s.mistakes[i]?.type;
+ const production=['write','dictate'].includes(last)?last:['write','dictate','write','dictate','write'][i];
+ const short=t=>t==='match'?'meaning':t;
+ const choices=[last,['meaning','picture','gap','listen','meaning'][i],i%2?'correct':'order','meaning','listen','gap'].map(short);
+ const t=!s.final?.[i]?production:choices.find(x=>x&&!won.includes(x));
+ return {i,t,n:({meaning:1,picture:1,gap:2,listen:2,correct:3,order:3})[t]||4}
+}
+function train(){
+ if(!s.practice.length)return;
+ s.mode='game';s.training=true;s.quick=true;s.history=[];s.done=0;
+ s.queue=s.practice.map(practiceQuestion);
+ s.turns??={};for(const i of s.practice)s.turns[i]=(s.turns[i]||0)+1;
+ draw()
+}
 function syncName(){const field=$('student');if(field)$('printedName').textContent=field.value.trim()}
 window.addEventListener('beforeprint',syncName)
 function printAward(){syncName();if(typeof window.print==='function')window.print();else $('status').textContent='افتح اللعبة في Safari أو Chrome واختر طباعة من قائمة المشاركة.'}
 function results(){
  const ids=I.map((_,i)=>i),bad=Object.keys(s.mistakes).map(Number).sort((a,b)=>s.mistakes[b].count-s.mistakes[a].count);
  const left=ids.filter(i=>!learned(i)),count=I.length-left.length;
- s.practice=[...new Set([...left,...bad])];
+ s.practice=left.slice().sort((a,b)=>(s.turns?.[a]||0)-(s.turns?.[b]||0)||(s.mistakes[b]?.count||0)-(s.mistakes[a]?.count||0)).slice(0,3);
+ const unresolved=bad.filter(i=>!learned(i));
  let h='<article><span class="tag">🗺️ قطعة الخريطة الأولى</span><h2>نتيجة '+d.island+'</h2><div class="sample">المفردات · '+count+' من '+I.length+' مكتسبة<br><small>القواعد · لم تُختبر في هذه الجزيرة</small></div><p>🦜 '+(left.length?'أحسنت المثابرة! لنراجع الكلمات المتبقية معًا.':bad.length?'تعلّمت من المحاولة وكتبت الكلمات الخمس بنفسك!':'رحلة بلا أخطاء! تحدّث عن عائلتك مستخدمًا ثلاث كلمات.')+'</p>';
  for(let [label,set] of [['مكتسب',ids.filter(learned)],['يحتاج تدريبًا',left]])h+='<p>'+label+' · '+(set.map(i=>en(I[i].target)).join('، ')||'—')+'</p>';
  h+='<small>الإتقان يتطلّب نجاحًا مستقلًا بثلاث صيغ مختلفة، منها كتابة دون خيارات.</small>';
- if(bad.length)h+='<h3>أهم ما نتعلّم منه</h3>';
- for(let i of bad.slice(0,3)){
+ if(s.practice.length)h+=btn('درّبني على أخطائي · '+['','سؤال واحد','سؤالان','٣ أسئلة'][s.practice.length],'train()');
+ if(unresolved.length)h+='<h3>أهم ما نتعلّم منه</h3>';
+ for(let i of unresolved.slice(0,3)){
  let v=I[i],e=s.mistakes[i];
  h+='<div class="error"><b>'+en(v.target)+' · '+v.meaning+'</b><br>إجابتك السابقة '+en(e.value)+'<br>الصحيح '+en(e.answer)+'<br>'+v.explanation+'<div lang="en">'+v.example+'</div>'+links(v)+'</div>'}
- if(!bad.length)h+=links(I[0]);
- if(s.practice.length)h+=btn('درّبني على أخطائي','train()');
+ if(!unresolved.length)h+=links(I[0]);
+
  h+='<div class="cert"><div class="map">🏅</div><h2>شهادة إتمام جزيرة العائلة</h2><input id="student" oninput="syncName()" dir="auto" style="direction:inherit" placeholder="اسم الطالب (اختياري)" aria-label="اسم الطالب" maxlength="48"><h2 id="printedName" dir="auto"></h2><p>أكمل رحلة '+en(d.lesson)+' واكتسب '+count+' من '+I.length+' كلمات.</p><bdi>English with teacher Amer Alhelali</bdi></div>'+btn('اطبع الشهادة','printAward()','sea')+' '+btn('رحلة جديدة','restart()','light')+'</article>';
  show(h)
 }
@@ -254,6 +276,7 @@ async function load(){
  d=inline||await(await fetch('data/'+unit+'.json')).json();I=d.items;key='treasure-'+unit+'-'+d.version;
  $('foot').textContent='Top Goal '+(d.grade-3)+'  •  '+d.title+'  |  يُحفظ التقدّم على هذا المتصفح';
  try{s=JSON.parse(localStorage.getItem(key))}catch{}
+ if(s?.training&&!s.quick){s.training=false;s.mode='results';s.back=null;s.queue=[]}
  if(!s)reset();else draw()
 }
 load().catch(()=>app.textContent='تعذّر فتح الجزيرة. تحقق من ملف البيانات أو افتح نسخة المعاينة المستقلة.')
