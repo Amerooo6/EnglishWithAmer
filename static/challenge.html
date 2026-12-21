@@ -8,6 +8,13 @@ progress{accent-color:#049d89;width:100%;height:14px}bdi,[lang=en],input{font-fa
 #printedName{display:none;overflow-wrap:anywhere}
 @media print{@page{size:A4 landscape;margin:15mm}#student{display:none}#printedName{display:block}main,article{margin:0;padding:0}body{min-height:0}.cert{break-inside:avoid}body{background:white}header,footer,article>*:not(.cert),.cert button,#status{display:none!important}section{box-shadow:none}.cert{margin-top:12mm;padding:15mm;font-size:22pt}.cert h2{font-size:28pt}.cert .map{font-size:65pt}main{max-width:none}input{border:none;background:none}}
 article{overflow-wrap:anywhere}.mini7{margin:10px 0;padding:12px;background:#eff9fa;text-align:right;border-right:4px solid #14a194;border-radius:14px}.mini7 button{float:left;margin-right:5px}.mini7 bdi{color:#065e94;font-size:21px}.mini7 div{margin-top:4px;text-align:left;clear:both}.path7{display:flex;position:relative;align-items:center;justify-content:space-around;margin:22px 0 16px;background:linear-gradient(#cedfe5,#cedfe5) center/76% 4px no-repeat}.path7 span{border:3px solid #d3e5ec;border-radius:50%;width:42px;line-height:36px;background:white;color:#526978}.path7 .passed{background:#006e68;color:white;border-color:#006e68}.path7 .live7{background:#ffda77;border-color:#eb9e22;color:#50310d;position:relative}.live7:before{content:'🦜';position:absolute;top:-26px;right:-14px;font-size:26px;animation:arrive .6s ease-out}.sea7{border-radius:20px;margin:10px auto 15px;overflow:hidden;background:linear-gradient(#78dcf8,#c5faff)}.sea7 svg{display:block;width:100%;max-height:170px}.choice7{min-height:65px;padding:10px}.map{animation:arrive .5s ease-out}summary{cursor:pointer;padding:9px}.error{overflow-wrap:anywhere}@keyframes arrive{from{transform:translate(45px,-16px);opacity:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.row.card-nav{flex-wrap:wrap;margin-top:12px}
+.card-nav .light{flex:none;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.card-nav .go{flex:1 0 auto;width:auto;max-width:100%;margin:0;font-size:18px;padding-inline:10px;overflow-wrap:normal}
+button.finale{display:block;width:100%;margin:15px auto 7px;overflow-wrap:normal}
+button.finale:disabled{opacity:1;background:#edf3f5;color:#475c6a;border-color:#ccdde2;box-shadow:none}
+.finale small{display:block;font-size:14px;color:inherit}
 </style>
 <main><header><span>🧭 EnglishWithAmer</span><span id="coins" class="gold"></span></header><div id="status" role="status"></div><section id="app" aria-live="polite">نجهز خريطة الرحلة…</section><footer id="foot"></footer></main>
 <template id="art">
@@ -34,7 +41,7 @@ article{overflow-wrap:anywhere}.mini7{margin:10px 0;padding:12px;background:#eff
 صمّم لكل درس من دروس Top Goal رحلة قصيرة لطلاب الصفوف الرابع والخامس والسادس. استخدم محرك challenge.html وملف بيانات مستقل لكل صف ووحدة. أبقِ التعليمات والتفسير بالعربية والمادة المستهدفة بالإنجليزية، وخفف الدعم العربي تدريجيًا.
 
 ## مسار الصف
-لا يظهر زر الجزيرة الختامية إلا في نتائج الجزيرة الأولى بعد إتمامها. احفظ تقدم الختامية عند إعادة الأولى.
+اعرض الجزيرة الختامية مقفلة في البداية وافتحها بعد إجابة آخر سؤال من الأولى، حتى قبل الاستراحة الاختيارية. اعرض مدخلها في الاستراحة والنتائج وعند العودة. احفظ تقدم الختامية عند إعادة الأولى.
 اختيار الصف من المكتبة فقط. احتفظ بالصف في رابط التحديات والرحلة والمراجعة والشهادة. لا تعرض أزرار تبديل الصفوف داخل اللعبة.
 
 ## المحتوى وحجم الرحلة
@@ -87,10 +94,15 @@ function sample(v){return v.example.replace(v.form||v.target,x=>'<mark>'+x+'</ma
 function bar(n){return '<div class="row"><b>'+d.island+'</b>'+btn('الخريطة','home()','light')+'</div><div class="route">'+types.map((x,j)=>'<span class="'+(j<n?'past':j==n?'on':'')+'">'+x+'</span>').join('')+'</div>'}
 function home(){s.back=s.mode;s.mode='home';draw()}
 function start(){s.mode=s.back||'learn';s.back=null;draw()}
+function finale(){
+ if(!B.first)return '<button disabled class="finale">🔒 الجزيرة الختامية<small>أكمل الجزيرة الأولى لفتحها</small></button>';
+ const label=B.award||B.pos||B.progress||B.view?'تابع الجزيرة الختامية':'انتقل إلى الجزيرة الختامية';
+ return btn('🔓 '+label+'<small>المفردات والقواعد</small>','enterEnd()','sea finale')
+}
 function draw(){
- if(s.mode==='home')return show('<div class="hero"><span class="tag">الصف '+grades[d.grade]+'　•　الوحدة الأولى</span><h1>رحلة الكنز</h1><p>تحدّي المفردات والقواعد</p>'+$('art').innerHTML+'</div><article><h2>'+d.island+'<br>'+en(d.lesson)+'</h2><small>٥ كلمات • ١٥ تحديًا •  <bdi dir="ltr">5–7</bdi> دقائق　 •　 ص <bdi dir="ltr">10–11</bdi></small><p><span class="friend">🦜</span> أنا أبو عزمة! لنفتح الصندوق معًا.</p>'+btn(s.back?'تابع من حيث توقفت ←':'ابدأ المغامرة ←','start()')+'</article>');
+ if(s.mode==='home')return show('<div class="hero"><span class="tag">الصف '+grades[d.grade]+'　•　الوحدة الأولى</span><h1>رحلة الكنز</h1><p>تحدّي المفردات والقواعد</p>'+$('art').innerHTML+'</div><article><h2>'+d.island+'<br>'+en(d.lesson)+'</h2><small>٥ كلمات • ١٥ تحديًا •  <bdi dir="ltr">5–7</bdi> دقائق　 •　 ص <bdi dir="ltr">10–11</bdi></small><p><span class="friend">🦜</span> أنا أبو عزمة! لنفتح الصندوق معًا.</p>'+btn(s.back?'تابع من حيث توقفت ←':'ابدأ المغامرة ←','start()')+finale()+'</article>');
  if(s.mode==='learn'){
- let i=s.seen,v=I[i];return show('<article>'+bar(0)+'<small>بطاقة '+(i+1)+' من '+I.length+'</small>'+pic(i)+'<div class="word" lang="en">'+v.target+'</div><h2>'+v.meaning+'</h2>'+hear(i)+'<div class="sample" lang="en">'+sample(v)+'</div>'+(v.note?'<small>'+v.note+'</small><br>':'')+hear(i,true)+'<div class="row">'+(i?btn('السابق','s.seen--;draw()','light'):'')+btn(i===I.length-1?'لنراجع معًا ←':'الكلمة التالية ←','advance()')+'</div></article>')}
+ let i=s.seen,v=I[i];return show('<article>'+bar(0)+'<small>بطاقة '+(i+1)+' من '+I.length+'</small>'+pic(i)+'<div class="word" lang="en">'+v.target+'</div><h2>'+v.meaning+'</h2>'+hear(i)+'<div class="sample" lang="en">'+sample(v)+'</div>'+(v.note?'<small>'+v.note+'</small><br>':'')+hear(i,true)+'<div class="row card-nav">'+(i?btn('السابق','s.seen--;draw()','light'):'')+btn(i===I.length-1?'لنراجع معًا ←':'الكلمة التالية ←','advance()')+'</div></article>')}
  if(s.mode==='game')return task()
  if(s.mode==='break')return memory()
  results()
@@ -211,11 +223,13 @@ function grade(value){
  save();feedback()
 }
 function feedback(){
+ const last=!s.training&&s.queue.length===1;
+ if(last){B.first=true;storeEnd()}
  clearTimeout(coachTimer);$('coach').innerHTML='';
  const a=current(),v=I[a.i],q=getQ(a),ok=a.result==='yes';
  document.querySelectorAll('article button:not(.light),input').forEach(b=>b.disabled=true);
  $('coins').textContent='🪙 '+s.score+' نقطة';
- $('fb').innerHTML='<div class="'+(ok?'good':'help')+'"><b>'+(ok?(a.points?'Excellent! ⭐ +'+a.points:'أحسنت المحاولة!'):'🦜 أبو عزمة · لنتعلّمها معًا')+'</b><div>'+en(v.target)+(a.n<=2||a.hinted||!ok?' · '+v.meaning:'')+'</div>'+((a.hinted||!ok||a.n<=2)?v.explanation:'')+'<div lang="en">'+sample(v)+'</div>'+(v.note?'<small>'+v.note+'</small><br>':'')+hear(a.i,true)+'</div>'+btn(s.training&&s.queue.length===1?'النتيجة ←':'تابع ←','next()');
+ $('fb').innerHTML='<div class="'+(ok?'good':'help')+'"><b>'+(ok?(a.points?'Excellent! ⭐ +'+a.points:'أحسنت المحاولة!'):'🦜 أبو عزمة · لنتعلّمها معًا')+'</b><div>'+en(v.target)+(a.n<=2||a.hinted||!ok?' · '+v.meaning:'')+'</div>'+((a.hinted||!ok||a.n<=2)?v.explanation:'')+'<div lang="en">'+sample(v)+'</div>'+(v.note?'<small>'+v.note+'</small><br>':'')+hear(a.i,true)+'</div>'+(last?finale()+btn('استراحة التركيز','next()','light')+' '+btn('شاهد نتيجتك','finish()','light'):btn(s.training&&s.queue.length===1?'النتيجة ←':'تابع ←','next()'));
  $('fb').scrollIntoView({block:'nearest'})
 }
 function next(){
@@ -230,7 +244,7 @@ function next(){
 }
 function memory(){
  s.deck??=shuffle(['🐚','🦀','🐠','⚓','🐚','🦀','🐠','⚓']);s.found??=[];chosen=[];
- let h='<article><div class="map">🗺️</div><h2>حصلت على قطعة الخريطة!</h2>';
+ let h='<article><div class="map">🗺️</div><h2>حصلت على قطعة الخريطة!</h2>'+finale();
  if(s.bonus)return show(h+'<div class="map">🪙 ✨</div><h2>فتحت الصندوق! +٣٠ نقطة</h2><p>نقاط إضافية للتركيز، ونتيجتك التعليمية مستقلة.</p>'+btn('شاهد نتيجتك','finish()')+'</article>');
  show(h+'<p>استراحة تركيز • نحو ٤٥ ثانية</p><small>اكشف بطاقتين في كل مرة. اجمع الأزواج الأربعة لتفتح الصندوق.</small><div class="cards">'+s.deck.map((x,k)=>'<button aria-label="بطاقة '+(k+1)+'" '+(s.found.includes(k)?'disabled':'')+' onclick="flip('+k+',this)">'+(s.found.includes(k)?x:'✦')+'</button>').join('')+'</div><p id="pairs">'+s.found.length/2+' / 4</p>'+btn('تخطَّ الاستراحة','finish()','light')+'</article>')
 }
@@ -242,7 +256,10 @@ function flip(k,b){
  else timer=setTimeout(memory,950)
  }
 }
-function finish(){s.mode='results';draw()}
+function completeFirst(){
+ if(s.mode==='game'&&s.queue.length===1&&current().result){s.history.push(s.queue.shift().t);s.done++;s.mode='break';save()}
+}
+function finish(){completeFirst();s.mode='results';draw()}
 function vStatus(i,ok){s.final??={};s.final[i]=ok}
 function learned(i){let w=s.won[i]||[];return s.final?.[i]&&w.length>=3&&w.some(x=>['write','dictate'].includes(x))}
 function practiceQuestion(i){
@@ -279,7 +296,7 @@ function results(){
  h+='<div class="error"><b>'+en(v.target)+' · '+v.meaning+'</b><br>إجابتك السابقة '+en(e.value)+'<br>الصحيح '+en(e.answer)+'<br>'+v.explanation+'<div lang="en">'+v.example+'</div>'+links(v)+'</div>'}
  if(!unresolved.length)h+=links(I[0]);
 
- h= h.replace('</h2>','</h2>'+btn('🏝️ الجزيرة الختامية · المفردات والقواعد','enterEnd()'));h+='<div class="cert"><div class="map">🏅</div><h2>شهادة إتمام '+d.island+'</h2><input id="student" oninput="syncName()" dir="auto" style="direction:inherit" placeholder="اسم الطالب (اختياري)" aria-label="اسم الطالب" maxlength="48"><h2 id="printedName" dir="auto"></h2><p>أكمل رحلة '+en(d.lesson)+' واكتسب '+count+' من '+I.length+' كلمات.</p><bdi>English with teacher Amer Alhelali</bdi></div>'+btn('اطبع الشهادة','printAward()','sea')+' '+btn('رحلة جديدة','restart()','light')+'</article>';
+ h=h.replace('</h2>','</h2>'+finale());h+='<div class="cert"><div class="map">🏅</div><h2>شهادة إتمام '+d.island+'</h2><input id="student" oninput="syncName()" dir="auto" style="direction:inherit" placeholder="اسم الطالب (اختياري)" aria-label="اسم الطالب" maxlength="48"><h2 id="printedName" dir="auto"></h2><p>أكمل رحلة '+en(d.lesson)+' واكتسب '+count+' من '+I.length+' كلمات.</p><bdi>English with teacher Amer Alhelali</bdi></div>'+btn('اطبع الشهادة','printAward()','sea')+' '+btn('رحلة جديدة','restart()','light')+'</article>';
  show(h)
 }
 function links(v){return '<div class="flex"><a target="_blank" rel="noopener" href="'+v.video+'">▶ فيديو الدرس</a><a target="_blank" rel="noopener" href="'+v.book+'">الكتاب ص '+v.page+'</a></div>'}
@@ -296,12 +313,14 @@ function setupEnd(){
  try{B=JSON.parse(localStorage.getItem(fk))||{}}catch{}
  B.pos??=0;B.answers??={};B.education??={};B.errors??={};B.opened??={};B.turns??={};
  // لا تكفي زيارة الختامية في النسخ القديمة لفتحها. نحتفظ بإجاباتها حتى إتمام الأولى.
- B.first=!!(s&&(s.mode==='results'||s.back==='results'||s.training||B.first===true));
+ B.first=!!(s&&(['results','break'].includes(s.mode)||['results','break'].includes(s.back)||(s.queue?.length===1&&s.queue[0].result)||s.training||B.first===true));
  if(!B.first)B.active=false;
  storeEnd()
 }
 function enterEnd(){
  if(!B.first)return;
+ completeFirst();
+ if(s.mode==='break'){s.mode='results';save()}
  B.active=true;storeEnd();goEnd()
 }
 function leaveEnd(){B.active=false;storeEnd();clearTimeout(tick);draw()}
@@ -337,7 +356,7 @@ function trail(r){
 }
 function mapEnd(){
  B.view='map';let a=seq[atStation()];
- paint('<span class="tag">الصف '+grades[d.grade]+' · الوحدة الأولى</span><h2>جزيرة الكنز</h2><div class="sea7">'+$('art').innerHTML+'</div>'+trail(0)+trail(1)+'<p>🦜 '+(B.pos?'حفظتُ مكانك. لنُكمل معًا!':'معك أبو عزمة! نجمع قطع الخريطة في جولتين.')+'</p>'+btn((B.pos>a.start?'تابع':'ابدأ')+' المحطة '+num(a.i+1)+' · '+titles[a.r],'resumeEnd()')+'<div class="flex">'+btn('الجزيرة الأولى','leaveEnd()','light')+btn('سأعود لاحقًا','pauseEnd()','light')+'</div>')
+ paint('<span class="tag">الصف '+grades[d.grade]+' · الوحدة الأولى</span><h2>الجزيرة الختامية</h2><div class="sea7">'+$('art').innerHTML+'</div>'+trail(0)+trail(1)+'<p>🦜 '+(B.pos?'حفظتُ مكانك. لنُكمل معًا!':'معك أبو عزمة! نجمع قطع الخريطة في جولتين.')+'</p>'+btn((B.pos>a.start?'تابع':'ابدأ')+' المحطة '+num(a.i+1)+' · '+titles[a.r],'resumeEnd()')+'<div class="flex">'+btn('الجزيرة الأولى','leaveEnd()','light')+btn('سأعود لاحقًا','pauseEnd()','light')+'</div>')
 }
 function resumeEnd(){B.view=B.progress||B.pos>seq[atStation()].start?'quiz':'cards';routeEnd()}
 function pauseEnd(){
