@@ -32,6 +32,9 @@ progress{accent-color:#049d89;width:100%;height:14px}bdi,[lang=en],input{font-fa
 
 صمّم لكل درس من دروس Top Goal رحلة قصيرة لطلاب الصفوف الرابع والخامس والسادس. استخدم محرك challenge.html وملف بيانات مستقل لكل صف ووحدة. أبقِ التعليمات والتفسير بالعربية والمادة المستهدفة بالإنجليزية، وخفف الدعم العربي تدريجيًا.
 
+## مسار الصف
+اختيار الصف من المكتبة فقط. احتفظ بالصف في رابط التحديات والرحلة والمراجعة والشهادة. لا تعرض أزرار تبديل الصفوف داخل اللعبة.
+
 ## المحتوى وحجم الرحلة
 
 - استخرج المفردات الزرقاء والقواعد من صفحات المقرر فقط. وثّق لكل عنصر معناه وصورته أو سياقه ونطقه ومثاله وأسئلته وتفسير الخطأ، مع صفحة الكتاب ورابط الدرس المتحقق منه. اعرض قائمة العناصر وعددها للمعلم.
@@ -65,9 +68,7 @@ progress{accent-color:#049d89;width:100%;height:14px}bdi,[lang=en],input{font-fa
 
 const $=id=>document.getElementById(id),app=$('app'),inline=/*inline*/null;
 const grades={4:'الرابع',5:'الخامس',6:'السادس'};
-const unit=inline?'g'+inline.grade+'-u1':new URLSearchParams(location.search).get('unit')||'g4-u1';
-function switcher(){return inline?'':'<nav class="flex" aria-label="اختر الصف">'+Object.keys(grades).map(g=>'<a class="light '+(g==d.grade?'sea':'')+'" '+(g==d.grade?'aria-current="page"':'')+' href="?unit=g'+g+'-u1&v=5">'+grades[g]+'</a>').join('')+'</nav>'}
-
+const unit=inline?'g'+inline.grade+'-u1':new URLSearchParams(location.search).get('unit');
 const en=x=>'<bdi lang="en">'+esc(x)+'</bdi>',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let d,I,s,key,voice,chosen=[],timer;
@@ -85,7 +86,7 @@ function bar(n){return '<div class="row"><b>'+d.island+'</b>'+btn('الخريط�
 function home(){s.back=s.mode;s.mode='home';draw()}
 function start(){s.mode=s.back||'learn';s.back=null;draw()}
 function draw(){
- if(s.mode==='home')return show('<div class="hero"><span class="tag">الصف '+grades[d.grade]+'　•　الوحدة الأولى</span><h1>رحلة الكنز</h1><p>تحدّي المفردات والقواعد</p>'+$('art').innerHTML+'</div><article><h2>'+d.island+'<br>'+en(d.lesson)+'</h2><small>٥ كلمات • ١٥ تحديًا •  <bdi dir="ltr">5–7</bdi> دقائق　 •　 ص <bdi dir="ltr">10–11</bdi></small><p><span class="friend">🦜</span> أنا أبو عزمة! لنفتح الصندوق معًا.</p>'+btn(s.back?'تابع من حيث توقفت ←':'ابدأ المغامرة ←','start()')+switcher()+'</article>');
+ if(s.mode==='home')return show('<div class="hero"><span class="tag">الصف '+grades[d.grade]+'　•　الوحدة الأولى</span><h1>رحلة الكنز</h1><p>تحدّي المفردات والقواعد</p>'+$('art').innerHTML+'</div><article><h2>'+d.island+'<br>'+en(d.lesson)+'</h2><small>٥ كلمات • ١٥ تحديًا •  <bdi dir="ltr">5–7</bdi> دقائق　 •　 ص <bdi dir="ltr">10–11</bdi></small><p><span class="friend">🦜</span> أنا أبو عزمة! لنفتح الصندوق معًا.</p>'+btn(s.back?'تابع من حيث توقفت ←':'ابدأ المغامرة ←','start()')+'</article>');
  if(s.mode==='learn'){
  let i=s.seen,v=I[i];return show('<article>'+bar(0)+'<small>بطاقة '+(i+1)+' من '+I.length+'</small>'+pic(i)+'<div class="word" lang="en">'+v.target+'</div><h2>'+v.meaning+'</h2>'+hear(i)+'<div class="sample" lang="en">'+sample(v)+'</div>'+(v.note?'<small>'+v.note+'</small><br>':'')+hear(i,true)+'<div class="row">'+(i?btn('السابق','s.seen--;draw()','light'):'')+btn(i===I.length-1?'لنراجع معًا ←':'الكلمة التالية ←','advance()')+'</div></article>')}
  if(s.mode==='game')return task()
@@ -281,8 +282,10 @@ function results(){
 function links(v){return '<div class="flex"><a target="_blank" rel="noopener" href="'+v.video+'">▶ فيديو الدرس</a><a target="_blank" rel="noopener" href="'+v.book+'">الكتاب ص '+v.page+'</a></div>'}
 function restart(){if(confirm('هل تبدأ رحلة جديدة وتمسح تقدم هذه الجزيرة؟'))reset()}
 async function load(){
+ if(!unit){location.replace('./#grades');return}
  if(!/^g[456]-u[1-4]$/.test(unit))throw Error();
- d=inline||await(await fetch('data/'+unit+'.json')).json();I=d.items;key='treasure-'+unit+'-'+d.version;
+ d=inline||await(await fetch('data/'+unit+'.json')).json();if('g'+d.grade+'-u'+d.unit!==unit)throw Error('مرجع الصف غير مطابق');
+ I=d.items;key='treasure-'+unit+'-'+d.version;
  $('foot').textContent='Top Goal '+(d.grade-3)+'  •  '+d.title+'  |  يُحفظ التقدّم على هذا المتصفح';
  try{s=JSON.parse(localStorage.getItem(key))}catch{}
  if(s?.training&&!s.quick){s.training=false;s.mode='results';s.back=null;s.queue=[]}

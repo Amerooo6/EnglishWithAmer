@@ -48,7 +48,7 @@
     kind:'gift', grade:i+1, game:true, unit:1,
     title:'رحلة الكنز · جزيرة '+island,
     description:'الوحدة الأولى · ٥ كلمات مع أبو عزمة · ابدأ الرحلة',
-    url:new URL('challenge.html?unit=g'+(i+4)+'-u1&v=5',document.currentScript.src).href
+    url:new URL('challenge.html?unit=g'+(i+4)+'-u1&v=6',document.currentScript.src).href
   }));
   const scoped = [...games,...libraryResources].filter(inScope);
   function displayTitle(resource) {
@@ -142,9 +142,10 @@
     const chip = document.createElement('button');
     chip.className = 'chip';
     chip.textContent = filters[filter];
-    chip.setAttribute('aria-pressed',String(scope===filter));
+    const gradeGames = filter==='gift' && Boolean(gradeNames[scope]);
+    chip.setAttribute('aria-pressed',String(kind==='gift' ? filter==='gift' : scope===filter));
     const type = kind==='quiz' && (filter==='all' || gradeNames[filter]) ? 'quiz' : '';
-    chip.onclick = () => location.assign(urlFor({filter,type,query:input.value.trim()}));
+    chip.onclick = () => location.assign(urlFor({filter:gradeGames?scope:filter,type:gradeGames?'gift':type,query:input.value.trim()}));
     chips.append(chip);
   }
   input.addEventListener('input', () => {
