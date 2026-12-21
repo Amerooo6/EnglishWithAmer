@@ -43,12 +43,25 @@ body.u2{background:linear-gradient(#d6edff,#fff0d1) fixed}
 #routes>*{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;font-size:15px;padding:5px 10px;background:#ffffffd6;border:1px solid #aecfd2;color:#174c60;box-shadow:none;text-decoration:none;touch-action:manipulation}
 #routes svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 #routes button{margin-inline-start:auto}
-#routes button[data-confirm]{background:#fff1c2;color:#694a10}
+#brand{font:inherit;color:inherit;background:transparent;border:0;box-shadow:none;padding:0;min-height:44px}
+#brand:disabled{opacity:1;cursor:default;filter:none}
+#exitGame{width:min(92vw,390px);padding:24px 18px;border:none;border-radius:24px;color:#163f51;text-align:center;box-shadow:0 20px 65px #052d4740}
+#exitGame::backdrop{background:#0f314b80}
+#exitGame h2{font-size:23px;line-height:1.5}
+#exitGame p{font-size:17px;line-height:1.6;margin:12px 0}
+#exitGame button{width:100%;margin-top:10px;font-size:18px}
+#keepPlaying{background:#006c65;color:white;border-color:#006c65}
 @media print{#routes{display:none!important}}
 </style>
-<main><header><span>🧭 EnglishWithAmer</span><span id="coins" class="gold"></span></header><nav id="routes" hidden aria-label="ألعاب الصف">
+<main><header><button id="brand" disabled aria-haspopup="dialog" aria-label="EnglishWithAmer، العودة إلى الرئيسية">🧭 EnglishWithAmer</button><span id="coins" class="gold"></span></header><nav id="routes" hidden aria-label="ألعاب الصف">
 <a id="similar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4l6-2 6 3 6-2v16l-6 2-6-3zM9 2v16m6-13v16"/></svg><span id="otherUnit"></span></a>
-<button id="siteHome" type="button" title="اضغط مرتين للعودة إلى الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11l10-9 10 9M5 9v12h5v-7h4v7h5V9"/></svg><span id="homeLabel" aria-live="polite">الرئيسية</span></button></nav><div id="status" role="status"></div><section id="app" aria-live="polite">نجهز خريطة الرحلة…</section><footer id="foot"></footer></main>
+<button id="siteHome" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11l10-9 10 9M5 9v12h5v-7h4v7h5V9"/></svg><span>الرئيسية</span></button></nav>
+<dialog id="exitGame" aria-labelledby="exitTitle" aria-describedby="exitNote">
+<h2 id="exitTitle">هل تريد الخروج من اللعبة والعودة إلى الرئيسية؟</h2>
+<p id="exitNote"></p>
+<button id="keepPlaying" autofocus>لا، أريد متابعة اللعب</button>
+<button id="leaveGame">نعم، أريد الخروج</button>
+</dialog><div id="status" role="status"></div><section id="app" aria-live="polite">نجهز خريطة الرحلة…</section><footer id="foot"></footer></main>
 <template id="art">
 <svg viewBox="0 0 700 252" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs><linearGradient id="o" x2="0" y2="1"><stop stop-color="#27d9d5"/><stop offset="1" stop-color="#007ca9"/></linearGradient><g id="tree"><path fill="#b36634" stroke="#81402b" stroke-width="5" d="M0 0Q-6-69-44-130Q10-80 20 0Z"/><path d="M-2-32l15-4M-11-62l12-4M-24-92l9-4" stroke="#87472d" stroke-width="6"/><path fill="#008f73" stroke="#05675e" stroke-linejoin="round" stroke-width="4" d="M-42-125Q-103-146-124-92Q-90-112-72-108L-67-116L-67-108L-46-119Q-90-89-72-51L-57-78L-61-84L-55-83L-40-113Q-17-84 18-86Q8-119-32-127Q3-142 33-128Q12-176-39-136Q-54-190-100-164Q-64-157-42-125Z"/><path fill="#72ce63" d="M-120-99Q-93-142-47-124Q-95-124-120-99M-36-134Q-2-162 26-135Q1-148-36-134"/></g></defs>
@@ -122,26 +135,26 @@ let d,I,s,key,voice,chosen=[],timer;
 const types=['اكتشف','تعرّف','افهم','طبّق','أنتج'];
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{$('status').textContent='الحفظ غير متاح في هذا المتصفح. أكمل في الجلسة نفسها.'}}
 function reset(){B.active=false;storeEnd();s={mode:'home',seen:0,score:0,won:{},mistakes:{},done:0,queue:[],history:[],bonus:0,training:false};save();draw()}
-let returnTimer;
-function disarmHome(){
- clearTimeout(returnTimer);delete $('siteHome').dataset.confirm;
- $('homeLabel').textContent='الرئيسية'
+function askExit(){
+ if($('routes').hidden)return;
+ let saved=false;
+ try{
+  saved=localStorage.getItem(key)===JSON.stringify(s)&&(!B.active||localStorage.getItem(fk)===JSON.stringify(B))
+ }catch{}
+ $('exitNote').textContent=saved?'تقدّمك محفوظ. يمكنك العودة لاحقًا على هذا الجهاز من المتصفح نفسه.':'قد تفقد تقدّمك إذا خرجت الآن.';
+ $('exitGame').showModal()
 }
-$('siteHome').onclick=function(){
- if(this.dataset.confirm){disarmHome();location.assign('./');return}
- this.dataset.confirm='yes';$('homeLabel').textContent='اضغط للتأكيد';
- returnTimer=setTimeout(disarmHome,3000)
-};
-$('siteHome').onblur=disarmHome;
-window.addEventListener('pagehide',disarmHome);
+$('siteHome').onclick=$('brand').onclick=askExit;
+$('keepPlaying').onclick=()=>$('exitGame').close();
+$('leaveGame').onclick=()=>{$('exitGame').close();location.assign('./')};
 function routes(){
  if(inline||![1,2].includes(d.unit))return;
  const nextUnit=d.unit===1?2:1;
  $('similar').href='challenge.html?unit=g'+d.grade+'-u'+nextUnit+'&v=8';
  $('otherUnit').textContent='تحدّي الوحدة '+(nextUnit===2?'الثانية':'الأولى');
- $('routes').hidden=false
+ $('routes').hidden=false;$('brand').disabled=false
 }
-function show(html){$('routes').hidden=true;disarmHome();clearTimeout(coachTimer);voice?.pause();clearTimeout(timer);$('coins').textContent='🪙 '+s.score+' نقطة';app.innerHTML=html;window.scrollTo(0,0);save()}
+function show(html){$('routes').hidden=true;$('brand').disabled=true;clearTimeout(coachTimer);voice?.pause();clearTimeout(timer);$('coins').textContent='🪙 '+s.score+' نقطة';app.innerHTML=html;window.scrollTo(0,0);save()}
 function btn(text,fn,c='go'){return '<button class="'+c+'" onclick="'+fn+'">'+text+'</button>'}
 function recorded(src){
  voice?.pause();
