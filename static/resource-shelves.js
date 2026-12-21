@@ -47,7 +47,7 @@
   const games = ['العائلة','الاهتمامات','الحشرات'].map((island,i)=>({
     kind:'gift', grade:i+1, game:true, unit:1,
     title:'رحلة الكنز · جزيرة '+island,
-    description:'الوحدة الأولى · ٥ كلمات مع أبو عزمة · ابدأ الرحلة',
+    description:'الوحدة الأولى · جزيرتان مع أبو عزمة · مفردات وقواعد',
     url:new URL('challenge.html?unit=g'+(i+4)+'-u1&v=6',document.currentScript.src).href
   }));
   const scoped = [...games,...libraryResources].filter(inScope);

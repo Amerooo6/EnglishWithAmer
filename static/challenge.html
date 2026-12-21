@@ -7,6 +7,7 @@ section{border-radius:28px;background:#fff;box-shadow:0 7px #163f5120,0 17px 44p
 progress{accent-color:#049d89;width:100%;height:14px}bdi,[lang=en],input{font-family:Arial,sans-serif;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}.word{color:#0065ac;font-size:clamp(28px,6vw,38px);line-height:1.3}.sample{font-size:22px;background:#f1f8fb;border-radius:17px;padding:13px;margin:12px 0}mark{background:#ffe38b;color:#11395f;border-radius:5px}img{width:100%;height:clamp(110px,22vh,182px);object-fit:contain;display:block;margin:8px auto}button img{height:85px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(133px,100%),1fr));gap:11px;margin:14px 0}.flex{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:12px auto}.say{font-size:16px}.help,.good,.notice{border-radius:17px;padding:12px;margin:12px 0;background:#fff3d5;color:#744112}.good{background:#dcf8e9;color:#005541}.notice{background:#ecf7ff;color:#124d72}.friend{display:inline-block;font-size:32px;vertical-align:middle;transform:scaleX(-1)}input{width:100%;font-size:21px;text-align:center}.error{text-align:right;border-top:2px dashed #c9e1e6;padding:13px 0}.error a{font-size:15px}.cert{border:6px double #bc9034;background:#fffbef;border-radius:12px;padding:16px;margin:22px 0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}.cards button{font-size:31px;padding:9px 0;background:#113e5c;color:#ffdb75}.cards .open{background:#fff1bd;color:#153955}.cards button:disabled{opacity:1;background:#cefaec}.map{font-size:64px;line-height:1.4}.light{font-size:15px;padding:6px 10px;min-height:44px}#status:empty{display:none}
 #printedName{display:none;overflow-wrap:anywhere}
 @media print{@page{size:A4 landscape;margin:15mm}#student{display:none}#printedName{display:block}main,article{margin:0;padding:0}body{min-height:0}.cert{break-inside:avoid}body{background:white}header,footer,article>*:not(.cert),.cert button,#status{display:none!important}section{box-shadow:none}.cert{margin-top:12mm;padding:15mm;font-size:22pt}.cert h2{font-size:28pt}.cert .map{font-size:65pt}main{max-width:none}input{border:none;background:none}}
+article{overflow-wrap:anywhere}.mini7{margin:10px 0;padding:12px;background:#eff9fa;text-align:right;border-right:4px solid #14a194;border-radius:14px}.mini7 button{float:left;margin-right:5px}.mini7 bdi{color:#065e94;font-size:21px}.mini7 div{margin-top:4px;text-align:left;clear:both}.path7{display:flex;position:relative;align-items:center;justify-content:space-around;margin:22px 0 16px;background:linear-gradient(#cedfe5,#cedfe5) center/76% 4px no-repeat}.path7 span{border:3px solid #d3e5ec;border-radius:50%;width:42px;line-height:36px;background:white;color:#526978}.path7 .passed{background:#006e68;color:white;border-color:#006e68}.path7 .live7{background:#ffda77;border-color:#eb9e22;color:#50310d;position:relative}.live7:before{content:'🦜';position:absolute;top:-26px;right:-14px;font-size:26px;animation:arrive .6s ease-out}.sea7{border-radius:20px;margin:10px auto 15px;overflow:hidden;background:linear-gradient(#78dcf8,#c5faff)}.sea7 svg{display:block;width:100%;max-height:170px}.choice7{min-height:65px;padding:10px}.map{animation:arrive .5s ease-out}summary{cursor:pointer;padding:9px}.error{overflow-wrap:anywhere}@keyframes arrive{from{transform:translate(45px,-16px);opacity:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <main><header><span>🧭 EnglishWithAmer</span><span id="coins" class="gold"></span></header><div id="status" role="status"></div><section id="app" aria-live="polite">نجهز خريطة الرحلة…</section><footer id="foot"></footer></main>
 <template id="art">
@@ -38,7 +39,7 @@ progress{accent-color:#049d89;width:100%;height:14px}bdi,[lang=en],input{font-fa
 ## المحتوى وحجم الرحلة
 
 - استخرج المفردات الزرقاء والقواعد من صفحات المقرر فقط. وثّق لكل عنصر معناه وصورته أو سياقه ونطقه ومثاله وأسئلته وتفسير الخطأ، مع صفحة الكتاب ورابط الدرس المتحقق منه. اعرض قائمة العناصر وعددها للمعلم.
-- اجعل الجزيرة لخمس كلمات أو قاعدة واحدة. افصل الدرس الطويل على رحلات قصيرة. استهدف 15 تحديًا أو أقل، مع حد أقصى 20 تحديًا في الرحلة الواحدة بما فيها المراجعة والسؤال الذهبي والأسئلة العلاجية. لا تضف تحديات لإكمال العدد.
+- جزيرتان لكل وحدة. الأولى خمس كلمات، والختامية جولتان للمفردات ثم القواعد. كل جولة حتى 20 تحديًا ومحطاتها 5–6 عناصر والأخيرة قد تقصر. احفظ التقدم بعد كل إجابة ومحطة وأتح العودة دون تكرار. التدريب اختياري ومختصر.
 - ابدأ بسؤالين من المكتسبات السابقة. في أول جزيرة استخدم البطاقات التي اكتشفها الطالب. احسب السؤالين ضمن العدد الأساسي. أتح للطالب إعادة المحاولة على السؤال ذاته دون احتسابها تحديًا جديدًا.
 - مرّ بمراحل اكتشف، تعرّف، افهم، طبّق، أنتج. نوّع الصور والنطق والمطابقة والإكمال وترتيب الجمل والتصحيح والكتابة. لا تكرر نوع النشاط أكثر من مرتين متتاليتين.
 
@@ -86,7 +87,7 @@ function bar(n){return '<div class="row"><b>'+d.island+'</b>'+btn('الخريط�
 function home(){s.back=s.mode;s.mode='home';draw()}
 function start(){s.mode=s.back||'learn';s.back=null;draw()}
 function draw(){
- if(s.mode==='home')return show('<div class="hero"><span class="tag">الصف '+grades[d.grade]+'　•　الوحدة الأولى</span><h1>رحلة الكنز</h1><p>تحدّي المفردات والقواعد</p>'+$('art').innerHTML+'</div><article><h2>'+d.island+'<br>'+en(d.lesson)+'</h2><small>٥ كلمات • ١٥ تحديًا •  <bdi dir="ltr">5–7</bdi> دقائق　 •　 ص <bdi dir="ltr">10–11</bdi></small><p><span class="friend">🦜</span> أنا أبو عزمة! لنفتح الصندوق معًا.</p>'+btn(s.back?'تابع من حيث توقفت ←':'ابدأ المغامرة ←','start()')+'</article>');
+ if(s.mode==='home')return show('<div class="hero"><span class="tag">الصف '+grades[d.grade]+'　•　الوحدة الأولى</span><h1>رحلة الكنز</h1><p>تحدّي المفردات والقواعد</p>'+$('art').innerHTML+'</div><article><h2>'+d.island+'<br>'+en(d.lesson)+'</h2><small>٥ كلمات • ١٥ تحديًا •  <bdi dir="ltr">5–7</bdi> دقائق　 •　 ص <bdi dir="ltr">10–11</bdi></small><p><span class="friend">🦜</span> أنا أبو عزمة! لنفتح الصندوق معًا.</p>'+btn(s.back?'تابع من حيث توقفت ←':'ابدأ المغامرة ←','start()')+'<p>'+btn('🏝️ الجزيرة الختامية','enterEnd()','sea')+'</p><small>جولة للمفردات وأخرى للقواعد · محطات قصيرة</small></article>');
  if(s.mode==='learn'){
  let i=s.seen,v=I[i];return show('<article>'+bar(0)+'<small>بطاقة '+(i+1)+' من '+I.length+'</small>'+pic(i)+'<div class="word" lang="en">'+v.target+'</div><h2>'+v.meaning+'</h2>'+hear(i)+'<div class="sample" lang="en">'+sample(v)+'</div>'+(v.note?'<small>'+v.note+'</small><br>':'')+hear(i,true)+'<div class="row">'+(i?btn('السابق','s.seen--;draw()','light'):'')+btn(i===I.length-1?'لنراجع معًا ←':'الكلمة التالية ←','advance()')+'</div></article>')}
  if(s.mode==='game')return task()
@@ -262,6 +263,7 @@ function syncName(){const field=$('student');if(field)$('printedName').textConte
 window.addEventListener('beforeprint',syncName)
 function printAward(){syncName();if(typeof window.print==='function')window.print();else $('status').textContent='افتح اللعبة في Safari أو Chrome واختر طباعة من قائمة المشاركة.'}
 function results(){
+ B.first=true;storeEnd();
  const ids=I.map((_,i)=>i),bad=Object.keys(s.mistakes).map(Number).sort((a,b)=>s.mistakes[b].count-s.mistakes[a].count);
  const left=ids.filter(i=>!learned(i)),count=I.length-left.length;
  s.practice=left.slice().sort((a,b)=>(s.turns?.[a]||0)-(s.turns?.[b]||0)||(s.mistakes[b]?.count||0)-(s.mistakes[a]?.count||0)).slice(0,3);
@@ -276,11 +278,240 @@ function results(){
  h+='<div class="error"><b>'+en(v.target)+' · '+v.meaning+'</b><br>إجابتك السابقة '+en(e.value)+'<br>الصحيح '+en(e.answer)+'<br>'+v.explanation+'<div lang="en">'+v.example+'</div>'+links(v)+'</div>'}
  if(!unresolved.length)h+=links(I[0]);
 
- h+='<div class="cert"><div class="map">🏅</div><h2>شهادة إتمام '+d.island+'</h2><input id="student" oninput="syncName()" dir="auto" style="direction:inherit" placeholder="اسم الطالب (اختياري)" aria-label="اسم الطالب" maxlength="48"><h2 id="printedName" dir="auto"></h2><p>أكمل رحلة '+en(d.lesson)+' واكتسب '+count+' من '+I.length+' كلمات.</p><bdi>English with teacher Amer Alhelali</bdi></div>'+btn('اطبع الشهادة','printAward()','sea')+' '+btn('رحلة جديدة','restart()','light')+'</article>';
+ h= h.replace('</h2>','</h2>'+btn('🏝️ الجزيرة الختامية · المفردات والقواعد','enterEnd()'));h+='<div class="cert"><div class="map">🏅</div><h2>شهادة إتمام '+d.island+'</h2><input id="student" oninput="syncName()" dir="auto" style="direction:inherit" placeholder="اسم الطالب (اختياري)" aria-label="اسم الطالب" maxlength="48"><h2 id="printedName" dir="auto"></h2><p>أكمل رحلة '+en(d.lesson)+' واكتسب '+count+' من '+I.length+' كلمات.</p><bdi>English with teacher Amer Alhelali</bdi></div>'+btn('اطبع الشهادة','printAward()','sea')+' '+btn('رحلة جديدة','restart()','light')+'</article>';
  show(h)
 }
 function links(v){return '<div class="flex"><a target="_blank" rel="noopener" href="'+v.video+'">▶ فيديو الدرس</a><a target="_blank" rel="noopener" href="'+v.book+'">الكتاب ص '+v.page+'</a></div>'}
 function restart(){if(confirm('هل تبدأ رحلة جديدة وتمسح تقدم هذه الجزيرة؟'))reset()}
+// الجزيرة الختامية، جولتان فقط، لكل محطة حفظ مستقل عن تقدم الجزيرة الأولى.
+let F,B={},fk,cur,seq=[],opt=[],tick;
+const titles=['كنز المفردات','كنز القواعد'],num=n=>n.toLocaleString('ar-SA');
+function storeEnd(){
+ try{localStorage.setItem(fk,JSON.stringify(B))}
+ catch{$('status').textContent='تعذّر الحفظ على هذا الجهاز. أكمل في الجلسة نفسها.'}
+}
+function setupEnd(){
+ fk=key+'-stations-v1';
+ try{B=JSON.parse(localStorage.getItem(fk))||{}}catch{}
+ B.pos??=0;B.answers??={};B.education??={};B.errors??={};B.opened??={};B.turns??={};
+ if(s?.mode==='results'||s?.back==='results')B.first=true;
+ storeEnd()
+}
+function enterEnd(){
+ B.active=true;storeEnd();goEnd()
+}
+function leaveEnd(){B.active=false;storeEnd();clearTimeout(tick);draw()}
+async function goEnd(){
+ if(!F){
+  try{
+   const data=inline?.extra||await(await fetch('data/'+unit+'-final.json')).json();
+   if(data.grade!==d.grade||data.unit!==d.unit||data.sizes.some(a=>a.some(n=>n>6)||a.reduce((a,b)=>a+b)>20)||data.items.length!==data.sizes.flat().reduce((a,b)=>a+b))throw Error();
+   F=data;let from=0;
+   F.sizes.forEach((row,r)=>row.forEach((size,i)=>{seq.push({r,i,start:from,end:from+size,size});from+=size}))
+  }catch{return show('<article>تعذّر تحميل المحطات. تأكد من الاتصال.'+btn('أعد المحاولة','goEnd()')+btn('رجوع','leaveEnd()','light')+'</article>')}
+ }
+ if(B.active)routeEnd()
+}
+function atStation(n=B.pos){return seq.findIndex(a=>a.end>n)}
+function routeEnd(){
+ if(B.practice?.length)return askEnd()
+ if(B.award)return rewardEnd()
+ if(B.pos>=F.items.length)return summaryEnd()
+ if(B.view==='map')return mapEnd();
+ if(B.progress||B.view==='quiz')return askEnd()
+ if(B.view==='cards')return cardsEnd()
+ mapEnd()
+}
+function paint(h){
+ clearTimeout(tick);show('<article>'+h+'</article>');storeEnd();
+ $('coins').textContent='🪙 '+num((B.coins||0)+(s.score||0))+' نقطة'
+}
+function trail(r){
+ let l=seq.filter(a=>a.r===r),k=l.filter(a=>a.end<=B.pos).length;
+ return '<div class="row"><b>'+['📚','🧩'][r]+' '+titles[r]+'</b><small>'+num(k)+' من '+num(l.length)+' محطات</small></div><div class="path7">'+l.map(a=>'<span class="'+(a.end<=B.pos?'passed':a.start<=B.pos?'live7':'')+'">'+(a.end<=B.pos?'✓':num(a.i+1))+'</span>').join('')+'</div>'
+}
+function mapEnd(){
+ B.view='map';let a=seq[atStation()];
+ paint('<span class="tag">الصف '+grades[d.grade]+' · الوحدة الأولى</span><h2>جزيرة الكنز</h2><div class="sea7">'+$('art').innerHTML+'</div>'+trail(0)+trail(1)+'<p>🦜 '+(B.pos?'حفظتُ مكانك. لنُكمل معًا!':'معك أبو عزمة! نجمع قطع الخريطة في جولتين.')+'</p>'+btn((B.pos>a.start?'تابع':'ابدأ')+' المحطة '+num(a.i+1)+' · '+titles[a.r],'resumeEnd()')+'<div class="flex">'+btn('الجزيرة الأولى','leaveEnd()','light')+btn('سأعود لاحقًا','pauseEnd()','light')+'</div>')
+}
+function resumeEnd(){B.view=B.progress||B.pos>seq[atStation()].start?'quiz':'cards';routeEnd()}
+function pauseEnd(){
+ B.view=B.pos<F.items.length?(B.progress?'quiz':'cards'):'map';paint('<div class="map">🧭</div><h2>'+(localSaved()?'حفظتُ مكانك':'الحفظ غير متاح')+'</h2><p>'+(localSaved()?'عد من الرابط نفسه على هذا الجهاز والمتصفح، ويمكنك إغلاق الصفحة الآن.':'أكمل الجولة قبل إغلاق الصفحة.')+'</p>'+btn('واصل المغامرة','routeEnd()')+btn('الجزيرة الأولى','leaveEnd()','light'))
+}
+function localSaved(){try{return JSON.parse(localStorage.getItem(fk)).pos===B.pos}catch{return false}}
+function playEnd(i){voice?.pause();voice=new Audio(F.items[i].audio);voice.play().catch(()=>{$('status').textContent='تعذّر الصوت. أعد المحاولة أو اختر السؤال المكتوب.'})}
+function cardsEnd(){
+ let a=seq[atStation()]
+ paint('<div class="row"><b>'+titles[a.r]+'</b>'+btn('الخريطة','mapEnd()','light')+'</div><h2>اكتشف · المحطة '+num(a.i+1)+'</h2><small>راجع البطاقات ثم جرّب بنفسك</small>'+F.items.slice(a.start,a.end).map((x,k)=>'<div class="mini7">'+(x.audio?btn('🔊','playEnd('+(a.start+k)+')','light'):'')+'<b>'+ (x.icon||'')+' '+en(x.target)+'</b> · '+x.meaning+'<div lang="en">'+esc(x.example)+'</div></div>').join('')+btn('ابدأ التحديات ←','askEnd()'))
+}
+function currentEnd(){return B.practice?.length?B.practice[0]:B.pos}
+function specEnd(i,kind){
+ const x=F.items[i],v=x.skill==='vocabulary',q=x.questions;
+ let mode=x.mode,task=q[0];
+ if(kind==='repair'||kind==='extra'){
+  const have=B.education[i]||[];
+  if(v)mode=!have.includes('meaning')?'meaning':!have.includes('reverse')?'reverse':'spell';
+  else{
+   task=have.includes('context1')?q[1]:q[0];
+   if(kind==='repair'&&!have.length)task=q[1];
+   mode=task.parts?'order':'gap'
+   if(have.includes('context1')&&have.includes('context2')){task=q.find(z=>!z.parts)||task;mode='write'}
+  }
+ }
+ if(v){
+  if(mode==='meaning')return {...q[0],mode}
+  if(mode==='spell')return {mode,prompt:x.meaning,answer:x.target}
+  return {...q[1],mode}
+ }
+ if(mode==='gap'&&task===q[1]&&task.prompt.includes('____')){
+  const fill=v=>task.prompt.replace('____',v)
+  return {mode:'correct',format:'context2',prompt:x.meaning,options:task.options.map(fill),answer:fill(task.answer)}
+ }
+ if(mode==='write'&&task.parts)return {mode,format:'write',prompt:task.answer.replace(task.parts[1],'____')+' (أحيانًا)',answer:task.parts[1]}
+ if(mode==='write'&&['g5-38','g5-39'].includes(x.id))return {...task,mode,format:'write',prompt:task.prompt+' (نوع الفعل بالإنجليزية)'}
+ if(mode==='write'){
+  const cues={'g5-25':'go','g5-26':'love','g5-27':'paint','g5-30':'paint','g5-31':'win','g5-32':'go','g5-35':'have','g5-36':'love','g5-37':'play','g6-26':'eat','g6-31':'give','g6-32':'look after','g6-33':'مكان','g6-27':'نفي are'};
+  let cue=cues[x.id];if(cue)task={...task,prompt:task.prompt+' ('+cue+')'}
+ }
+ return {...task,mode,format:mode==='write'?'write':task===q[0]?'context1':'context2'}
+}
+function askEnd(){
+ B.view='quiz';let i=currentEnd(),a=seq[atStation(i)],x=F.items[i];
+ let p=B.progress??={tries:0,built:[],kind:B.training||'main'};
+ cur=specEnd(i,p.kind);
+ if(p.text)cur=specEndText(i);
+ if(p.result)return feedbackEnd();
+ let q=cur,m=q.mode;
+ const n=B.pos-(a.r?seq[F.sizes[0].length].start:0);
+ let h='<div class="row"><b>'+ (B.practice?.length?'تدريب · بقي '+num(B.practice.length):titles[a.r]+' · '+num(n+1)+' / '+num(F.sizes[a.r].reduce((a,b)=>a+b)))+'</b>'+btn(B.practice?.length?'إنهاء التدريب':'الخريطة',B.practice?.length?'stopEnd()':'mapEnd()','light')+'</div>';
+ if(!B.practice?.length)h+=trail(a.r)+'<small>المحطة '+num(a.i+1)+' · التحدّي '+num(i-a.start+1)+' من '+num(a.size)+'</small><progress max="'+a.size+'" value="'+(i-a.start+1)+'"></progress>';
+ if(i===a.end-1&&!B.practice?.length)h+='<div class="tag">🌟 سؤال ذهبي</div>';
+ h+='<h2>'+({meaning:'ما معنى الكلمة؟',reverse:'اختر التعبير المناسب',listen:'استمع ثم اختر ما سمعت',spell:'اكتب بالإنجليزية',write:'اكتب الجزء الناقص',correct:'اختر الصيغة الصحيحة',classify:'حدّد النوع',order:'رتّب الجملة',gap:'أكمل الفراغ'})[m]+'</h2>';
+ if(m==='listen')h+=btn('🔊 استمع','playEnd('+i+')','sea')+' '+btn('سؤال مكتوب','B.progress.text=true;delete B.progress.opt;askEnd()','light');
+ else if(m!=='order')h+='<div class="sample" dir="auto">'+esc(q.prompt)+'</div>';
+ if(m==='spell')h+=btn('🔊 اسمع الكلمة المطلوبة','playEnd('+i+')','sea');
+ if(m==='spell'||m==='write'){
+  h+='<form onsubmit="event.preventDefault();submitEnd(this.elements[0].value)"><input id="word7" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="إجابتك بالإنجليزية" dir="ltr" value="'+esc(p.draft||'')+'" oninput="B.progress.draft=this.value;storeEnd()">'+btn('تحقّق','void 0')+'</form>'
+ }else if(m==='order'){
+  opt=p.opt??=shuffle(q.parts);if(opt.join(' ')===q.answer)opt.reverse();
+  h+='<div class="sample" id="line7" lang="en">'+(p.built.map(k=>esc(opt[k])).join(' ')||'…')+'</div><div class="flex" dir="ltr">'+opt.map((z,k)=>'<button class="token7" '+(p.built.includes(k)?'disabled':'')+' onclick="buildEnd('+k+')">'+en(z)+'</button>').join('')+'</div>'+btn('تراجع','buildEnd(-1)','light')+btn('تحقّق','orderEnd()')
+ }else{
+  opt=p.opt??=shuffle(q.options);
+  h+='<div class="grid">'+opt.map((z,k)=>btn('<bdi dir="auto">'+esc(z)+'</bdi>','submitEnd(opt['+k+'])','choice7')).join('')+'</div>'
+ }
+ paint(h+'<div id="hint7"></div>'+btn('🦜 تلميح أبو عزمة','hintEnd()','light'));
+ if(p.tries||p.help)hintEnd();
+ let delay={order:18,meaning:9,reverse:9,gap:14,classify:12,correct:14}[m];
+ if(delay&&!p.tries&&!document.hidden)tick=setTimeout(()=>{if(!document.hidden&&$('hint7'))hintEnd()},delay*1000)
+}
+function specEndText(i){return {...F.items[i].questions[1],mode:'reverse'}}
+function buildEnd(k){
+ const p=B.progress;k<0?p.built.pop():p.built.push(k);askEnd()
+}
+function orderEnd(){
+ if(B.progress.built.length!==cur.parts.length)return hintEnd();
+ submitEnd(B.progress.built.map(k=>opt[k]).join(' '))
+}
+function hintEnd(){
+ clearTimeout(tick);
+ let p=B.progress,x=F.items[currentEnd()],msg=x.hint||x.explanation;
+ if(cur.mode==='order'){
+  let j=0;while(j<p.built.length&&cur.parts[j]===opt[p.built[j]])j++;
+  let first=cur.parts[0];
+  msg=j===cur.parts.length?'تحقّق من إجابتك الآن.':j?(first==='I'&&j===1?'بعد الفاعل نحتاج أداة النفي. هل الزمن حاضر أم ماضٍ؟':first==='She'&&j===1?'ضع ظرف التكرار قبل الفعل.':first==='Are'&&j===1?'بعد فعل السؤال نضع مَن أو ما نسأل عنه.':'راجع ما يأتي بعد '+en(cur.parts[j-1])+' وفكّر في '+x.meaning):/^(Are|Is|How|Whose|What|When)/.test(first)?'هذا سؤال. ابدأ بـ '+en(first):'ابدأ بالفاعل '+en(first);
+ }else if(cur.mode==='spell'||cur.mode==='write')msg='فكّر في '+x.meaning+'، البداية '+en(cur.answer.slice(0,1))+'…';
+ else if(cur.mode==='listen')msg='استمع للبداية مرة أخرى. أول حرف '+en(x.target[0]);
+ $('hint7').innerHTML='<div class="help">🦜 أبو عزمة · '+msg+'</div>';p.help=true;storeEnd()
+}
+document.addEventListener('visibilitychange',()=>{clearTimeout(tick);if(!document.hidden&&B.active&&$('hint7'))askEnd()})
+function submitEnd(value){
+ let p=B.progress,i=currentEnd(),x=F.items[i];if(!p||p.result)return;if(!value.trim()){if($('word7'))$('word7').focus();return}
+ const norm=v=>normal(v).replace(/\bdon't\b/g,'do not').replace(/\bdidn't\b/g,'did not').replace(/\baren't\b/g,'are not');
+ let ok=norm(value)===norm(cur.answer)||(cur.answer==='aunty'&&norm(value)==='auntie');
+ if(cur.mode==='spell'&&!ok&&(['messy','untidy','amazing','wonderful','excellent','lovely','horrible','chatty','kind','aunty'].includes(x.target))&&!p.confirmed){
+  p.confirmed=true; $('hint7').innerHTML='<div class="notice">قد يتقارب المعنى. استمع إلى الكلمة المطلوبة واكتبها كما سمعتها.</div>';playEnd(i);storeEnd();return
+ }
+ if(!ok){
+  let e=B.errors[i]??={count:0};Object.assign(e,{count:e.count+1,value,answer:cur.answer,prompt:cur.prompt||x.meaning,resolved:false});
+  if(++p.tries===1){
+   if(cur.mode==='order'){let j=0;while(j<p.built.length&&cur.parts[j]===opt[p.built[j]])j++;p.built.length=j;askEnd()}
+   else hintEnd();return
+  }
+ }
+ let independent=ok&&!p.help&&!p.tries;
+ if(independent){
+  let forms=B.education[i]??=[],form=cur.format||cur.mode;
+  if(!forms.includes(form))forms.push(form);
+  if(B.errors[i])B.errors[i].resolved=true;
+  if(forms.length>=3&&['write','spell'].includes(form))B.opened[i]=true
+ }
+ if(!B.practice?.length){
+  B.answers[i]=independent?2:ok?1:0;
+  B.coins=(B.coins||0)+(ok?i===seq[atStation(i)].end-1?20:10:0)
+ }
+ p.result=ok?'yes':'no';p.value=value;feedbackEnd()
+}
+function feedbackEnd(){
+ let i=currentEnd(),x=F.items[i],p=B.progress,ok=p.result==='yes';
+ paint('<div class="map">'+(ok?'⭐':'🦜')+'</div><h2>'+(ok?p.help?'أحسنت المحاولة!':['Excellent!','أحسنت!','Amazing!'][i%3]:'لنتعلّمها معًا')+'</h2><div class="'+(ok?'good':'help')+'">'+(ok?'إجابة صحيحة':'الإجابة الصحيحة')+' · <bdi dir="auto">'+esc(cur.answer)+'</bdi></div>'+en(x.target)+' · '+x.meaning+'<div class="sample" lang="en">'+esc(x.example)+'</div><p>'+x.explanation+'</p>'+(x.audio?btn('🔊 استمع','playEnd('+i+')','light'):'')+btn('متابعة ←','nextEnd()'))
+}
+function nextEnd(){
+ if(!B.progress?.result)return;
+ delete B.progress;
+ if(B.practice?.length){
+  B.turns[B.practice.shift()]=(B.order=(B.order||0)+1);if(!B.practice.length)return stopEnd()
+ }else{
+  let a=seq[atStation()];B.pos++;
+  if(B.pos===a.end){B.award=atStation(B.pos-1)+1;B.coins=(B.coins||0)+5;B.view='map'}
+ }
+ routeEnd()
+}
+function rewardEnd(){
+ let a=seq[B.award-1],last=B.pos===F.items.length,half=!last&&seq[B.award].r!==a.r;
+ paint('<div class="map">🎁</div><span class="tag">🪙 +٥ نقاط للمحطة</span><h2>'+(last?'اكتملت خريطة الكنز!':half?'أتممت جولة المفردات!':'قطعة جديدة من الخريطة!')+'</h2>'+trail(0)+trail(1)+'<p>🦜 '+(localSaved()?'حفظتُ مكانك. ':'')+(last?'لنفتح صندوق الكنز!':half?'بقيت جولة القواعد.':'اقتربنا من الكنز!')+'</p>'+btn(last?'افتح الكنز ←':'واصل المغامرة ←','afterEnd(false)')+(half?btn('🧠 استراحة تركيز · ٣٠ ثانية','focusEnd()','sea'):'')+' '+btn('سأعود لاحقًا','afterEnd(true)','light'))
+}
+function afterEnd(later){
+ delete B.award;B.view=B.pos===F.items.length?'map':'cards';
+ if(later)return pauseEnd();routeEnd()
+}
+function focusEnd(){
+ let a=shuffle(['🐚','🐚','🐚','🐚','🐚','🐚','🐚','🐚','🐚','🐚','🐚','🐚']);a[Math.floor(Math.random()*12)]='🐌'
+ paint('<h2>اعثر على الحلزون 🐌</h2><p>ثلاث محاولات ممتعة بلا مؤقّت</p><div class="cards">'+a.map(z=>btn(z,z==='🐌'?'foundEnd()':'this.disabled=true','open')).join('')+'</div><p>'+num(B.found||0)+' من ٣</p>'+btn('تخطّ الاستراحة','afterEnd(false)','light'))
+}
+function foundEnd(){
+ B.found=(B.found||0)+1;if(B.found<3)return focusEnd();
+ B.coins+=15;delete B.award;B.view='cards';paint('<div class="map">🎁</div><h2>+١٥ نقطة تركيز</h2><p>هذه مكافأة إضافية لا تؤثر في نتيجتك.</p>'+btn('جولة القواعد','routeEnd()'))
+}
+function stopEnd(){delete B.training;delete B.practice;delete B.progress;summaryEnd()}
+function practiceEnd(repair){
+ let all=F.items.map((_,i)=>i).filter(i=>repair?B.errors[i]&&!B.errors[i].resolved:!B.opened[i]);
+ all.sort((a,b)=>(B.turns[a]||0)-(B.turns[b]||0));
+ B.practice=all.slice(0,3);B.training=repair?'repair':'extra';askEnd()
+}
+function summaryEnd(){
+ let rows='',results=[],missing=0;
+ for(let r of [0,1]){
+  let ids=F.items.map((_,i)=>i).filter(i=>F.items[i].skill===['vocabulary','grammar'][r]);
+  let count=ids.filter(i=>B.answers[i]===2).length;
+  results.push(titles[r]+' '+num(count)+' من '+num(ids.length));
+  missing+=ids.filter(i=>!B.opened[i]).length;
+  rows+='<div class="notice"><div class="row"><b>'+titles[r]+'</b><b>'+num(count)+' من '+num(ids.length)+'</b></div><progress value="'+count+'" max="'+ids.length+'"></progress><details><summary>سجلّ الإتقان والتدريب</summary>';
+  for(let k of [true,false])rows+='<p>'+(k?'مكتسب':'يحتاج إلى تعزيز')+' · '+(ids.filter(i=>!!B.opened[i]===k).map(i=>en(F.items[i].target)).join('، ')||'—')+'</p>';
+  rows+='</details></div>'
+ }
+ let errors=Object.keys(B.errors).sort((a,b)=>Number(B.errors[a].resolved)-Number(B.errors[b].resolved)||B.errors[b].count-B.errors[a].count);
+ let left=errors.filter(i=>!B.errors[i].resolved);
+ let h='<div class="map">🏆</div><h2>كنز الوحدة الأولى</h2><p>🦜 '+(left.length?'أنهيت الجولتين! اختر تدريبًا قصيرًا على ما التبس عليك.':errors.length?'صحّحت أخطاءك، أحسنت المثابرة!':'رحلة بلا أخطاء! جرّب أن تصف '+['عائلتك','نشاطك المفضّل','حيوانًا'][d.grade-4]+' بجملتين.')+'</p><small>نتائج الجزيرة الختامية · إجابات مستقلة من أول محاولة، دون نقاط المكافآت</small>'+rows+'<small>الإتقان يحتاج إلى ثلاثة نجاحات مختلفة، آخرها كتابة مستقلة.</small>';
+ if(left.length)h+=btn('درّبني على أخطائي · '+num(Math.min(3,left.length)),'practiceEnd(true)');
+ else if(missing)h+=btn('تحدّي الإتقان الاختياري · '+num(Math.min(missing,3)),'practiceEnd(false)');
+ if(errors.length)h+='<h3>تعلّمت من محاولاتي</h3>';
+ for(let i of errors.slice(0,3)){
+  let x=F.items[i],e=B.errors[i];h+='<div class="error">'+(e.resolved?'✅ تمت المراجعة · ':'')+en(x.target)+'<p dir="auto">'+esc(e.prompt===x.target?x.meaning:e.prompt)+'</p>إجابتك '+en(e.value)+'<br>الصحيح '+en(e.answer)+'<p>'+x.explanation+'</p><div lang="en">'+esc(x.example)+'</div>'+links(x)+'</div>'
+ }
+ h+='<div class="cert"><h2>🏅 شهادة إتمام الجزيرة الختامية</h2><p>الصف '+grades[d.grade]+' · الوحدة الأولى · '+en('Top Goal '+(d.grade-3))+'</p><input id="student" dir="auto" oninput="syncName()" placeholder="اسم الطالب (اختياري)" aria-label="اسم الطالب" maxlength="48"><h2 id="printedName" dir="auto"></h2><p>'+en(d.title)+'</p><p>'+results.join(' · ')+'</p><small>'+new Date(B.date??=Date.now()).toLocaleDateString('ar-SA')+'</small><br>'+en('English with teacher Amer Alhelali')+'</div>'+btn('اطبع الشهادة','printAward()','sea')+' '+btn('الجزيرة الأولى','leaveEnd()','light')+btn('إعادة الجزيرة الختامية','againEnd()','light');paint(h)
+}
+function againEnd(){if(confirm('إعادة محطات الجزيرة الختامية ومسح نتائجها فقط؟')){B={first:B.first,active:true};try{localStorage.removeItem(fk)}catch{}setupEnd();enterEnd()}}
+
 async function load(){
  if(!unit){location.replace('./#grades');return}
  if(!/^g[456]-u[1-4]$/.test(unit))throw Error();
@@ -289,7 +520,7 @@ async function load(){
  $('foot').textContent='Top Goal '+(d.grade-3)+'  •  '+d.title+'  |  يُحفظ التقدّم على هذا المتصفح';
  try{s=JSON.parse(localStorage.getItem(key))}catch{}
  if(s?.training&&!s.quick){s.training=false;s.mode='results';s.back=null;s.queue=[]}
- if(!s)reset();else draw()
+ setupEnd();if(!s)reset();else draw();if(B.active||inline?.preview&&!B.pos&&!B.seenPreview){B.seenPreview=true;enterEnd()}
 }
 load().catch(()=>app.textContent='تعذّر فتح الجزيرة. تحقق من ملف البيانات أو افتح نسخة المعاينة المستقلة.')
 </script></html>
