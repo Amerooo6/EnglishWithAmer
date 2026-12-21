@@ -1,0 +1,49 @@
+name: Build unit 2 recordings
+on:
+  push:
+    branches: [audio/unit2-michael]
+    paths: ['.github/workflows/audio-build.yml']
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg espeak-ng
+      - run: python -m pip install kokoro-onnx==0.6.1 onnxruntime soundfile
+      - name: Generate recordings
+        shell: python
+        run: |
+          import pathlib
+          pathlib.Path('phrases.json').write_text('{\n  "reference": "Family.",\n  "g4u2-6": "Wake up.",\n  "g4u2-7": "Get up.",\n  "g4u2-8": "Get dressed.",\n  "g4u2-9": "Catch.",\n  "g4u2-10": "Ride.",\n  "g4u2-11": "Get undressed.",\n  "g4u2-12": "Trash can.",\n  "g4u2-13": "Set the table.",\n  "g4u2-14": "Take out the trash.",\n  "g4u2-15": "Wash the dishes.",\n  "g4u2-16": "Cut the grass.",\n  "g4u2-17": "Clear the table.",\n  "g4u2-18": "Feed the animals.",\n  "g4u2-19": "Sweep the floor.",\n  "g4u2-20": "Make the bed.",\n  "g4u2-21": "I read every day.",\n  "g4u2-22": "She reads comic books.",\n  "g4u2-23": "They are playing right now.",\n  "g4u2-24": "I am getting dressed.",\n  "g4u2-25": "Does she read every day?",\n  "g4u2-26": "What are you reading now?",\n  "g4u2-27": "He doesn\'t read every day.",\n  "g4u2-28": "Can I help you? — Yes, please!",\n  "g4u2-29": "Can you help me, please?",\n  "g4u2-30": "Can she wash the dishes?",\n  "g4u2-1": "Comic book.",\n  "g4u2-1-ex": "This comic book is fun.",\n  "g4u2-2": "Grandparents.",\n  "g4u2-2-ex": "I help my grandparents.",\n  "g4u2-3": "Get off.",\n  "g4u2-3-ex": "We get off the bus.",\n  "g4u2-4": "Leaves.",\n  "g4u2-4-ex": "We collect leaves.",\n  "g4u2-5": "Get on.",\n  "g4u2-5-ex": "I get on the bus.",\n  "g5u2-6": "Basement.",\n  "g5u2-7": "Key.",\n  "g5u2-8": "Wi-Fi.",\n  "g5u2-9": "Architect.",\n  "g5u2-10": "Materials.",\n  "g5u2-11": "Design.",\n  "g5u2-12": "Entrance.",\n  "g5u2-13": "Layout.",\n  "g5u2-14": "Measurements.",\n  "g5u2-15": "Lockbox.",\n  "g5u2-16": "Cushion.",\n  "g5u2-17": "Actually.",\n  "g5u2-18": "Instead.",\n  "g5u2-19": "Take.",\n  "g5u2-20": "Else.",\n  "g5u2-21": "Empty.",\n  "g5u2-22": "Shelf.",\n  "g5u2-23": "Corner.",\n  "g5u2-24": "Front.",\n  "g5u2-25": "Later.",\n  "g5u2-26": "I can\'t find the key! I will look for it.",\n  "g5u2-27": "She will call the owner.",\n  "g5u2-28": "I will not go. I won\'t go.",\n  "g5u2-29": "Will you help me tomorrow? — Yes, I will.",\n  "g5u2-30": "Will I sleep here? Yes, you will.",\n  "g5u2-31": "We are going to move next week.",\n  "g5u2-32": "I am going to cook.",\n  "g5u2-33": "She is going to visit us.",\n  "g5u2-34": "We are going to eat.",\n  "g5u2-35": "She is going to cook chicken.",\n  "g5u2-1": "Oven.",\n  "g5u2-1-ex": "The oven is hot.",\n  "g5u2-2": "Gate.",\n  "g5u2-2-ex": "Open the gate.",\n  "g5u2-3": "Fridge.",\n  "g5u2-3-ex": "The fridge is cold.",\n  "g5u2-4": "Phone.",\n  "g5u2-4-ex": "Use the phone.",\n  "g5u2-5": "Screen.",\n  "g5u2-5-ex": "The screen is big.",\n  "g6u2-6": "Toe.",\n  "g6u2-7": "Fell over.",\n  "g6u2-8": "Broken.",\n  "g6u2-9": "Break.",\n  "g6u2-10": "Burned.",\n  "g6u2-11": "Sore.",\n  "g6u2-12": "Eggs.",\n  "g6u2-13": "Bread.",\n  "g6u2-14": "Olives.",\n  "g6u2-15": "Jam.",\n  "g6u2-16": "Strawberries.",\n  "g6u2-17": "Salt.",\n  "g6u2-18": "Pizza.",\n  "g6u2-19": "Pepper.",\n  "g6u2-20": "Cereal.",\n  "g6u2-21": "Fork.",\n  "g6u2-22": "Spoon.",\n  "g6u2-23": "Milk.",\n  "g6u2-24": "If you rest, you will feel better.",\n  "g6u2-25": "We feel better if we rest.",\n  "g6u2-26": "If he eats breakfast, he feels better.",\n  "g6u2-27": "If we don\'t rest, we feel tired.",\n  "g6u2-28": "You will feel better if you rest.",\n  "g6u2-29": "If you rest, you will feel better.",\n  "g6u2-30": "If you don\'t rest, you won\'t get well.",\n  "g6u2-31": "If you rest, you will get better.",\n  "g6u2-32": "I bought a few olives.",\n  "g6u2-33": "I bought a little milk.",\n  "g6u2-1": "Knife.",\n  "g6u2-1-ex": "We cut bread with a knife.",\n  "g6u2-2": "Finger.",\n  "g6u2-2-ex": "I hurt my finger.",\n  "g6u2-3": "Knee.",\n  "g6u2-3-ex": "I hurt my knee.",\n  "g6u2-4": "Elbow.",\n  "g6u2-4-ex": "I hurt my elbow.",\n  "g6u2-5": "Hand.",\n  "g6u2-5-ex": "I burned my hand."\n}')
+          import pathlib,json,subprocess,hashlib,urllib.request
+          import onnxruntime as ort, soundfile as sf
+          from kokoro_onnx import Kokoro
+          import numpy as np
+          P=pathlib.Path
+          files={'kokoro-v1.0.int8.onnx':'6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb','voices-v1.0.bin':'bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d'}
+          for name,h in files.items():
+           if not P(name).exists():
+            urllib.request.urlretrieve('https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/'+name,name)
+           if hashlib.sha256(P(name).read_bytes()).hexdigest()!=h:raise ValueError(name)
+          o=ort.SessionOptions();o.intra_op_num_threads=2;o.inter_op_num_threads=1
+          m=Kokoro.from_session(ort.InferenceSession(list(files)[0],sess_options=o,providers=['CPUExecutionProvider']),list(files)[1])
+          dest=P('audio');dest.mkdir(exist_ok=True)
+          for k,s in json.loads(P('phrases.json').read_text()).items():
+           ph=m.tokenizer.phonemize(s.replace('—',' '),lang='en-us')
+           if 'read' in s.lower():ph=ph.replace('ɹˈɛd','ɹˈiːd').replace('ɹɛd','ɹiːd') if 'bread' not in s.lower() else ph
+           print(k,s,ph,flush=True)
+           a,sr=m.create(ph,voice='am_michael',speed=.86,lang='en-us',is_phonemes=True)
+           if not (sr==24000 and len(a)>sr*.28 and np.isfinite(a).all() and np.max(abs(a))>.015):raise ValueError(k)
+           sf.write('sample.wav',a,sr)
+           subprocess.run(['ffmpeg','-loglevel','error','-y','-i','sample.wav','-codec:a','libmp3lame','-b:a','64k',str(dest/(k+'.mp3'))],check=True)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: u2-michael
+          path: audio/*.mp3
+          retention-days: 1
+          if-no-files-found: error
