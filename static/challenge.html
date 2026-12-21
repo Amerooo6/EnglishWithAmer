@@ -64,7 +64,10 @@ progress{accent-color:#049d89;width:100%;height:14px}bdi,[lang=en],input{font-fa
 */
 
 const $=id=>document.getElementById(id),app=$('app'),inline=/*inline*/null;
-const unit=new URLSearchParams(location.search).get('unit')||'g4-u1';
+const grades={4:'الرابع',5:'الخامس',6:'السادس'};
+const unit=inline?'g'+inline.grade+'-u1':new URLSearchParams(location.search).get('unit')||'g4-u1';
+function switcher(){return inline?'':'<nav class="flex" aria-label="اختر الصف">'+Object.keys(grades).map(g=>'<a class="light '+(g==d.grade?'sea':'')+'" '+(g==d.grade?'aria-current="page"':'')+' href="?unit=g'+g+'-u1&v=5">'+grades[g]+'</a>').join('')+'</nav>'}
+
 const en=x=>'<bdi lang="en">'+esc(x)+'</bdi>',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let d,I,s,key,voice,chosen=[],timer;
@@ -75,14 +78,16 @@ function show(html){clearTimeout(coachTimer);voice?.pause();clearTimeout(timer);
 function btn(text,fn,c='go'){return '<button class="'+c+'" onclick="'+fn+'">'+text+'</button>'}
 function sound(i,ex=false){voice?.pause();voice=new Audio(ex?I[i].sentenceAudio:I[i].audio);voice.play().catch(()=>{$('status').textContent='تعذّر تشغيل الصوت. تحقق من إعدادات الصوت ثم أعد المحاولة.'})}
 function hear(i,ex=false){return btn('🔊 '+(ex?'اسمع الجملة':'استمع'), 'sound('+i+','+ex+')','sea say')}
-const pic=i=>'<img alt="صورة من ألبوم العائلة" src="'+I[i].image+'">';
+const pic=i=>(I[i].image?'<img alt="صورة من الدرس" src="'+I[i].image+'">':'')+(I[i].cue?'<div style="font-size:'+(I[i].image?32:52)+'px" dir="ltr">'+I[i].cue+'</div>':'');
+function sample(v){return v.example.replace(v.form||v.target,x=>'<mark>'+x+'</mark>')}
+
 function bar(n){return '<div class="row"><b>'+d.island+'</b>'+btn('الخريطة','home()','light')+'</div><div class="route">'+types.map((x,j)=>'<span class="'+(j<n?'past':j==n?'on':'')+'">'+x+'</span>').join('')+'</div>'}
 function home(){s.back=s.mode;s.mode='home';draw()}
 function start(){s.mode=s.back||'learn';s.back=null;draw()}
 function draw(){
- if(s.mode==='home')return show('<div class="hero"><span class="tag">الصف الرابع　•　الوحدة الأولى</span><h1>رحلة الكنز</h1><p>تحدّي المفردات والقواعد</p>'+$('art').innerHTML+'</div><article><h2>'+d.island+' · '+en(d.lesson)+'</h2><small>٥ كلمات • ١٥ تحديًا •  <bdi dir="ltr">5–7</bdi> دقائق　 •　 <bdi dir="ltr">ص 10–11</bdi></small><p><span class="friend">🦜</span> أنا أبو عزمة! لنفتح الصندوق معًا.</p>'+btn(s.back?'تابع من حيث توقفت ←':'ابدأ المغامرة ←','start()')+'</article>');
+ if(s.mode==='home')return show('<div class="hero"><span class="tag">الصف '+grades[d.grade]+'　•　الوحدة الأولى</span><h1>رحلة الكنز</h1><p>تحدّي المفردات والقواعد</p>'+$('art').innerHTML+'</div><article><h2>'+d.island+'<br>'+en(d.lesson)+'</h2><small>٥ كلمات • ١٥ تحديًا •  <bdi dir="ltr">5–7</bdi> دقائق　 •　 ص <bdi dir="ltr">10–11</bdi></small><p><span class="friend">🦜</span> أنا أبو عزمة! لنفتح الصندوق معًا.</p>'+btn(s.back?'تابع من حيث توقفت ←':'ابدأ المغامرة ←','start()')+switcher()+'</article>');
  if(s.mode==='learn'){
- let i=s.seen,v=I[i];return show('<article>'+bar(0)+'<small>بطاقة '+(i+1)+' من '+I.length+'</small>'+pic(i)+'<div class="word" lang="en">'+v.target+'</div><h2>'+v.meaning+'</h2>'+hear(i)+'<div class="sample" lang="en">'+v.example.replace(v.target,'<mark>'+v.target+'</mark>')+'</div>'+hear(i,true)+'<div class="row">'+(i?btn('السابق','s.seen--;draw()','light'):'')+btn(i===I.length-1?'لنراجع معًا ←':'الكلمة التالية ←','advance()')+'</div></article>')}
+ let i=s.seen,v=I[i];return show('<article>'+bar(0)+'<small>بطاقة '+(i+1)+' من '+I.length+'</small>'+pic(i)+'<div class="word" lang="en">'+v.target+'</div><h2>'+v.meaning+'</h2>'+hear(i)+'<div class="sample" lang="en">'+sample(v)+'</div>'+(v.note?'<small>'+v.note+'</small><br>':'')+hear(i,true)+'<div class="row">'+(i?btn('السابق','s.seen--;draw()','light'):'')+btn(i===I.length-1?'لنراجع معًا ←':'الكلمة التالية ←','advance()')+'</div></article>')}
  if(s.mode==='game')return task()
  if(s.mode==='break')return memory()
  results()
@@ -93,8 +98,8 @@ function begin(){
  s.mode='game';s.done=0;s.history=[];s.queue=[];
  const add=(i,t,n,extra={})=>s.queue.push({i,t,n,...extra})
  const ids=I.map((_,i)=>i);
- const first=['meaning','picture','gap','listen','match'];
- const apply=['order','correct','order','correct','order'];
+ const first=d.first||['meaning','picture','gap','listen','match'];
+ const apply=d.apply||['order','correct','order','correct','order'];
  const final=['write','dictate','write','dictate','write'];
  ids.forEach((i,j)=>add(i,first[i],i<2?1:2,{warm:!s.training&&j<2}));
  ids.forEach((i,j)=>add(i,apply[i],3,{gold:j===ids.length-1&&!s.training}));
@@ -105,6 +110,7 @@ const current=()=>s.queue[0],getQ=a=>I[a.i].questions.find(q=>q.type===a.t);
 let coachTimer;
 const coachBox=msg=>'<div class="help" role="status"><b>🦜 أبو عزمة</b><br>'+msg+'</div>';
 function orderAdvice(a,k){
+ if(I[a.i].steps?.[k])return I[a.i].steps[k];
  const first=I[a.i].example.split(' ')[0];
  if(first==='How')return k===0?'هذه جملة سؤال عن الحجم. ابدأ بكلمة السؤال '+en('How')+'.':k===1?'ما الصفة التي تعني «كبير»؟ ضعها بعد '+en('How')+'.':k===2?'بعد عبارة السؤال '+en('How big')+' يأتي فعل الربط.' : 'ما الشيء الذي تسأل عن حجمه؟ ضع كلمة الملكية قبل اسم العائلة.';
  if(first==='I')return k===0?'ابدأ بالفاعل. مَن يتحدث عن نفسه؟ استخدم '+en('I')+'.':k===1?'بعد الفاعل اختر الفعل الذي يعني «أحبّ».':k===2?'بعد '+en('I like')+' ابحث عن الكلمة التي تنتهي بـ '+en('ing')+'.':k===3||k===7?'أريد أن أقول «مع». اختر حرف الجر المناسب.':k===4?'أضف كلمة الملكية التي تدل على «لي» قبل العائلة.':k===5?'أكمل عبارة «عائلتي» بالاسم.':k===6?'استخدم كلمة الربط التي تعني «و».':'اختم بعبارة «الكبار». ضع أداة التعريف قبل الاسم.';
@@ -137,17 +143,20 @@ function armCoach(){
 document.addEventListener('visibilitychange',()=>{if(s)armCoach()});
 function task(){
  const a=current(),{i,t,n}=a,v=I[i],q=getQ(a),opts=a.opts??=shuffle([i,...shuffle(I.map((_,j)=>j).filter(j=>j!==i)).slice(0,2)]);
- if(t==="picture"&&i===1&&opts.includes(2))opts[opts.indexOf(2)]=[3,4].find(j=>!opts.includes(j));
+ if(d.grade===6&&t==='picture'&&i===1&&opts.includes(2))opts[opts.indexOf(2)]=[3,4].find(j=>!opts.includes(j));
+ if(d.grade===4&&t==="picture"&&i===1&&opts.includes(2))opts[opts.indexOf(2)]=[3,4].find(j=>!opts.includes(j));
  const label=s.training?'مراجعة قصيرة · '+(s.done+1)+' من '+(s.done+s.queue.length):a.easy?'خطوة أسهل':a.retry?'حاول من جديد':a.warm?'مراجعة البطاقات':a.gold?'🌟 سؤال ذهبي • نقاط مضاعفة':'تحدّي '+(s.done+1)+' من '+(s.done+s.queue.length);
  const instructions={meaning:'ماذا تعني الكلمة؟',picture:'أيّ صورة تمثّل الكلمة؟',listen:'استمع ثم اختر ما سمعته',match:'صِل كل كلمة بمعناها',gap:'أكمل الجملة',order:'رتّب الكلمات بالضغط عليها',correct:'صحّح الكلمة المظلّلة',write:'اكتب بالإنجليزية',dictate:'استمع واكتب الكلمة'};
  let h='<article>'+bar(n)+'<progress max="'+(s.done+s.queue.length)+'" value="'+s.done+'"></progress><div class="tag">'+label+'</div><h2>'+instructions[t]+'</h2>';
  if(n>=3&&!a.hinted)h+='<small lang="en">'+({order:'Put the words in order.',correct:'Fix the word.',write:'Write the word.',dictate:'Listen and write.'}[t]||'')+'</small>';
+ if(t==='write'&&v.note)h+='<small>اكتب المفرد.</small>';if(t==='gap'&&d.grade>4)h+='<p>المعنى المطلوب «'+v.meaning+'»</p>';
  if(t==='listen'||t==='dictate')h+=hear(i);
  else if(t==='correct'){
- let wrong=q.prompt.split(' ').find((x,k)=>x!==v.example.split(' ')[k]).replace(/[.?]/g,'');
+ let wrong=q.wrong||q.prompt.split(' ').find((x,k)=>x!==v.example.split(' ')[k]).replace(/[.?]/g,'');
  h+='<p>الكلمة المطلوبة تعني «'+v.meaning+'»'+'</p><div class="sample" lang="en">'+q.prompt.replace(wrong,'<mark>'+wrong+'</mark>')+'</div>'
  }else if(t!=='order'&&t!=='match')h+=t==='write'?'<h2>'+q.prompt+'</h2>':'<div lang="en" class="'+(t==='gap'?'sample':'word')+'">'+q.prompt+'</div>';
  if(t==='order'){
+ if(d.grade===6&&i===3)h+='<p>رتّب كما في الأنشودة، الوزن ثم القوة.</p>';
  a.words??=shuffle(v.example.replace(/[.?]$/,'').split(' '));if(a.words.join(' ')===v.example.slice(0,-1))a.words.reverse();
  chosen=[];h+='<div class="sample" id="line" lang="en">…</div><div class="flex" dir="ltr">'+a.words.map((w,k)=>btn(en(w),'place('+k+',this)','tile')).join('')+'</div>'+btn('تراجع','undo()','light')+btn('تحقّق','checkLine()')
  }else if(t==='match'){
@@ -173,7 +182,7 @@ function place(k,b){resetCoach();chosen.push(k);b.disabled=true;$('line').textCo
 function undo(){resetCoach();if(!chosen.length)return;document.querySelectorAll('.tile')[chosen.pop()].disabled=false;$('line').textContent=chosen.map(x=>current().words[x]).join(' ')||'…'}
 function checkLine(){if(chosen.length!==current().words.length){guide(true);return}grade($('line').textContent)}
 function pick(j){grade(current().t==='meaning'?I[j].meaning:I[j].target)}
-const normal=x=>x.toLowerCase().trim().replace(/[.?!]+$/,'').replace(/\s+/g,' ').replace(/^grown[ ‑–]ups$/,'grown-ups');
+const normal=x=>x.toLowerCase().trim().replaceAll('’',"'").replace(/[.?!]+$/,'').replace(/\s+/g,' ').replace(/^grown[ ‑–]ups$/,'grown-ups');
 function grade(value){
  const a=current();if(a.result)return;
  const {i,t}=a,q=getQ(a),ok=normal(value)===normal(q.answer);
@@ -191,7 +200,7 @@ function grade(value){
  }
  
  if(!s.training&&a.hinted&&!a.retry&&!a.easy){
- const easy={i,t:t==='meaning'?'picture':'meaning',n:1,easy:true};
+ const easy={i,t:t==='meaning'?(d.grade===5?'listen':'picture'):'meaning',n:1,easy:true};
  const retry={i:a.original??i,t,n:a.n,retry:true,gold:a.gold};
  if(room())s.queue.splice(1,0,easy);
  if(room())s.queue.splice(4,0,retry)
@@ -203,7 +212,7 @@ function feedback(){
  const a=current(),v=I[a.i],q=getQ(a),ok=a.result==='yes';
  document.querySelectorAll('article button:not(.light),input').forEach(b=>b.disabled=true);
  $('coins').textContent='🪙 '+s.score+' نقطة';
- $('fb').innerHTML='<div class="'+(ok?'good':'help')+'"><b>'+(ok?(a.points?'Excellent! ⭐ +'+a.points:'أحسنت المحاولة!'):'🦜 أبو عزمة · لنتعلّمها معًا')+'</b><div>'+en(v.target)+(a.n<=2||a.hinted||!ok?' · '+v.meaning:'')+'</div>'+((a.hinted||!ok||a.n<=2)?v.explanation:'')+'<div lang="en">'+v.example+'</div>'+hear(a.i,true)+'</div>'+btn(s.training&&s.queue.length===1?'النتيجة ←':'تابع ←','next()');
+ $('fb').innerHTML='<div class="'+(ok?'good':'help')+'"><b>'+(ok?(a.points?'Excellent! ⭐ +'+a.points:'أحسنت المحاولة!'):'🦜 أبو عزمة · لنتعلّمها معًا')+'</b><div>'+en(v.target)+(a.n<=2||a.hinted||!ok?' · '+v.meaning:'')+'</div>'+((a.hinted||!ok||a.n<=2)?v.explanation:'')+'<div lang="en">'+sample(v)+'</div>'+(v.note?'<small>'+v.note+'</small><br>':'')+hear(a.i,true)+'</div>'+btn(s.training&&s.queue.length===1?'النتيجة ←':'تابع ←','next()');
  $('fb').scrollIntoView({block:'nearest'})
 }
 function next(){
@@ -237,7 +246,7 @@ function practiceQuestion(i){
  const won=s.won[i]||[],last=s.mistakes[i]?.type;
  const production=['write','dictate'].includes(last)?last:['write','dictate','write','dictate','write'][i];
  const short=t=>t==='match'?'meaning':t;
- const choices=[last,['meaning','picture','gap','listen','meaning'][i],i%2?'correct':'order','meaning','listen','gap'].map(short);
+ const choices=[last,(d.first||['meaning','picture','gap','listen','meaning'])[i],d.apply?.[i]||(i%2?'correct':'order'),'meaning','listen','gap'].map(short);
  const t=!s.final?.[i]?production:choices.find(x=>x&&!won.includes(x));
  return {i,t,n:({meaning:1,picture:1,gap:2,listen:2,correct:3,order:3})[t]||4}
 }
@@ -256,7 +265,7 @@ function results(){
  const left=ids.filter(i=>!learned(i)),count=I.length-left.length;
  s.practice=left.slice().sort((a,b)=>(s.turns?.[a]||0)-(s.turns?.[b]||0)||(s.mistakes[b]?.count||0)-(s.mistakes[a]?.count||0)).slice(0,3);
  const unresolved=bad.filter(i=>!learned(i));
- let h='<article><span class="tag">🗺️ قطعة الخريطة الأولى</span><h2>نتيجة '+d.island+'</h2><div class="sample">المفردات · '+count+' من '+I.length+' مكتسبة<br><small>القواعد · لم تُختبر في هذه الجزيرة</small></div><p>🦜 '+(left.length?'أحسنت المثابرة! لنراجع الكلمات المتبقية معًا.':bad.length?'تعلّمت من المحاولة وكتبت الكلمات الخمس بنفسك!':'رحلة بلا أخطاء! تحدّث عن عائلتك مستخدمًا ثلاث كلمات.')+'</p>';
+ let h='<article><span class="tag">🗺️ قطعة الخريطة الأولى</span><h2>نتيجة '+d.island+'</h2><div class="sample">المفردات · '+count+' من '+I.length+' مكتسبة<br><small>القواعد · لم تُختبر في هذه الجزيرة</small></div><p>🦜 '+(left.length?'أحسنت المثابرة! لنراجع الكلمات المتبقية معًا.':bad.length?'تعلّمت من المحاولة وكتبت الكلمات الخمس بنفسك!':'رحلة بلا أخطاء! استخدم ثلاث كلمات لوصف '+(d.grade===4?'عائلتك':d.grade===5?'أنشطة المركز':'الحشرات')+'.')+'</p>';
  for(let [label,set] of [['مكتسب',ids.filter(learned)],['يحتاج تدريبًا',left]])h+='<p>'+label+' · '+(set.map(i=>en(I[i].target)).join('، ')||'—')+'</p>';
  h+='<small>الإتقان يتطلّب نجاحًا مستقلًا بثلاث صيغ مختلفة، منها كتابة دون خيارات.</small>';
  if(s.practice.length)h+=btn('درّبني على أخطائي · '+['','سؤال واحد','سؤالان','٣ أسئلة'][s.practice.length],'train()');
@@ -266,7 +275,7 @@ function results(){
  h+='<div class="error"><b>'+en(v.target)+' · '+v.meaning+'</b><br>إجابتك السابقة '+en(e.value)+'<br>الصحيح '+en(e.answer)+'<br>'+v.explanation+'<div lang="en">'+v.example+'</div>'+links(v)+'</div>'}
  if(!unresolved.length)h+=links(I[0]);
 
- h+='<div class="cert"><div class="map">🏅</div><h2>شهادة إتمام جزيرة العائلة</h2><input id="student" oninput="syncName()" dir="auto" style="direction:inherit" placeholder="اسم الطالب (اختياري)" aria-label="اسم الطالب" maxlength="48"><h2 id="printedName" dir="auto"></h2><p>أكمل رحلة '+en(d.lesson)+' واكتسب '+count+' من '+I.length+' كلمات.</p><bdi>English with teacher Amer Alhelali</bdi></div>'+btn('اطبع الشهادة','printAward()','sea')+' '+btn('رحلة جديدة','restart()','light')+'</article>';
+ h+='<div class="cert"><div class="map">🏅</div><h2>شهادة إتمام '+d.island+'</h2><input id="student" oninput="syncName()" dir="auto" style="direction:inherit" placeholder="اسم الطالب (اختياري)" aria-label="اسم الطالب" maxlength="48"><h2 id="printedName" dir="auto"></h2><p>أكمل رحلة '+en(d.lesson)+' واكتسب '+count+' من '+I.length+' كلمات.</p><bdi>English with teacher Amer Alhelali</bdi></div>'+btn('اطبع الشهادة','printAward()','sea')+' '+btn('رحلة جديدة','restart()','light')+'</article>';
  show(h)
 }
 function links(v){return '<div class="flex"><a target="_blank" rel="noopener" href="'+v.video+'">▶ فيديو الدرس</a><a target="_blank" rel="noopener" href="'+v.book+'">الكتاب ص '+v.page+'</a></div>'}

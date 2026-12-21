@@ -5,14 +5,14 @@
   const kinds = {
     clip:   {label:'مقاطع الدروس', icon:'▶️', color:'#2f80ed'},
     quiz:   {label:'اختبارات الوحدات', icon:'📝', color:'#216c62'},
-    gift:   {label:'موهبة وإثراء', icon:'🧩', color:'#9051c5'},
+    gift:   {label:'تحديات وألعاب', icon:'🧩', color:'#9051c5'},
     lesson: {label:'الدروس', icon:'📖', color:'#d1517e'},
     act:    {label:'الأنشطة', icon:'✏️', color:'#c98228'},
     rev:    {label:'المراجعات', icon:'🔄', color:'#248766'},
     essay:  {label:'خواطر تربوية', icon:'🖋️', color:'#198284'}
   };
   const gradeNames = {'1':'الرابع','2':'الخامس','3':'السادس'};
-  const filters = {all:'الكل','1':'الرابع','2':'الخامس','3':'السادس',gift:'موهبة وإثراء',essay:'خواطر تربوية'};
+  const filters = {all:'الكل','1':'الرابع','2':'الخامس','3':'السادس',gift:'تحديات وألعاب',essay:'خواطر تربوية'};
   const pageSize = 4;
   const params = new URLSearchParams(location.search);
   let scope = params.get('grade') || params.get('g') || params.get('section') || params.get('s') || 'all';
@@ -41,10 +41,16 @@
 
   function inScope(resource) {
     if (scope === 'all') return true;
-    if (scope === 'essay' || scope === 'gift') return resource.kind === scope && !resource.grade;
+    if (scope === 'essay' || scope === 'gift') return resource.kind === scope && (!resource.grade || resource.game);
     return String(resource.grade) === scope || (!resource.grade && resource.kind !== 'essay');
   }
-  const scoped = libraryResources.filter(inScope);
+  const games = ['العائلة','الاهتمامات','الحشرات'].map((island,i)=>({
+    kind:'gift', grade:i+1, game:true, unit:1,
+    title:'رحلة الكنز · جزيرة '+island,
+    description:'الوحدة الأولى · ٥ كلمات مع أبو عزمة · ابدأ الرحلة',
+    url:new URL('challenge.html?unit=g'+(i+4)+'-u1&v=5',document.currentScript.src).href
+  }));
+  const scoped = [...games,...libraryResources].filter(inScope);
   function displayTitle(resource) {
     if (resource.kind === 'clip') return '<bdi lang="en">Top Goal '+resource.grade+'</bdi> · '+esc(resource.title);
     return '<bdi>'+esc(resource.title)+'</bdi>';
@@ -78,7 +84,7 @@
     const type = kinds[key];
     let sample = rows[0];
     if (gradeNames[scope]) sample = rows.find(row=>String(row.grade)===scope) || sample;
-    else if (key==='gift') sample = rows.find(row=>!row.grade) || sample;
+    else if (key==='gift') sample = rows.find(row=>row.game) || sample;
     const link = rows.length===1 ? sample.url : urlFor({type:key});
     const aria = rows.length===1 ? 'المزيد عن '+sample.title : 'المزيد من '+type.label;
     const visit = rows.length===1 ? ' data-s="'+esc(sample.url)+'"' : '';
@@ -147,3 +153,4 @@
   });
   renderPage(params.get('pg'));
 })();
+
