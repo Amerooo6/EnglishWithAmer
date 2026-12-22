@@ -67,6 +67,36 @@
     if (resource.kind === 'clip' && resource.grade) return 'شرح بالفيديو من كتاب الصف '+gradeNames[resource.grade]+'.';
     return resource.grade ? 'من مقرر الصف '+gradeNames[resource.grade]+'.' : '';
   }
+  const mascot = `<span class="azma" aria-hidden="true">
+    <svg viewBox="0 0 100 100" width="54" height="54" focusable="false">
+      <circle cx="50" cy="52" r="39" fill="#f1e6ff"/>
+      <g stroke="#15374b" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M32 69 18 93l20-7 9-15" fill="#2683bd"/>
+        <path d="M31 44Q16 79 48 85Q78 88 75 49" fill="#0eac86"/>
+        <path d="M43 52Q31 81 58 82Q75 78 71 56" fill="#ffcf45" stroke="none"/>
+        <path d="M29 52Q47 67 74 51L69 63Q44 76 29 52" fill="#ed5061"/>
+        <path d="M35 83Q38 77 42 84M54 85Q58 79 62 85" stroke="#ed8727" stroke-width="6"/>
+        <g class="azma-head">
+          <path d="M30 48Q17 33 35 19L27 11Q38 8 45 15L44 6Q57 7 60 16Q81 19 78 42Q76 56 54 57Q38 58 30 48" fill="#14c18c"/>
+          <path d="M44 37C40 19 71 15 74 34S49 57 44 37" fill="#fffcef" stroke="none"/>
+          <g class="azma-eye"><circle cx="60" cy="33" r="7" fill="#14243e" stroke="none"/><circle cx="62" cy="30" r="2.5" fill="white" stroke="none"/></g>
+          <ellipse cx="51" cy="44" rx="5" ry="2.8" fill="#ff9781" stroke="none"/>
+          <path d="M66 46Q68 60 80 48L76 40Z" fill="#ef8124"/>
+          <path d="M67 43Q69 30 80 35Q91 39 84 55Q79 45 67 43" fill="#ffca30"/>
+        </g>
+        <g class="azma-wing">
+          <path d="M35 56Q19 56 10 34Q2 39 10 53Q1 55 14 66Q7 70 22 76Q39 83 41 65" fill="#079c8d"/>
+          <path d="M10 53 20 60M14 66 24 69" fill="none" stroke="#93f4c7"/>
+        </g>
+        <path class="azma-star" fill="#ffda42" stroke="#e89016" stroke-width="2" d="M86 7l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/>
+      </g>
+    </svg></span>`;
+  const greetings = 'IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+    for (const {target,isIntersecting,intersectionRatio} of entries) {
+      if (!isIntersecting) target.classList.remove('greet');
+      else if (intersectionRatio >= .55) target.classList.add('greet');
+    }
+  }, {threshold:[0,.55]}) : null;
   function sampleLink(resource, fullCard=false) {
     const type = kinds[resource.kind];
     const visited = done.includes(resource.url) ? ' done' : '';
@@ -77,7 +107,9 @@
         (text ? '<small>'+esc(text)+'</small>' : '')+'</a>';
     }
     const grade = resource.grade && resource.kind !== 'clip' ? ' · الصف '+gradeNames[resource.grade] : '';
-    return '<a class="card'+visited+'"'+attr+' style="--c:'+type.color+'"><span class="tag">'+type.icon+' '+type.label+grade+'</span><h3>'+displayTitle(resource)+'</h3>'+
+    const tag = '<span class="tag">'+type.icon+' '+type.label+grade+'</span>';
+    const label = resource.game ? '<span class="treasure-label">'+tag+mascot+'</span>' : tag;
+    return '<a class="card'+visited+'"'+attr+' style="--c:'+type.color+'">'+label+'<h3>'+displayTitle(resource)+'</h3>'+
       (text ? '<p>'+esc(text)+'</p>' : '')+'</a>';
   }
   function byUnit(a,b) {
@@ -101,6 +133,7 @@
     return '<a href="'+esc(href)+'"'+(rel?' rel="'+rel+'"':'')+'>'+esc(label)+'</a>';
   }
   function renderPage(requestedPage=1) {
+    greetings?.disconnect();
     const query = input.value.trim();
     const overview = !kind && !query && (scope==='all' || gradeNames[scope]);
     const gradeView = Boolean(gradeNames[scope]);
@@ -135,6 +168,7 @@
     const page = Math.min(last,Math.max(1,parseInt(requestedPage,10)||1));
     grid.innerHTML = rows.length ? rows.slice((page-1)*pageSize,page*pageSize).map(row=>sampleLink(row,true)).join('') :
       '<p class="empty" role="status">لم نجد موردًا مطابقًا. جرّب اسم الدرس أو رقم الصفحة.</p>';
+    grid.querySelectorAll(".azma").forEach(bird=>greetings?.observe(bird.closest(".card")));
     const links = [];
     if (page>1) links.push(navLink(urlFor({type:kind,query,page:page-1}),'السابق','prev'));
     if (page<last) links.push(navLink(urlFor({type:kind,query,page:page+1}),'التالي','next'));
