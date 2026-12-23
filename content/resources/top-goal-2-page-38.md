@@ -8,6 +8,6 @@ book = "Top Goal 2"
 pages = "38"
 +++
 
-{{< youtube dHe4ruAAoNE >}}
+{{< youtube sOZzEmkWzXw >}}
 
-[مشاهدة الدرس على YouTube](https://www.youtube.com/watch?v=dHe4ruAAoNE)
+[مشاهدة الدرس على YouTube](https://www.youtube.com/watch?v=sOZzEmkWzXw)
