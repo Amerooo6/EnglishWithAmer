@@ -5,6 +5,7 @@ grade = "5"
 kind = "مقطع تعليمي"
 book = "Top Goal 2"
 pages = "52"
+description = "تعلّم أفعال الطهي مثل cut وmix وpour وstir وroll، ورتّب خطوات إعداد الطعام واستخدم المفردات في سياقها."
 +++
 
 {{< youtube OCp8yIY8Sqc >}}

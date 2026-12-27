@@ -5,6 +5,7 @@ grade = "4"
 kind = "مقطع تعليمي"
 book = "Top Goal 1"
 pages = "52"
+description = "تعلّم ظروف الطريقة مثل quickly وslowly وcarefully، وتدرّب على وصف طريقة أداء الأنشطة في جمل بسيطة."
 +++
 
 {{< youtube _KOHfz0ujDk >}}

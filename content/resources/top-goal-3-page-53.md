@@ -5,6 +5,7 @@ grade = "6"
 kind = "مقطع تعليمي"
 book = "Top Goal 3"
 pages = "53"
+description = "تعرّف إلى الجمل الوصفية الموصولة Relative Clauses، وتدرّب على تحديد الأشخاص والأشياء والمعلومات في سياق مواقف المجتمع."
 +++
 
 {{< youtube K68bLv2uB10 >}}
