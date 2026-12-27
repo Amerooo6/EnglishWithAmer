@@ -1,8 +1,11 @@
+baseURL = "https://amerooo6.github.io/EnglishWithAmer/"
 title = "مكتبة عامر الهلالي التعليمية"
+enableRobotsTXT = true
 locale = "ar"
 defaultContentLanguage = "ar"
 disableKinds = ["section", "taxonomy", "term", "RSS"]
 [params]
+  description = "مكتبة عامر الهلالي التعليمية EnglishWithAmer: شرح دروس Top Goal 1 و2 و3 للصفوف الرابع والخامس والسادس الابتدائي، ومقاطع تعليمية وتدريبات وتحديات تفاعلية."
   telegram = "https://t.me/English_With_Amer"
 
 [privacy.youtube]
