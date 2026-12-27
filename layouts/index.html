@@ -19,8 +19,15 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>مكتبة عامر الهلالي التعليمية</title>
-<meta name="claude:search" content="Playful Arabic homepage for an English-learning library for elementary grades 4 to 6 (Top Goal). An owl mascot, star rewards and badges, confetti, a daily challenge, colorful grade cards, filters, and a lessons-only chat helper for students.">
+<title>مكتبة عامر الهلالي التعليمية | EnglishWithAmer | شرح Top Goal للابتدائي</title>
+<meta name="description" content="{{ site.Params.description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="مكتبة عامر الهلالي التعليمية | EnglishWithAmer">
+<meta property="og:description" content="{{ site.Params.description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "alternateName" "EnglishWithAmer" "url" .Permalink | jsonify | safeJS }}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet"></noscript>
@@ -177,7 +184,7 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 
 <h2>🌟 تحدّي اليوم</h2><div class="daily" id="daily"></div>
 </div>
-<footer><p><a href="{{ printf "%s?direct" site.Params.telegram }}">💬 ملاحظات واقتراحات وإبلاغ عن خطأ</a></p><p><a class="support-link" href="#support-choices" data-support-chooser>للمساهمة في دعم المحتوى التعليمي الرقمي</a></p><bdi lang="en">English with teacher Amer Alhelali</bdi></footer>
+<footer><details class="resource-index" style="text-align:start;margin-block:1rem"><summary>فهرس الدروس والموارد التعليمية</summary><ul>{{ range (where site.RegularPages "Section" "resources").ByTitle }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></details><p><a href="{{ printf "%s?direct" site.Params.telegram }}">💬 ملاحظات واقتراحات وإبلاغ عن خطأ</a></p><p><a class="support-link" href="#support-choices" data-support-chooser>للمساهمة في دعم المحتوى التعليمي الرقمي</a></p><bdi lang="en">English with teacher Amer Alhelali</bdi></footer>
 </div>
 
 <dialog id="reader" aria-labelledby="reader-title"><header><strong id="reader-title">كتاب الطالب</strong><button type="button" id="reader-close">إغلاق الكتاب</button></header><p id="reader-page"></p><p><a id="reader-external" target="_blank" rel="noopener">فتح الصفحة في نافذة مستقلة ↗</a></p><div id="reader-frame"></div></dialog>
