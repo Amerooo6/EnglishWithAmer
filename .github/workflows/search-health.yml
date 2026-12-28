@@ -1,0 +1,58 @@
+name: Public search health
+on:
+  push:
+    branches: [main]
+    paths: ['tools/seo/**', '.github/workflows/search-health.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: englishwithamer-search-health
+  cancel-in-progress: false
+jobs:
+  pages-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the public sitemaps, HTML and English passages
+        run: |
+          python -m pip install --only-binary=:all: advertools==0.18.0 beautifulsoup4==4.14.3
+          python tools/seo/audit.py --tools "$RUNNER_TEMP/analyzers" --out "$RUNNER_TEMP/results"
+      - name: Report public page counts only
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/results/report.json"; then
+            echo '### Public pages' >> "$GITHUB_STEP_SUMMARY"
+            jq '.summary' "$RUNNER_TEMP/results/report.json" | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Crawl the same list in an isolated LibreCrawl instance
+        run: |
+          docker run --detach --name amer-pages --shm-size=1g --memory=3g --security-opt no-new-privileges -p 127.0.0.1:5000:5000 -e LOCAL_MODE=true ghcr.io/phialsbasement/librecrawl:v2.72
+          trap 'docker rm -f amer-pages >/dev/null' EXIT
+          curl --retry 12 --retry-connrefused --retry-delay 3 -fsSL http://127.0.0.1:5000/ -o /dev/null
+          python tools/seo/librecrawl.py "$RUNNER_TEMP/results/librecrawl-urls.txt"
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect mobile lab measurements from the live site
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/lhci" @lhci/cli@0.18.0
+          LHCI="$RUNNER_TEMP/lhci/node_modules/.bin/lhci"
+          "$LHCI" collect --config=tools/seo/lighthouserc.cjs
+          node tools/seo/lh-summary.cjs
+          "$LHCI" assert --config=tools/seo/lighthouserc.cjs

@@ -1,0 +1,11 @@
+{
+  "advertools": {"repository":"eliasdabbas/advertools","package":"advertools==0.18.0"},
+  "lighthouse-ci": {"repository":"GoogleChrome/lighthouse-ci","package":"@lhci/cli@0.18.0"},
+  "LibreCrawl": {"repository":"PhialsBasement/LibreCrawl","release":"v2.72"},
+  "claude": {"repository":"AgriciDaniel/claude-seo","revision":"63e1a5905c709e2149f0143d6c29b67892baa140","scripts":{
+    "page_checks.py":"ef4c0da5e1897f60ad08b371a6e69c7211c5a6a4de3a98186178a7fcf439bf52",
+    "parse_html.py":"1bdc1e90816cf0419dfbd0a0934c73f479e1396c813a3df9eb24c5fdb63ad297",
+    "url_safety.py":"736125ae3356d98a7c18a9c4ec1e3bd8c09ca357290be56491c22c007f67a23d"}},
+  "geo": {"repository":"zubair-trabzada/geo-seo-claude","revision":"989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c","scripts":{
+    "citability_scorer.py":"5e5b98f20f3f4896772bf7bb609d85a04ceb0b09933b8175defafa6f1ce2d620"}}
+}

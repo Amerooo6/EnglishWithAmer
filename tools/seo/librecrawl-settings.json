@@ -1,0 +1,16 @@
+{
+  "userAgent": "LibreCrawl/1.0 (EnglishWithAmer public site audit)",
+  "exportFields": ["url", "status_code", "title", "meta_description", "h1", "internal_links", "json_ld"],
+  "enableJavaScript": false,
+  "enablePageSpeed": false,
+  "respectRobotsTxt": true,
+  "discoverSitemaps": false,
+  "crawlExternalLinks": false,
+  "crawlImages": false,
+  "followRedirects": false,
+  "allowCookies": false,
+  "crawlDelay": 1,
+  "concurrency": 1,
+  "maxUrls": 500,
+  "includePatterns": "^https://amerooo6\\.github\\.io/EnglishWithAmer/"
+}
