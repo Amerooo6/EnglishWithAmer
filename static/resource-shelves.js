@@ -62,6 +62,12 @@
     description:'الوحدة الثالثة · جزيرتان مع أبو عزمة · مفردات وقواعد',
     url:new URL('challenge.html?unit=g'+(i+4)+'-u3&v=10',document.currentScript.src).href
   })));
+  games.push(...['المرح','المذاق','الفضاء'].map((island,i)=>({
+    kind:'gift', grade:i+1, game:true, unit:4,
+    title:'رحلة الكنز · جزيرة '+island,
+    description:'الوحدة الرابعة · جزيرتان مع أبو عزمة · مفردات وقواعد',
+    url:new URL('challenge.html?unit=g'+(i+4)+'-u4&v=11',document.currentScript.src).href
+  })));
   const scoped = [...games,...libraryResources].filter(inScope);
   function displayTitle(resource) {
     if (resource.kind === 'clip') return '<bdi lang="en">Top Goal '+resource.grade+'</bdi> · '+esc(resource.title);

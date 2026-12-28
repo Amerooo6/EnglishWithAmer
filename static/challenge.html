@@ -71,7 +71,7 @@ header{position:sticky;top:0;z-index:12;background:#e4f5fc;padding:4px 8px;borde
 <h2 id="exitTitle">إلى أين تريد الذهاب؟</h2>
 <div id="menuChoices">
 <button id="keepPlaying" autofocus>متابعة اللعب</button>
-<a id="otherGame"></a><a id="extraGame"></a>
+<a id="otherGame"></a><a id="extraGame"></a><a id="thirdGame"></a>
 <a id="askTutor" target="_blank" rel="noopener">🦅 اسأل عزّام</a>
 <button id="menuHome">🏠 الصفحة الرئيسية</button>
 </div>
@@ -158,10 +158,10 @@ function lessonPage(){
  const item=B.active?F?.items[currentEnd()]:s.mode==='learn'?I[s.seen]:s.mode==='game'?I[current()?.i]:null;
  return item?.page||I[0]?.page
 }
-const unitNames=['','الوحدة الأولى','الوحدة الثانية','الوحدة الثالثة'];
+const unitNames=['','الوحدة الأولى','الوحدة الثانية','الوحدة الثالثة','الوحدة الرابعة'];
 function otherLink(index=0){
- const u=[1,2,3].filter(n=>n!==d.unit).sort((a,b)=>Math.abs(a-d.unit)-Math.abs(b-d.unit)||b-a)[index];
- return ['challenge.html?unit=g'+d.grade+'-u'+u+'&v=10','تحدّي '+unitNames[u]]
+ const u=[1,2,3,4].filter(n=>n!==d.unit).sort((a,b)=>Math.abs(a-d.unit)-Math.abs(b-d.unit)||b-a)[index];
+ return ['challenge.html?unit=g'+d.grade+'-u'+u+'&v=11','تحدّي '+unitNames[u]]
 }
 function openMenu(confirm=false){
  const dialog=$('exitGame');
@@ -174,6 +174,9 @@ function openMenu(confirm=false){
  const [extra,caption]=otherLink(1);
  $('extraGame').href=extra;
  $('extraGame').textContent='🗺️ '+caption+' · الصف '+grades[d.grade];
+ const [third,name]=otherLink(2);
+ $('thirdGame').href=third;
+ $('thirdGame').textContent='🗺️ '+name+' · الصف '+grades[d.grade];
  const page=lessonPage();
  $('askTutor').href='./?grade='+d.grade+'&ask=1'+(page?'&p='+page:'');
  $('askTutor').textContent='🦅 اسأل عزّام'+(page?' · ص '+page:'')+' ↗';
@@ -188,7 +191,7 @@ function openMenu(confirm=false){
 $('siteHome').onclick=$('menuHome').onclick=()=>openMenu(true);
 $('brand').onclick=()=>openMenu();
 $('keepPlaying').onclick=$('stay').onclick=$('askTutor').onclick=()=>$('exitGame').close();
-$('extraGame').onclick=$('otherGame').onclick=()=>{$('exitGame').close()};
+$('thirdGame').onclick=$('extraGame').onclick=$('otherGame').onclick=()=>{$('exitGame').close()};
 $('leaveGame').onclick=()=>{$('exitGame').close();location.assign('./')};
 function resumeHints(){
  if(document.hidden||$('exitGame').open)return;
@@ -196,7 +199,7 @@ function resumeHints(){
 }
 $('exitGame').onclose=resumeHints;
 function routes(){
- if(inline||![1,2,3].includes(d.unit))return;
+ if(inline||![1,2,3,4].includes(d.unit))return;
  const [href,label]=otherLink();
  $('similar').href=href;$('otherUnit').textContent=label;
  $('routes').hidden=false;$('brand').disabled=false
@@ -225,7 +228,7 @@ function finale(){
  return btn('🏝️ '+label+' ←<small>المفردات والقواعد</small>','enterEnd()','go finale')
 }
 function draw(){
- if(s.mode==='home'){show('<div class="hero"><span class="tag">الصف '+grades[d.grade]+'　•　'+unitNames[d.unit]+'</span><h1>رحلة الكنز</h1><p>تحدّي المفردات والقواعد</p>'+$('art').innerHTML+'</div><article><h2>'+d.island+'<br>'+en(d.lesson)+'</h2><small>٥ كلمات • ١٥ تحديًا •  <bdi dir="ltr">5–7</bdi> دقائق　 •　 ص <bdi dir="ltr">'+['','10–11','22–23','34–35'][d.unit]+'</bdi></small><p><span class="friend">🦜</span> أنا أبو عزمة! لنفتح الصندوق معًا.</p>'+btn(s.back?'تابع من حيث توقفت ←':'ابدأ المغامرة ←','start()')+finale()+'</article>');routes();return}
+ if(s.mode==='home'){show('<div class="hero"><span class="tag">الصف '+grades[d.grade]+'　•　'+unitNames[d.unit]+'</span><h1>رحلة الكنز</h1><p>تحدّي المفردات والقواعد</p>'+$('art').innerHTML+'</div><article><h2>'+d.island+'<br>'+en(d.lesson)+'</h2><small>٥ كلمات • ١٥ تحديًا •  <bdi dir="ltr">5–7</bdi> دقائق　 •　 ص <bdi dir="ltr">'+['','10–11','22–23','34–35','46–47'][d.unit]+'</bdi></small><p><span class="friend">🦜</span> أنا أبو عزمة! لنفتح الصندوق معًا.</p>'+btn(s.back?'تابع من حيث توقفت ←':'ابدأ المغامرة ←','start()')+finale()+'</article>');routes();return}
  if(s.mode==='learn'){
  let i=s.seen,v=I[i];return show('<article>'+bar(0)+'<small>بطاقة '+(i+1)+' من '+I.length+'</small>'+pic(i)+'<div class="word" lang="en">'+v.target+'</div><h2>'+v.meaning+'</h2>'+hear(i)+'<div class="sample" lang="en">'+sample(v)+'</div>'+(v.note?'<small>'+v.note+'</small><br>':'')+hear(i,true)+'<div class="row card-nav">'+(i?btn('السابق','s.seen--;draw()','light'):'')+btn(i===I.length-1?'لنراجع معًا ←':'الكلمة التالية ←','advance()')+'</div></article>')}
  if(s.mode==='game')return task()
@@ -283,6 +286,7 @@ function armCoach(){
 document.addEventListener('visibilitychange',resumeHints);
 function task(){
  const a=current(),{i,t,n}=a,v=I[i],q=getQ(a),opts=a.opts??=shuffle([i,...shuffle(I.map((_,j)=>j).filter(j=>j!==i)).slice(0,2)]);
+ if(d.unit===4&&d.grade===6&&t==='picture'&&i===2&&opts.includes(3))opts[opts.indexOf(3)]=[0,1].find(j=>!opts.includes(j));
  if(d.unit<3&&d.grade===6&&t==='picture'&&i===1&&opts.includes(2))opts[opts.indexOf(2)]=[3,4].find(j=>!opts.includes(j));
  if(d.unit<3&&d.grade===4&&t==="picture"&&i===1&&opts.includes(2))opts[opts.indexOf(2)]=[3,4].find(j=>!opts.includes(j));
  const label=s.training?'مراجعة قصيرة · '+(s.done+1)+' من '+(s.done+s.queue.length):a.easy?'خطوة أسهل':a.retry?'حاول من جديد':a.warm?'مراجعة البطاقات':a.gold?'🌟 سؤال ذهبي • نقاط مضاعفة':'تحدّي '+(s.done+1)+' من '+(s.done+s.queue.length);
@@ -412,7 +416,7 @@ function results(){
  const left=ids.filter(i=>!learned(i)),count=I.length-left.length;
  s.practice=left.slice().sort((a,b)=>(s.turns?.[a]||0)-(s.turns?.[b]||0)||(s.mistakes[b]?.count||0)-(s.mistakes[a]?.count||0)).slice(0,3);
  const unresolved=bad.filter(i=>!learned(i));
- let h='<article><span class="tag">🗺️ قطعة الخريطة الأولى</span><h2>نتيجة '+d.island+'</h2><div class="sample">المفردات · '+count+' من '+I.length+' مكتسبة<br><small>القواعد · لم تُختبر في هذه الجزيرة</small></div><p>🦜 '+(left.length?'أحسنت المثابرة! لنراجع الكلمات المتبقية معًا.':bad.length?'تعلّمت من المحاولة وكتبت الكلمات الخمس بنفسك!':'رحلة بلا أخطاء! استخدم ثلاث كلمات لوصف '+(d.unit===3?['أحداث قصّة','أصحاب المهن','حفل موسيقي'][d.grade-4]:d.unit>=2?['زيارة إلى جدّيك','منزلك','إصابة بسيطة'][d.grade-4]:d.grade===4?'عائلتك':d.grade===5?'أنشطة المركز':'الحشرات')+'.')+'</p>';
+ let h='<article><span class="tag">🗺️ قطعة الخريطة الأولى</span><h2>نتيجة '+d.island+'</h2><div class="sample">المفردات · '+count+' من '+I.length+' مكتسبة<br><small>القواعد · لم تُختبر في هذه الجزيرة</small></div><p>🦜 '+(left.length?'أحسنت المثابرة! لنراجع الكلمات المتبقية معًا.':bad.length?'تعلّمت من المحاولة وكتبت الكلمات الخمس بنفسك!':'رحلة بلا أخطاء! استخدم ثلاث كلمات لوصف '+(d.unit===4?['ألعابك بعد المدرسة','مكوّنات وجبتك الخفيفة','رحلة إلى الفضاء'][d.grade-4]:d.unit===3?['أحداث قصّة','أصحاب المهن','حفل موسيقي'][d.grade-4]:d.unit>=2?['زيارة إلى جدّيك','منزلك','إصابة بسيطة'][d.grade-4]:d.grade===4?'عائلتك':d.grade===5?'أنشطة المركز':'الحشرات')+'.')+'</p>';
  for(let [label,set] of [['مكتسب',ids.filter(learned)],['يحتاج تدريبًا',left]])h+='<p>'+label+' · '+(set.map(i=>en(I[i].target)).join('، ')||'—')+'</p>';
  h+='<small>الإتقان يتطلّب نجاحًا مستقلًا بثلاث صيغ مختلفة، منها كتابة دون خيارات.</small>';
  if(s.practice.length)h+=btn('درّبني على أخطائي · '+['','سؤال واحد','سؤالان','٣ أسئلة'][s.practice.length],'train()');
@@ -533,7 +537,7 @@ function specEnd(i,kind){
   const fill=v=>task.prompt.replace('____',v)
   return {mode:'correct',format:task===q[0]?'context1':'context2',prompt:x.meaning,options:task.options.map(fill),answer:fill(task.answer)}
  }
- if(d.unit===3&&mode==='write'&&task.parts)task=q[1];
+ if(d.unit>=3&&mode==='write'&&task.parts)task=q[1];
  if(mode==='write'&&task.parts)return {mode,format:'write',prompt:task.answer.replace(task.parts[1],'____')+' (أحيانًا)',answer:task.parts[1]}
  if(mode==='write'&&['g5-38','g5-39'].includes(x.id))return {...task,mode,format:'write',prompt:task.prompt+' (نوع الفعل بالإنجليزية)'}
  if(mode==='write'){
@@ -592,7 +596,7 @@ function hintEnd(){
  let p=B.progress,x=F.items[currentEnd()],msg=x.hint||x.explanation;
  if(d.unit>=2&&cur.mode==='order'){
   let j=0;while(j<p.built.length&&cur.parts[j]===opt[p.built[j]])j++;
-  msg=j===cur.parts.length?'راجع الترتيب ثم اضغط تحقّق.':j?'بعد '+en(cur.parts[j-1])+' ابحث عن كلمة تبدأ بـ '+en(cur.parts[j][0])+' · '+x.hint:cur.parts[0]==='If'?'ابدأ بالشرط مستخدمًا If، ثم رتّب النتيجة بعد الفاصلة.':/^(Will|Can|Is|Do|Does|What|Where|Did|How)$/.test(cur.parts[0])?'ابدأ السؤال بـ '+en(cur.parts[0]):'ابدأ بالفاعل '+en(cur.parts[0])
+  msg=j===cur.parts.length?'راجع الترتيب ثم اضغط تحقّق.':j?'بعد '+en(cur.parts[j-1])+' ابحث عن كلمة تبدأ بـ '+en(cur.parts[j][0])+' · '+x.hint:cur.parts[0]==='If'?'ابدأ بالشرط مستخدمًا If، ثم رتّب النتيجة بعد الفاصلة.':/^(Will|Can|Is|Do|Does|What|Where|Did|How|Should)$/.test(cur.parts[0])?'ابدأ السؤال بـ '+en(cur.parts[0]):'ابدأ بالفاعل '+en(cur.parts[0])
  }else if(cur.mode==='order'){
   let j=0;while(j<p.built.length&&cur.parts[j]===opt[p.built[j]])j++;
   let first=cur.parts[0];
@@ -654,9 +658,9 @@ function afterEnd(later){
 }
 function focusEnd(){
  if(d.unit>=2){
- let [common,rare,label]=(d.unit===3?[['📕','📗','الكتاب الأخضر'],['🚌','🚕','سيارة الأجرة'],['🎻','🥁','الطبل']]:[['🐠','🐡','السمكة المنتفخة'],['🌴','🌵','الصبّار'],['🌙','⭐','النجمة']])[B.found||0];
+ let [common,rare,label]=(d.unit===4?[['🎲','📷','الكاميرا'],['🍎','🍪','بسكويتة'],['🪐','🚀','الصاروخ']]:d.unit===3?[['📕','📗','الكتاب الأخضر'],['🚌','🚕','سيارة الأجرة'],['🎻','🥁','الطبل']]:[['🐠','🐡','السمكة المنتفخة'],['🌴','🌵','الصبّار'],['🌙','⭐','النجمة']])[B.found||0];
  let tiles=Array(12).fill(common);tiles[Math.floor(Math.random()*12)]=rare;
- return paint('<span class="pearl">'+(d.unit===3?'خليج اللؤلؤ':'بحر الغروب')+' · '+num((B.found||0)+1)+' / ٣</span><h2>أين '+label+' '+rare+'؟</h2><p>🦜 اعثر على الرمز المختلف في كل لوحة.</p><div class="cards">'+tiles.map(z=>btn(z,z===rare?'foundEnd()':'this.disabled=true','open')).join('')+'</div>'+btn('تخطّ الاستراحة','afterEnd(false)','light'))
+ return paint('<span class="pearl">'+(d.unit===4?'شاطئ النجوم':d.unit===3?'خليج اللؤلؤ':'بحر الغروب')+' · '+num((B.found||0)+1)+' / ٣</span><h2>أين '+label+' '+rare+'؟</h2><p>🦜 اعثر على الرمز المختلف في كل لوحة.</p><div class="cards">'+tiles.map(z=>btn(z,z===rare?'foundEnd()':'this.disabled=true','open')).join('')+'</div>'+btn('تخطّ الاستراحة','afterEnd(false)','light'))
  }
  let a=shuffle(['🐚','🐚','🐚','🐚','🐚','🐚','🐚','🐚','🐚','🐚','🐚','🐚']);a[Math.floor(Math.random()*12)]='🐌'
  paint('<h2>اعثر على الحلزون 🐌</h2><p>ثلاث محاولات ممتعة بلا مؤقّت</p><div class="cards">'+a.map(z=>btn(z,z==='🐌'?'foundEnd()':'this.disabled=true','open')).join('')+'</div><p>'+num(B.found||0)+' من ٣</p>'+btn('تخطّ الاستراحة','afterEnd(false)','light'))
@@ -684,7 +688,7 @@ function summaryEnd(){
  }
  let errors=Object.keys(B.errors).sort((a,b)=>Number(B.errors[a].resolved)-Number(B.errors[b].resolved)||B.errors[b].count-B.errors[a].count);
  let left=errors.filter(i=>!B.errors[i].resolved);
- let h='<div class="map">🏆</div><h2>كنز '+unitNames[d.unit]+'</h2><p>🦜 '+(left.length?'أنهيت الجولتين! اختر تدريبًا قصيرًا على ما التبس عليك.':errors.length?'صحّحت أخطاءك، أحسنت المثابرة!':'رحلة بلا أخطاء! جرّب أن تصف '+(d.unit===3?['ما فعلته أمس','مهنتك في المستقبل','هواياتك']:d.unit>=2?['أعمال المنزل','بيت أحلامك','فطورك']:['عائلتك','نشاطك المفضّل','حيوانًا'])[d.grade-4]+' بجملتين.')+'</p><small>نتائج الجزيرة الختامية · إجابات مستقلة من أول محاولة، دون نقاط المكافآت</small>'+rows+'<small>الإتقان يحتاج إلى ثلاثة نجاحات مختلفة، آخرها كتابة مستقلة.</small>';
+ let h='<div class="map">🏆</div><h2>كنز '+unitNames[d.unit]+'</h2><p>🦜 '+(left.length?'أنهيت الجولتين! اختر تدريبًا قصيرًا على ما التبس عليك.':errors.length?'صحّحت أخطاءك، أحسنت المثابرة!':'رحلة بلا أخطاء! جرّب أن تصف '+(d.unit===4?['ما فعلته بعد المدرسة أمس','طريقة تحضير وجبتك المفضّلة','مهنة تحبّها في حيّك']:d.unit===3?['ما فعلته أمس','مهنتك في المستقبل','هواياتك']:d.unit>=2?['أعمال المنزل','بيت أحلامك','فطورك']:['عائلتك','نشاطك المفضّل','حيوانًا'])[d.grade-4]+' بجملتين.')+'</p><small>نتائج الجزيرة الختامية · إجابات مستقلة من أول محاولة، دون نقاط المكافآت</small>'+rows+'<small>الإتقان يحتاج إلى ثلاثة نجاحات مختلفة، آخرها كتابة مستقلة.</small>';
  if(left.length)h+=btn('درّبني على أخطائي · '+num(Math.min(3,left.length)),'practiceEnd(true)');
  else if(missing)h+=btn('تحدّي الإتقان الاختياري · '+num(Math.min(missing,3)),'practiceEnd(false)');
  if(errors.length)h+='<h3>تعلّمت من محاولاتي</h3>';
