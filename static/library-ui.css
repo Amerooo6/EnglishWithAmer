@@ -151,3 +151,15 @@
 @supports (height: 100dvh) { .support-dock { --support-viewport: 100dvh; } }
 @media(max-width:37.5rem){.support-dock{--support-start:calc(env(safe-area-inset-top, 0px) + 8px)}}
 .support-dock.opens-up .support-choices { top: auto; bottom: calc(100% + .35rem); }
+
+.course h2{font-size:1.2rem;margin:0 0 .65rem}
+.course-unit{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-block:.75rem}
+.course-unit summary{padding:1rem;font-weight:800;cursor:pointer}
+.course-links,.course-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.6rem}
+.course-links{padding:0 .8rem .8rem}
+.course-links a,.course-actions a{display:flex;align-items:center;gap:.65rem;padding:.7rem;border-radius:12px;background:var(--well);color:var(--ink);text-decoration:none;font-weight:700}
+.course-links span{flex:none;min-width:4.6rem;color:var(--mute);font-size:.9rem}
+.course-actions a{justify-content:center;background:#383780;color:white}
+.course-actions a:first-child{background:#126359}
+.course a:hover{text-decoration:underline}
+.course-actions{margin-block:1rem}

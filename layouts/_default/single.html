@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{ $info := partial "lesson-info.html" . }}
 {{ $kind := .Params.kind }}
 {{ $grade := index (dict "4" "الرابع" "5" "الخامس" "6" "السادس") (string .Params.grade) }}
 {{ $essay := eq $kind "مقال تربوي" }}
@@ -15,7 +16,8 @@
   <div class="resource-intro">
     <div class="intro-copy">
       <p class="resource-meta">{{ if $essay }}خواطر تربوية{{ else }}{{ $kind }}{{ with .Params.book }}<span aria-hidden="true"> · </span><bdi lang="en">{{ . }}</bdi>{{ end }}{{ end }}</p>
-      <h1>{{ if and $clip .Params.pages }}{{ if findRE "[–—-]" .Params.pages }}الصفحتان{{ else }}صفحة{{ end }} <bdi>{{ .Params.pages }}</bdi>{{ else }}<bdi>{{ .Title }}</bdi>{{ end }}</h1>
+      {{ with $info.unit }}<p class="resource-meta" lang="en">{{ . }}</p>{{ end }}
+      <h1>{{ with $info.topic }}{{ . }} · {{ end }}{{ if and $clip .Params.pages }}{{ if findRE "[–—-]" .Params.pages }}الصفحتان{{ else }}صفحة{{ end }} <bdi>{{ .Params.pages }}</bdi>{{ else }}<bdi>{{ .Title }}</bdi>{{ end }}</h1>
       {{ if and .Description (not $clip) }}<p class="resource-description">{{ .Description }}</p>{{ end }}
     </div>
     {{ if not $essay }}<span class="resource-symbol" aria-hidden="true">{{ $icon }}</span>{{ end }}
@@ -42,6 +44,10 @@
   <video controls playsinline preload="none" src="{{ .RelPermalink }}"></video>
   {{ end }}
   {{ with .Params.external_url }}<p><a href="{{ . }}">فتح المورد</a></p>{{ end }}
+  {{ with $info }}
+    <p>{{ .description }}</p>
+    <p><a href="{{ .course.RelPermalink }}">دروس ومراجعة إنجليزي {{ .course.Params.short }} · <bdi lang="en">{{ $.Params.book }}</bdi></a></p>
+  {{ end }}
   {{ if and $clip $grade .Params.pages }}
     {{ $pages := findRE "[0-9]+" .Params.pages }}
     {{ with $pages }}

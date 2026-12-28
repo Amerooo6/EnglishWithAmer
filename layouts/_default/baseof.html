@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>{{ .Title }} | {{ site.Title }}</title>
-  {{ $description := .Description }}{{ if not $description }}{{ $description = .Summary | plainify | truncate 160 | default site.Params.description }}{{ end }}
+  {{ $info := partial "lesson-info.html" . }}
+  <title>{{ $info.title | default .Title }} | {{ site.Title }}</title>
+  {{ $description := $info.description | default .Description }}{{ if not $description }}{{ $description = .Summary | plainify | truncate 160 | default site.Params.description }}{{ end }}
   <meta name="description" content="{{ $description }}">
   <link rel="canonical" href="{{ .Permalink }}">
-  <meta property="og:title" content="{{ .Title }} | {{ site.Title }}">
+  <meta property="og:title" content="{{ $info.title | default .Title }} | {{ site.Title }}">
   <meta property="og:description" content="{{ $description }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:site_name" content="{{ site.Title }}">

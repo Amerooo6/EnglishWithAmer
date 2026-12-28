@@ -1,0 +1,22 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+{{ range .Data.Pages }}
+  {{ if not .Sitemap.Disable }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{ $info := partial "lesson-info.html" . }}
+    {{ if $info }}
+      {{ range first 1 (findRESubmatch `<iframe[^>]+src="(https://www\.youtube-nocookie\.com/embed/([a-zA-Z0-9_-]{11})[^"]*)"` .Content) }}
+        <video:video>
+          <video:thumbnail_loc>https://i.ytimg.com/vi/{{ index . 2 }}/hqdefault.jpg</video:thumbnail_loc>
+          <video:title>{{ $info.title }}</video:title>
+          <video:description>{{ $info.description }}</video:description>
+          <video:player_loc>{{ index . 1 | htmlUnescape }}</video:player_loc>
+        </video:video>
+      {{ end }}
+    {{ end }}
+  </url>
+  {{ end }}
+{{ end }}
+<url><loc>{{ "camp/" | absURL }}</loc></url>
+</urlset>

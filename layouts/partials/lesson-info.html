@@ -1,0 +1,18 @@
+{{- $info := dict -}}
+{{- if and (eq .Params.kind "مقطع تعليمي") .Params.pages (in (slice "4" "5" "6") (string .Params.grade)) -}}
+  {{- $n := sub (int .Params.grade) 3 -}}
+  {{- $course := site.GetPage (printf "/top-goal-%d" $n) -}}
+  {{- $pg := int (index (findRE "[0-9]+" .Params.pages) 0) -}}
+  {{- $topic := index hugo.Data.lesson_topics .File.ContentBaseName | default "شرح الدرس" -}}
+  {{- $unit := "" -}}
+  {{- if and (ge $pg 10) (le $pg 57) -}}
+    {{- $unit = index $course.Params.units (div (sub $pg 10) 12) -}}
+  {{- end -}}
+  {{- $title := printf "%s ص %s | إنجليزي %s Top Goal %d" $topic .Params.pages $course.Params.short $n -}}
+  {{- $desc := printf "شرح %s من كتاب Top Goal %d للصف ال%s الابتدائي، ص %s." $topic $n $course.Params.short .Params.pages -}}
+  {{- if and (gt (strings.Count " " .Description) 7) (ne .Description $topic) -}}
+    {{- $desc = .Description -}}
+  {{- end -}}
+  {{- $info = dict "topic" $topic "unit" $unit "title" $title "course" $course "description" $desc -}}
+{{- end -}}
+{{- return $info -}}

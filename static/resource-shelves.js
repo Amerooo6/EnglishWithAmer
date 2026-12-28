@@ -69,6 +69,11 @@
     url:new URL('challenge.html?unit=g'+(i+4)+'-u4&v=11',document.currentScript.src).href
   })));
   const scoped = [...games,...libraryResources].filter(inScope);
+  const guides = [1,2,3].map(grade => ({
+    grade, kind:'lesson', title:'دروس الإنجليزي ومراجعة Top Goal '+grade,
+    description:'شرح الوحدات الأربع حسب الصفحة ومراجعة الفصل الأول وقائمة الفيديوهات.',
+    url:new URL('top-goal-'+grade+'/',document.currentScript.src).href
+  })).filter(inScope);
   function displayTitle(resource) {
     if (resource.kind === 'clip') return '<bdi lang="en">Top Goal '+resource.grade+'</bdi> · '+esc(resource.title);
     return '<bdi>'+esc(resource.title)+'</bdi>';
@@ -167,10 +172,11 @@
     const viewName = kinds[kind]?.label || (gradeView || scope==='all' ? 'كل الموارد' : scopeName);
     title.textContent = (query ? 'نتائج البحث' : viewName)+(gradeView?' · '+scopeName:'');
     const words = normalize(query).split(/\s+/).filter(Boolean);
-    const rows = scoped.filter(row => {
+    const rows = (query && !kind ? [...guides,...scoped] : scoped).filter(row => {
       if (kind && kind!=='all' && kind!==row.kind) return false;
-      const names = row.grade ? 'Top Goal '+row.grade+' الصف '+gradeNames[row.grade] : '';
-      const searchable = normalize([row.title,row.description,kinds[row.kind].label,names].join(' '));
+      const names = row.grade ? 'Top Goal '+row.grade+' TG'+row.grade+' توب قول '+row.grade+' توب جول '+row.grade+' الصف '+gradeNames[row.grade]+' الابتدائي انجليزي اللغة الإنجليزية' : '';
+      const intent = row.kind==='clip' ? 'شرح دروس الانجليزي فيديو' : row.kind==='quiz' ? 'مراجعة مراجعات اختبار' : '';
+      const searchable = normalize([row.title,row.description,row.topic,row.subject,kinds[row.kind].label,names,intent].join(' '));
       return words.every(word=>searchable.includes(word));
     });
     // In the video collection, use the same order as the books.

@@ -11,15 +11,16 @@
   {{- end -}}
   {{- $title := .Title -}}
   {{- if and (eq $type "clip") .Params.pages -}}{{- $title = printf "صفحة %v" .Params.pages -}}{{- end -}}
+  {{- $info := partial "lesson-info.html" . -}}
   {{- $description := .Description -}}
   {{- if and (eq $type "essay") (not $description) -}}{{- $description = .Plain | truncate 95 -}}{{- end -}}
-  {{- $rows = $rows | append (dict "kind" $type "grade" $grade "unit" .Params.unit "title" $title "description" $description "url" .RelPermalink) -}}
+  {{- $rows = $rows | append (dict "kind" $type "grade" $grade "unit" .Params.unit "title" $title "topic" $info.topic "subject" $info.unit "description" $description "url" .RelPermalink) -}}
 {{- end -}}
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>مكتبة عامر الهلالي التعليمية | EnglishWithAmer | شرح Top Goal للابتدائي</title>
+<title>دروس الإنجليزي ومراجعة Top Goal لرابع وخامس وسادس ابتدائي | مكتبة عامر الهلالي التعليمية</title>
 <meta name="description" content="{{ site.Params.description }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta property="og:title" content="مكتبة عامر الهلالي التعليمية | EnglishWithAmer">
@@ -31,7 +32,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="مكتبة عامر الهلالي التعليمية - EnglishWithAmer">
-<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "alternateName" "EnglishWithAmer" "url" .Permalink | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "alternateName" "EnglishWithAmer" "url" .Permalink "publisher" (dict "@type" "Person" "name" "عامر الهلالي" "sameAs" (slice "https://www.youtube.com/@EnglishWithAmer_0")) | jsonify | safeJS }}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet"></noscript>
@@ -221,6 +222,15 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
   <div class="chips" id="chips" role="group" aria-label="تصفية الموارد"></div>
   <div id="grid" class="shelves"></div>
   <nav id="catalog-nav" class="catalog-nav" aria-label="تصفّح بقية الموارد"></nav>
+</section>
+<section aria-labelledby="course-index">
+<h2 id="course-index">دروس الإنجليزي ومراجعة الفصل الأول</h2>
+<nav class="tiles" aria-label="الدروس حسب الوحدة">
+{{ range seq 3 }}{{ with site.GetPage (printf "/top-goal-%d" .) }}
+<a class="tile" href="{{ .RelPermalink }}"><strong>إنجليزي {{ .Params.short }} ابتدائي · <bdi lang="en">Top Goal {{ .Params.level }}</bdi></strong></a>
+{{ end }}{{ end }}
+</nav>
+<p><a href="https://www.youtube.com/@EnglishWithAmer_0">شاهد دروس <bdi lang="en">EnglishWithAmer</bdi> على يوتيوب ←</a></p>
 </section>
 <details class="book-sources"><summary><span>📚 كتب الطالب · <bdi lang="en">Top Goal</bdi></span><span class="book-more">المزيد</span></summary><nav class="tiles" aria-label="مصادر المقررات"><a class="tile" id="book-4" href="{{ "books/" | relURL }}?level=1" target="_blank" rel="noopener"><span>الصف الرابع · <bdi lang="en">Top Goal 1</bdi></span></a><a class="tile" id="book-5" href="{{ "books/" | relURL }}?level=2" target="_blank" rel="noopener"><span>الصف الخامس · <bdi lang="en">Top Goal 2</bdi></span></a><a class="tile" id="book-6" href="{{ "books/" | relURL }}?level=3" target="_blank" rel="noopener"><span>الصف السادس · <bdi lang="en">Top Goal 3</bdi></span></a></nav></details>
 <div id="home-extras">
