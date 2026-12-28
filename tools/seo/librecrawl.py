@@ -1,5 +1,5 @@
 """Send the public URL list only to a fresh local LibreCrawl instance."""
-import json, re, sys
+import json, os, re, sys, time
 from pathlib import Path
 import requests
 
@@ -19,14 +19,27 @@ def run(url_file):
         if result.status_code!=200 or not result.json().get('success'):
             raise RuntimeError('LibreCrawl did not accept '+endpoint)
     print('Accepted by local LibreCrawl:',len(urls),'pages')
-    print('Status at',base+'/api/crawl_status?stats_only=1')
-    import time
-    for _ in range(120):
+    for attempt in range(120):
         time.sleep(5)
         status=session.get(base+'/api/crawl_status?stats_only=1',timeout=10,allow_redirects=False).json()
-        if status.get('status') in ('completed','finished','stopped','error'):
-            print('LibreCrawl',status['status'],status.get('stats',{}))
-            if status['status'] in ('error','stopped'): raise RuntimeError('Incomplete crawl')
+        state=status.get('status')
+        count=status.get('stats',{}).get('crawled',0)
+        if attempt%6==0: print('LibreCrawl:',state,count,'of',len(urls),flush=True)
+        if state in ('error','stopped','demo_stopped') or (state=='idle' and attempt>3):
+            raise RuntimeError('Incomplete crawl: '+str(state))
+        if state in ('completed','finished'):
+            snapshot=session.get(base+'/api/crawl_status',timeout=30,allow_redirects=False).json()
+            rows=snapshot.get('urls',[])
+            codes={row.get('url'):row.get('status_code') for row in rows}
+            failed=[url for url in urls if str(codes.get(url))!='200']
+            report=f"LibreCrawl returned HTTP 200 for {len(urls)-len(failed)}/{len(urls)} public pages."
+            print(report)
+            if os.environ.get('GITHUB_STEP_SUMMARY'):
+                with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+                    print('\n'+report,file=out)
+            if failed:
+                print('Review:',[(u,codes.get(u)) for u in failed[:12]])
+                raise RuntimeError('Missing or non-200 pages')
             return
     raise TimeoutError('No completion signal after ten minutes')
 
