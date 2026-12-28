@@ -153,12 +153,52 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 </style>
 <link rel="icon" type="image/webp" href="{{ "amer-book-mark.webp" | relURL }}">
 <link rel="stylesheet" href="{{ "library-ui.css" | relURL }}?v={{ substr (sha256 (readFile "static/library-ui.css")) 0 12 }}">
+<style>
+#exam-plan{background:linear-gradient(115deg,#ffedac,#fffae7);border:2px solid #efbd47;border-radius:22px;color:#153d3a;margin:16px 0;padding:clamp(16px,3vw,28px);box-shadow:0 5px 0 #eab74638}
+#exam-plan h2{font-size:clamp(21px,4vw,30px);margin:0;color:#104c46;line-height:1.5}
+#exam-plan ol{margin:12px 0 16px;padding:0;display:flex;gap:12px;list-style:none;flex-wrap:wrap}
+#exam-plan li{flex:1 1 190px;line-height:1.7;font-size:16px}
+#exam-plan b{display:inline-grid;place-items:center;background:#ffda65;border-radius:50%;width:28px;height:28px;margin-inline-end:6px}
+#exam-plan nav{display:flex;flex-wrap:wrap;gap:10px}
+#exam-plan a{background:#07594c;color:white;border:2px solid #07594c;border-radius:14px;font-weight:800;text-align:center;padding:10px 20px;text-decoration:none;flex:1 1 150px}
+#exam-plan a+a{background:white;color:#07594c}
+#exam-plan a:hover,#exam-plan a:focus-visible{outline:3px solid #be6010;outline-offset:3px}
+@media(max-width:600px){#exam-plan li{flex-basis:100%}#exam-plan ol{gap:6px}}
+</style>
 </head>
 <body>
 <div class="wrap">
 {{ partial "library-header.html" . }}
 
 <div id="home-intro">
+<section id="exam-plan" hidden aria-labelledby="exam-heading">
+<h2 id="exam-heading"><span aria-hidden="true">🎯</span> كيف أذاكر لاختبار الإنجليزي؟</h2>
+<ol>
+<li><b aria-hidden="true">١</b>اختر وحدة وراجع كلماتها وقواعدها.</li>
+<li><b aria-hidden="true">٢</b>أغلق الكتاب وحلّ اختبار الوحدة بنفسك.</li>
+<li><b aria-hidden="true">٣</b>راجع كل خطأ، ثم جرّب السؤال مرة أخرى من ذاكرتك.</li>
+</ol>
+<nav aria-label="الاستعداد للاختبار">
+<a href="?kind=rev#catalog">أراجع الوحدات</a>
+<a href="?kind=quiz#catalog">أختبر نفسي</a>
+</nav>
+</section>
+<script>
+(function(){
+  const poster=document.getElementById('exam-plan');
+  const end=Date.parse('2027-01-07T00:00:00+03:00');
+  let timer;
+  function updatePoster(){
+    clearTimeout(timer);
+    const left=end-Date.now();
+    poster.hidden=left<=0;
+    if(left>0) timer=setTimeout(updatePoster,Math.min(left,86400000));
+  }
+  updatePoster();
+  window.addEventListener('pageshow',updatePoster);
+  document.addEventListener('visibilitychange',updatePoster);
+})();
+</script>
 <section class="hero">
 <span class="fl" style="top:8px;inset-inline-start:30%" aria-hidden="true">ABC</span><span class="fl" style="bottom:6px;inset-inline-start:8%;animation-delay:1s" aria-hidden="true">Hello!</span><span class="fl" style="top:50%;inset-inline-start:2%;animation-delay:2s" aria-hidden="true">123</span>
 <div class="txt"><h1>مرحبًا يا بطل! 👋<br>هيّا نتعلّم الإنجليزية</h1><p>شروحات قصيرة وتحدّيات ممتعة. افتح الدروس واجمع النجوم ⭐ لتصبح نجم الإنجليزية!</p><a class="btn" href="#grades">اختر صفّك ←</a></div>
