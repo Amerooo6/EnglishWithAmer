@@ -1,0 +1,13 @@
+{{- $lessons := slice -}}
+{{- range where site.RegularPages "Section" "resources" -}}
+  {{- if and (eq .Params.kind "مقطع تعليمي") (eq (string .Params.grade) (string $)) .Params.pages -}}
+    {{- $pages := findRE "[0-9]+" .Params.pages -}}
+    {{- if $pages -}}
+      {{- $start := int (index $pages 0) -}}
+      {{- if and (ge $start 10) (le $start 57) -}}
+        {{- $lessons = $lessons | append (dict "start" $start "end" (int (index (last 1 $pages) 0)) "lesson" .) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $lessons "start") -}}

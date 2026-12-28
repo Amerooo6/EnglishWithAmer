@@ -1,0 +1,716 @@
+{
+  "4": {
+    "reading": [
+      {
+        "topic": "صورة في الحديقة",
+        "tip": "تتبّع الألوان في وصف الصورة واربط كل لون بالشخص الذي يرتديه.",
+        "examples": [
+          {
+            "en": "My cousins are in the park.",
+            "ar": "أبناء عمّي في الحديقة.",
+            "focus": "cousins"
+          },
+          {
+            "en": "Badr is wearing a green cap.",
+            "ar": "يرتدي بدر قبّعة خضراء.",
+            "focus": "green cap"
+          },
+          {
+            "en": "Sami is wearing a blue cap and holding a little red kite.",
+            "ar": "يرتدي سامي قبّعة زرقاء ويحمل طائرة ورقية حمراء صغيرة.",
+            "focus": "blue cap"
+          }
+        ],
+        "page": 18,
+        "question": "The boy with the kite is ___.",
+        "choices": [
+          "Badr",
+          "Sami"
+        ],
+        "answer": 1,
+        "why": "اجتمعت القبعة الزرقاء والطائرة الورقية في وصف سامي، أمّا بدر فقبّعته خضراء."
+      },
+      {
+        "topic": "من يرتّب المائدة اليوم؟",
+        "tip": "انتبه إلى كلمة today، فقد يختلف ما يحدث اليوم عمّا يحدث عادةً.",
+        "examples": [
+          {
+            "en": "I usually set the table.",
+            "ar": "أرتّب المائدة عادةً.",
+            "focus": "usually"
+          },
+          {
+            "en": "Today I am washing the dishes.",
+            "ar": "أغسل الصحون اليوم.",
+            "focus": "Today"
+          },
+          {
+            "en": "My brother is putting the plates on the table.",
+            "ar": "يضع أخي الأطباق على المائدة.",
+            "focus": "My brother"
+          }
+        ],
+        "page": 30,
+        "question": "Today, the person telling the story is ___.",
+        "choices": [
+          "washing the dishes",
+          "setting the table"
+        ],
+        "answer": 0,
+        "why": "يخبرنا الراوي بما يفعله اليوم في الجملة الثانية، أما الجملة الأولى فتصف عادته."
+      },
+      {
+        "topic": "المسرحية والقبّعة الطائرة",
+        "tip": "ابحث عن الحدث الذي وقع قبل ضحك الجمهور مباشرةً.",
+        "examples": [
+          {
+            "en": "I played a king in our school play.",
+            "ar": "مثّلت دور ملك في مسرحية مدرستنا.",
+            "focus": "a king"
+          },
+          {
+            "en": "My big hat fell on my nose.",
+            "ar": "سقطت قبّعتي الكبيرة على أنفي.",
+            "focus": "my nose"
+          },
+          {
+            "en": "The children laughed, and I laughed too.",
+            "ar": "ضحك الأطفال وضحكت معهم.",
+            "focus": "laughed"
+          }
+        ],
+        "page": 42,
+        "question": "In the play, the king’s hat fell on his ___.",
+        "choices": [
+          "foot",
+          "nose"
+        ],
+        "answer": 1,
+        "why": "يقول الممثّل إن قبّعته سقطت على أنفه، وتشير كلمة my إلى الممثّل نفسه."
+      },
+      {
+        "topic": "لعبة جدّتي القديمة",
+        "tip": "عُد إلى بداية النص لتعرف من كان يلعب هذه اللعبة في الماضي.",
+        "examples": [
+          {
+            "en": "Grandma showed us her favorite game.",
+            "ar": "علّمتنا جدّتي لعبتها المفضّلة.",
+            "focus": "Grandma"
+          },
+          {
+            "en": "She played it with five little stones when she was young.",
+            "ar": "كانت تلعبها بخمسة أحجار صغيرة عندما كانت صغيرة.",
+            "focus": "five little stones"
+          },
+          {
+            "en": "Today we played it with five buttons.",
+            "ar": "لعبناها اليوم بخمسة أزرار.",
+            "focus": "five buttons"
+          }
+        ],
+        "page": 56,
+        "question": "When Grandma was young, she used ___ to play the game.",
+        "choices": [
+          "stones",
+          "buttons"
+        ],
+        "answer": 0,
+        "why": "الأحجار هي أدوات اللعبة في طفولة الجدّة، أما الأزرار فاستخدمها الأطفال اليوم."
+      }
+    ],
+    "spelling": [
+      {
+        "topic": "تهجئة أسماء أفراد الأسرة",
+        "tip": "قل الكلمة ثم غطِّها واكتبها من الذاكرة، وراجع الحرفين المتجاورين ou في كلمة cousin.",
+        "examples": [
+          {
+            "en": "My parents are in the garden.",
+            "ar": "والداي في الحديقة.",
+            "focus": "parents"
+          },
+          {
+            "en": "My cousin lives near our school.",
+            "ar": "يسكن ابن عمّي بالقرب من مدرستنا.",
+            "focus": "cousin"
+          },
+          {
+            "en": "My uncle has a white car.",
+            "ar": "لدى عمّي سيّارة بيضاء.",
+            "focus": "uncle"
+          }
+        ],
+        "page": 10,
+        "question": "My aunt’s son is my ___.",
+        "choices": [
+          "cousin",
+          "cosin"
+        ],
+        "answer": 0,
+        "why": "تأتي الحروف بالترتيب c ثم ou ثم sin، فلا تُسقط حرف u من كلمة cousin."
+      },
+      {
+        "topic": "تهجئة عبارات الأعمال المنزلية",
+        "tip": "قسّم كل عبارة إلى كلمات، وراجع عدد حروف e في الفعل sweep.",
+        "examples": [
+          {
+            "en": "I sweep the floor after lunch.",
+            "ar": "أكنس الأرض بعد الغداء.",
+            "focus": "sweep the floor"
+          },
+          {
+            "en": "We wash the dishes together.",
+            "ar": "نغسل الأطباق معًا.",
+            "focus": "wash the dishes"
+          },
+          {
+            "en": "I make the bed every morning.",
+            "ar": "أرتّب السرير كل صباح.",
+            "focus": "make the bed"
+          }
+        ],
+        "page": 28,
+        "question": "I use a broom to ___ the floor.",
+        "choices": [
+          "swep",
+          "sweep"
+        ],
+        "answer": 1,
+        "why": "تُكتب كلمة sweep بحرفي e متجاورين بين w وp."
+      },
+      {
+        "topic": "الحروف التي نكتبها في أفعال القصص",
+        "tip": "عند مراجعة الفعل climb انظر إلى آخر حرف، فنكتبه ولا نسمعه في النطق.",
+        "examples": [
+          {
+            "en": "We climb the hill together.",
+            "ar": "نتسلّق التل معًا.",
+            "focus": "climb"
+          },
+          {
+            "en": "I carry a small bag.",
+            "ar": "أحمل حقيبة صغيرة.",
+            "focus": "carry"
+          },
+          {
+            "en": "The fans shout my name.",
+            "ar": "يهتف المشجّعون باسمي.",
+            "focus": "shout"
+          }
+        ],
+        "page": 34,
+        "question": "The cats can ___ that tree.",
+        "choices": [
+          "clim",
+          "climb"
+        ],
+        "answer": 1,
+        "why": "تُكتب كلمة climb بحرف b صامت بعد m في آخر الكلمة."
+      },
+      {
+        "topic": "النهايات المتشابهة في ظروف الطريقة",
+        "tip": "افصل النهاية ly عن بقية الكلمة، ثم أعد تركيبها بعد قراءة كل حرف.",
+        "examples": [
+          {
+            "en": "The rabbit moves quickly.",
+            "ar": "يتحرّك الأرنب بسرعة.",
+            "focus": "quickly"
+          },
+          {
+            "en": "We talk quietly in the hall.",
+            "ar": "نتحدّث بهدوء في القاعة.",
+            "focus": "quietly"
+          },
+          {
+            "en": "The turtle walks slowly.",
+            "ar": "تمشي السلحفاة ببطء.",
+            "focus": "slowly"
+          }
+        ],
+        "page": 52,
+        "question": "Please close the door ___.",
+        "choices": [
+          "quietly",
+          "quietley"
+        ],
+        "answer": 0,
+        "why": "نضيف ly مباشرةً إلى quiet، فتُكتب quietly دون حرف e بين l وy."
+      }
+    ]
+  },
+  "5": {
+    "reading": [
+      {
+        "topic": "هدية من ورقة واحدة",
+        "tip": "اقرأ حتى نهاية الفقرة لتكتشف ما صنعه الراوي بالورقة.",
+        "examples": [
+          {
+            "en": "My little sister wanted a pet rabbit.",
+            "ar": "أرادت أختي الصغيرة أرنبًا أليفًا.",
+            "focus": "a pet rabbit"
+          },
+          {
+            "en": "I folded a square of white paper and drew two eyes on it.",
+            "ar": "طويت ورقة بيضاء مربّعة ورسمت عليها عينين.",
+            "focus": "folded"
+          },
+          {
+            "en": "She put her new paper rabbit on the shelf beside her bed.",
+            "ar": "وضعت أرنبها الورقي الجديد على الرف بجانب سريرها.",
+            "focus": "paper rabbit"
+          }
+        ],
+        "page": 18,
+        "question": "The sister’s new rabbit was made of ___.",
+        "choices": [
+          "paper",
+          "wood"
+        ],
+        "answer": 0,
+        "why": "طوى الراوي ورقة بيضاء، ثم سمّت الجملة الأخيرة الهدية أرنبًا ورقيًا."
+      },
+      {
+        "topic": "ركن صغير للقراءة",
+        "tip": "حدّد المشكلة أولًا، ثم ابحث عن التغيير الذي ساعد على حلّها.",
+        "examples": [
+          {
+            "en": "Maha loves reading, but her room is too small for a big desk.",
+            "ar": "تحبّ مها القراءة، لكن غرفتها لا تتّسع لمكتب كبير.",
+            "focus": "too small"
+          },
+          {
+            "en": "She put two cushions under the window.",
+            "ar": "وضعت وسادتين تحت النافذة.",
+            "focus": "two cushions"
+          },
+          {
+            "en": "Now she sits there with a book every afternoon.",
+            "ar": "تجلس هناك الآن مع كتاب كل يوم بعد الظهر.",
+            "focus": "there"
+          }
+        ],
+        "page": 30,
+        "question": "Maha now reads ___.",
+        "choices": [
+          "at a big desk",
+          "under the window"
+        ],
+        "answer": 1,
+        "why": "كلمة there تعود إلى مكان الوسادتين المذكور في الجملة السابقة، وهو تحت النافذة."
+      },
+      {
+        "topic": "مهنة في مزرعة المستقبل",
+        "tip": "تتبّع ما يفعله الروبوت وما يفعله الإنسان، فلكلّ منهما مهمّة مختلفة.",
+        "examples": [
+          {
+            "en": "In 2040, a small robot will check the trees on Omar’s farm.",
+            "ar": "في عام ٢٠٤٠ سيفحص روبوت صغير الأشجار في مزرعة عمر.",
+            "focus": "check the trees"
+          },
+          {
+            "en": "It will send pictures of the leaves to Omar.",
+            "ar": "سيرسل صور الأوراق إلى عمر.",
+            "focus": "pictures of the leaves"
+          },
+          {
+            "en": "Omar will study the pictures and decide which trees need water.",
+            "ar": "سيدرس عمر الصور ويحدّد الأشجار التي تحتاج إلى الماء.",
+            "focus": "decide"
+          }
+        ],
+        "page": 42,
+        "question": "On this farm, ___ will decide which trees need water.",
+        "choices": [
+          "the robot",
+          "Omar"
+        ],
+        "answer": 1,
+        "why": "يفحص الروبوت الأشجار ويرسل الصور، ثم يتّخذ عمر القرار بعد دراسة الصور."
+      },
+      {
+        "topic": "ماذا أخذت ليان إلى الملعب؟",
+        "tip": "لاحظ الكلمات الدالّة على الوقت لتفصل بين ما حدث قبل المباراة وما حدث بعدها.",
+        "examples": [
+          {
+            "en": "Before the match, Layan filled her bottle with water.",
+            "ar": "قبل المباراة ملأت ليان قارورتها بالماء.",
+            "focus": "Before the match"
+          },
+          {
+            "en": "She put an apple and a sandwich in her bag.",
+            "ar": "وضعت تفاحة وشطيرة في حقيبتها.",
+            "focus": "an apple"
+          },
+          {
+            "en": "After the match, she ate the apple and saved the sandwich for later.",
+            "ar": "بعد المباراة أكلت التفاحة واحتفظت بالشطيرة لوقت لاحق.",
+            "focus": "saved the sandwich"
+          }
+        ],
+        "page": 54,
+        "question": "Layan kept ___ for later.",
+        "choices": [
+          "the sandwich",
+          "the apple"
+        ],
+        "answer": 0,
+        "why": "الفعل saved هنا يعني احتفظت، وقد احتفظت ليان بالشطيرة بعد أن أكلت التفاحة."
+      }
+    ],
+    "spelling": [
+      {
+        "topic": "تهجئة الصفات في وصف الأشخاص والأماكن",
+        "tip": "ابحث عن الكلمة التي تعرفها داخل الصفة، مثل friend داخل friendly.",
+        "examples": [
+          {
+            "en": "Our new neighbor is friendly.",
+            "ar": "جارنا الجديد ودود.",
+            "focus": "friendly"
+          },
+          {
+            "en": "The school bus is noisy today.",
+            "ar": "حافلة المدرسة صاخبة اليوم.",
+            "focus": "noisy"
+          },
+          {
+            "en": "My brother tells funny stories.",
+            "ar": "يروي أخي قصصًا مضحكة.",
+            "focus": "funny"
+          }
+        ],
+        "page": 10,
+        "question": "The guide gave us a ___ smile.",
+        "choices": [
+          "freindly",
+          "friendly"
+        ],
+        "answer": 1,
+        "why": "ابدأ بكلمة friend، وفيها i قبل e، ثم أضف ly لتحصل على friendly."
+      },
+      {
+        "topic": "تهجئة كلمات المنزل والتصميم",
+        "tip": "انطق كل كلمة ثم قارن ما سمعته بما كُتب، وانتبه إلى حرف g الصامت في design.",
+        "examples": [
+          {
+            "en": "I want to design a tree house.",
+            "ar": "أريد تصميم بيت على شجرة.",
+            "focus": "design"
+          },
+          {
+            "en": "There is a lamp by the entrance.",
+            "ar": "يوجد مصباح بجانب المدخل.",
+            "focus": "entrance"
+          },
+          {
+            "en": "The map is on the screen.",
+            "ar": "الخريطة على الشاشة.",
+            "focus": "screen"
+          }
+        ],
+        "page": 22,
+        "question": "Let’s ___ a room for our art club.",
+        "choices": [
+          "design",
+          "desin"
+        ],
+        "answer": 0,
+        "why": "نكتب g قبل n في نهاية design، حتى وإن لم نسمعه عند نطق الكلمة."
+      },
+      {
+        "topic": "تهجئة أسماء أصحاب المهن",
+        "tip": "قسّم اسم المهنة الطويل إلى أجزاء صغيرة، مثل en وgin وeer في كلمة engineer.",
+        "examples": [
+          {
+            "en": "The engineer draws a bridge.",
+            "ar": "يرسم المهندس جسرًا.",
+            "focus": "engineer"
+          },
+          {
+            "en": "An artist paints the hills.",
+            "ar": "يرسم فنّان التلال بالألوان.",
+            "focus": "artist"
+          },
+          {
+            "en": "A driver takes us to school.",
+            "ar": "يوصلنا سائق إلى المدرسة.",
+            "focus": "driver"
+          }
+        ],
+        "page": 34,
+        "question": "An ___ helps us build a new road.",
+        "choices": [
+          "engineer",
+          "enginer"
+        ],
+        "answer": 0,
+        "why": "ينتهي اسم المهنة engineer بالحروف eer، وفيها حرفا e متجاوران."
+      },
+      {
+        "topic": "تهجئة كلمات الطهي",
+        "tip": "انظر إلى آخر حرفين في dough وتذكّر أنهما يُكتبان معًا دون أن ننطقهما.",
+        "examples": [
+          {
+            "en": "I measure the flour first.",
+            "ar": "أقيس كمية الدقيق أولًا.",
+            "focus": "measure"
+          },
+          {
+            "en": "We pour water into the bowl.",
+            "ar": "نسكب الماء في الوعاء.",
+            "focus": "pour"
+          },
+          {
+            "en": "We roll the dough into a ball.",
+            "ar": "نكوّر العجين.",
+            "focus": "dough"
+          }
+        ],
+        "page": 52,
+        "question": "I use the ___ to make bread.",
+        "choices": [
+          "doug",
+          "dough"
+        ],
+        "answer": 1,
+        "why": "تُكتب dough بترتيب d ثم ou ثم gh، فلا تُسقِط حرف h من آخر الكلمة."
+      }
+    ]
+  },
+  "6": {
+    "reading": [
+      {
+        "topic": "ضيف عند البركة",
+        "tip": "اربط كل مكان بالتفاصيل التي تميّزه، ثم حدّد المكان الذي عاد إليه الطائر.",
+        "examples": [
+          {
+            "en": "On Saturday, we watched a white bird beside a pond.",
+            "ar": "يوم السبت راقبنا طائرًا أبيض بجانب بركة.",
+            "focus": "beside a pond"
+          },
+          {
+            "en": "It picked up a small stick and flew to a tall tree on the other side.",
+            "ar": "التقط عودًا صغيرًا وطار إلى شجرة طويلة في الجهة المقابلة.",
+            "focus": "a small stick"
+          },
+          {
+            "en": "When it came back for another stick, we noticed a nest in the tree.",
+            "ar": "وعندما عاد ليأخذ عودًا آخر، لاحظنا عشًّا في الشجرة.",
+            "focus": "a nest"
+          }
+        ],
+        "page": 18,
+        "question": "The bird was probably collecting sticks to ___.",
+        "choices": [
+          "make a nest",
+          "catch a fish"
+        ],
+        "answer": 0,
+        "why": "تكرّر حمل الأعواد إلى الشجرة التي فيها عشّ، وهذه قرينة على أن الطائر يجمعها لبناء العشّ."
+      },
+      {
+        "topic": "طلبان في المطعم",
+        "tip": "قارن بين الطبقين وحدّد ما يختلف فيه الطلبان، فقد يشتركان في مشروب واحد.",
+        "examples": [
+          {
+            "en": "At the restaurant, Amal ordered a cheese sandwich with olives.",
+            "ar": "طلبت أمل في المطعم شطيرة جبن بالزيتون.",
+            "focus": "with olives"
+          },
+          {
+            "en": "Her sister chose a bowl of yogurt with fresh strawberries.",
+            "ar": "اختارت أختها وعاء زبادي بالفراولة الطازجة.",
+            "focus": "fresh strawberries"
+          },
+          {
+            "en": "The waiter brought them two glasses of water, one for each girl.",
+            "ar": "أحضر لهما النادل كأسين من الماء، واحدة لكلّ فتاة.",
+            "focus": "one for each girl"
+          }
+        ],
+        "page": 30,
+        "question": "Both sisters ordered different food, but they both got ___.",
+        "choices": [
+          "olives",
+          "water"
+        ],
+        "answer": 1,
+        "why": "الزيتون في شطيرة أمل وحدها، أما الماء فوصل إلى كلتا الأختين في كأسين منفصلتين."
+      },
+      {
+        "topic": "من جمع الطوابع إلى الشطرنج",
+        "tip": "تتبّع تسلسل الهوايات وابحث عن الشخص الذي غيّر اهتمام صاحب الرسالة.",
+        "examples": [
+          {
+            "en": "Last year, I spent most evenings sorting stamps with my older brother.",
+            "ar": "في العام الماضي كنت أقضي معظم الأمسيات في ترتيب الطوابع مع أخي الأكبر.",
+            "focus": "Last year"
+          },
+          {
+            "en": "Then my cousin taught me to play chess during the summer.",
+            "ar": "ثم علّمني ابن عمّي لعب الشطرنج في الصيف.",
+            "focus": "my cousin"
+          },
+          {
+            "en": "Since September, my brother and I have played a game of chess every Friday.",
+            "ar": "منذ سبتمبر وأنا ألعب مع أخي مباراة شطرنج كل جمعة.",
+            "focus": "Since September"
+          }
+        ],
+        "page": 42,
+        "question": "The writer learned to play chess from ___.",
+        "choices": [
+          "an older brother",
+          "a cousin"
+        ],
+        "answer": 1,
+        "why": "تعلّم الكاتب الشطرنج من ابن عمّه في الصيف، بينما يشاركه أخوه اللعب حاليًا."
+      },
+      {
+        "topic": "رسالة من ورشة الروبوتات",
+        "tip": "ابحث عن المعلومة التي غيّرت طريقة تفكير الطالبة بعد مشاهدة الرسالة.",
+        "examples": [
+          {
+            "en": "Noor wanted to design a robot to carry books at school.",
+            "ar": "أرادت نور تصميم روبوت يحمل الكتب في المدرسة.",
+            "focus": "carry books"
+          },
+          {
+            "en": "In a video message, an engineer asked how the robot would reach the top floor.",
+            "ar": "في رسالة مصوّرة سألها مهندس كيف سيصل الروبوت إلى الطابق العلوي.",
+            "focus": "the top floor"
+          },
+          {
+            "en": "Noor looked at the stairs and drew a new design with legs instead of wheels.",
+            "ar": "نظرت نور إلى الدرج ورسمت تصميمًا جديدًا بأرجل بدلًا من العجلات.",
+            "focus": "instead of wheels"
+          }
+        ],
+        "page": 54,
+        "question": "Noor changed her design because the robot needed to ___.",
+        "choices": [
+          "climb stairs",
+          "carry more books"
+        ],
+        "answer": 0,
+        "why": "سؤال المهندس عن الطابق العلوي دفع نور إلى التفكير في الدرج، فجعلت للروبوت أرجلًا بدلًا من العجلات."
+      }
+    ],
+    "spelling": [
+      {
+        "topic": "تهجئة أسماء الكائنات الحية",
+        "tip": "اقرأ كل جزء من الكلمة المركّبة ثم اجمع الجزأين، مثل butter وfly.",
+        "examples": [
+          {
+            "en": "A butterfly landed on my shoe.",
+            "ar": "حطّت فراشة على حذائي.",
+            "focus": "butterfly"
+          },
+          {
+            "en": "I found a tiny beetle under a leaf.",
+            "ar": "وجدت خنفساء صغيرة تحت ورقة شجر.",
+            "focus": "beetle"
+          },
+          {
+            "en": "The tortoise walked across the path.",
+            "ar": "عبرت السلحفاة البرّية الممر.",
+            "focus": "tortoise"
+          }
+        ],
+        "page": 10,
+        "question": "A colorful ___ flew over the flowers.",
+        "choices": [
+          "buterfly",
+          "butterfly"
+        ],
+        "answer": 1,
+        "why": "تحتفظ butterfly بحرفي t في الجزء الأول butter، ثم تأتي fly دون مسافة."
+      },
+      {
+        "topic": "الحروف الصامتة في أسماء أعضاء الجسم",
+        "tip": "تذكّر أن knee تبدأ بحرفين kn، لكن أول صوت نسمعه هو صوت n.",
+        "examples": [
+          {
+            "en": "I bent my knee to tie my shoe.",
+            "ar": "ثنيت ركبتي لأربط حذائي.",
+            "focus": "knee"
+          },
+          {
+            "en": "I rested my elbow on the desk.",
+            "ar": "أسندت مرفقي إلى المكتب.",
+            "focus": "elbow"
+          },
+          {
+            "en": "I pointed at the picture with my finger.",
+            "ar": "أشرت إلى الصورة بإصبعي.",
+            "focus": "finger"
+          }
+        ],
+        "page": 22,
+        "question": "I fell and hurt my ___.",
+        "choices": [
+          "knee",
+          "nee"
+        ],
+        "answer": 0,
+        "why": "نبدأ كتابة knee بحرف k الصامت، ثم نكتب n وبعده الحرف e مرتين."
+      },
+      {
+        "topic": "الحروف المكرّرة في كلمات الهوايات",
+        "tip": "حدّد الحرف المكرّر في chess وpuzzle، ثم اكتب كل كلمة مرّة من الذاكرة.",
+        "examples": [
+          {
+            "en": "My sister and I play chess.",
+            "ar": "ألعب الشطرنج مع أختي.",
+            "focus": "chess"
+          },
+          {
+            "en": "This puzzle has fifty pieces.",
+            "ar": "يتكوّن هذا اللغز من خمسين قطعة.",
+            "focus": "puzzle"
+          },
+          {
+            "en": "I read a magazine about space.",
+            "ar": "أقرأ مجلّة عن الفضاء.",
+            "focus": "magazine"
+          }
+        ],
+        "page": 40,
+        "question": "We found the last piece of the ___.",
+        "choices": [
+          "puzle",
+          "puzzle"
+        ],
+        "answer": 1,
+        "why": "تتكوّن كلمة puzzle من pu ثم zz ثم le، فلا تنسَ حرف z الثاني."
+      },
+      {
+        "topic": "تهجئة كلمات خدمات الطوارئ",
+        "tip": "انظر إلى طريقة وصل الكلمات، فكلمة firefighter متّصلة، أمّا fire station فتُكتب كلمتين.",
+        "examples": [
+          {
+            "en": "A firefighter visited our school.",
+            "ar": "زار مدرستنا رجل إطفاء.",
+            "focus": "firefighter"
+          },
+          {
+            "en": "The fire station is near the market.",
+            "ar": "مركز الإطفاء قريب من السوق.",
+            "focus": "fire station"
+          },
+          {
+            "en": "An ambulance stopped outside the hospital.",
+            "ar": "توقّفت سيارة إسعاف أمام المستشفى.",
+            "focus": "ambulance"
+          }
+        ],
+        "page": 52,
+        "question": "The ___ showed us his helmet.",
+        "choices": [
+          "firefighter",
+          "firefigter"
+        ],
+        "answer": 0,
+        "why": "اجمع fire وfighter في كلمة واحدة، واحتفظ بحرف h بعد g في الجزء الثاني."
+      }
+    ]
+  }
+}

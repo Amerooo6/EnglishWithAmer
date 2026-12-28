@@ -1,0 +1,716 @@
+{
+  "4": {
+    "grammar": [
+      {
+        "topic": "كم مرّة؟ السؤال عن تكرار النشاط",
+        "tip": "بعد How often اختر does مع اسم شخص واحد مثل Sara، وdo مع you أو اسمين، ثم استخدم الفعل في صورته الأساسية.",
+        "examples": [
+          {
+            "en": "How often do you visit your aunt?",
+            "ar": "كم مرّة تزور عمّتك؟",
+            "focus": "do you visit"
+          },
+          {
+            "en": "How often does Sara call her cousins?",
+            "ar": "كم مرّة تتّصل سارة بأبناء عمّها؟",
+            "focus": "does Sara call"
+          },
+          {
+            "en": "How often do Ali and Sami play together?",
+            "ar": "كم مرّة يلعب علي وسامي معًا؟",
+            "focus": "do Ali and Sami play"
+          }
+        ],
+        "page": 12,
+        "question": "How often ___ Omar visit his grandparents?",
+        "choices": [
+          "do",
+          "does"
+        ],
+        "answer": 1,
+        "why": "عمر شخص واحد، لذلك نختار does ونُبقي الفعل visit كما هو."
+      },
+      {
+        "topic": "ما أفعله عادةً وما أفعله الآن",
+        "tip": "استخدم المضارع البسيط للعادة، ولما يحدث الآن اختر am أو is أو are وأضف ing إلى الفعل.",
+        "examples": [
+          {
+            "en": "I wash the dishes every evening.",
+            "ar": "أغسل الصحون كل مساء.",
+            "focus": "wash"
+          },
+          {
+            "en": "I am washing the dishes now.",
+            "ar": "أنا أغسل الصحون الآن.",
+            "focus": "am washing"
+          },
+          {
+            "en": "Look! Dad is sweeping the floor.",
+            "ar": "انظر! أبي يكنس الأرض الآن.",
+            "focus": "is sweeping"
+          }
+        ],
+        "page": 24,
+        "question": "Look! My sisters ___ the table right now.",
+        "choices": [
+          "are setting",
+          "set"
+        ],
+        "answer": 0,
+        "why": "تخبرنا right now أن العمل جارٍ الآن، ومع sisters نستخدم are ثم setting."
+      },
+      {
+        "topic": "إثبات الماضي البسيط ونفيه",
+        "tip": "في الإثبات نضيف عادةً ed إلى الفعل المنتظم، وفي النفي تأتي الصيغة الأساسية للفعل بعد didn’t.",
+        "examples": [
+          {
+            "en": "We climbed a hill yesterday.",
+            "ar": "تسلّقنا تلًّا أمس.",
+            "focus": "climbed"
+          },
+          {
+            "en": "We didn’t climb a mountain.",
+            "ar": "لم نتسلّق جبلًا.",
+            "focus": "didn’t climb"
+          },
+          {
+            "en": "Rana called her friend last night.",
+            "ar": "اتّصلت رنا بصديقتها ليلة أمس.",
+            "focus": "called"
+          }
+        ],
+        "page": 36,
+        "question": "I didn’t ___ the ball yesterday.",
+        "choices": [
+          "drop",
+          "dropped"
+        ],
+        "answer": 0,
+        "why": "دلّت didn’t على الماضي، لذا نستخدم drop دون إضافة علامة الماضي مرة أخرى."
+      },
+      {
+        "topic": "ظروف الطريقة وكيف نؤدّي النشاط",
+        "tip": "اسأل نفسك كيف حدث الفعل، ثم اختر ظرفًا يصف طريقة حدوثه، وكثير من هذه الظروف ينتهي بـ ly.",
+        "examples": [
+          {
+            "en": "Fahad runs quickly.",
+            "ar": "يركض فهد بسرعة.",
+            "focus": "quickly"
+          },
+          {
+            "en": "We read quietly in the library.",
+            "ar": "نقرأ بهدوء في المكتبة.",
+            "focus": "quietly"
+          },
+          {
+            "en": "Lina paints her model carefully.",
+            "ar": "تلوّن لينا مجسّمها بعناية.",
+            "focus": "carefully"
+          }
+        ],
+        "page": 52,
+        "question": "The children laughed ___ at the funny story.",
+        "choices": [
+          "happy",
+          "happily"
+        ],
+        "answer": 1,
+        "why": "نريد وصف طريقة الضحك، فنختار الظرف happily، أمّا happy فصفة تصف الأطفال."
+      }
+    ],
+    "vocabulary": [
+      {
+        "topic": "أفراد العائلة وصلة القرابة",
+        "tip": "ارسم شجرة عائلتك وابدأ من نفسك، ثم سمِّ كل شخص بالإنجليزية بحسب صلته بك.",
+        "examples": [
+          {
+            "en": "My aunt is my mother’s sister.",
+            "ar": "خالتي هي أخت أمي.",
+            "focus": "aunt"
+          },
+          {
+            "en": "My uncle is my father’s brother.",
+            "ar": "عمّي هو أخو أبي.",
+            "focus": "uncle"
+          },
+          {
+            "en": "I play with my cousin Omar.",
+            "ar": "ألعب مع ابن خالتي عمر.",
+            "focus": "cousin"
+          }
+        ],
+        "page": 10,
+        "question": "My father’s sister is my ___.",
+        "choices": [
+          "aunt",
+          "daughter"
+        ],
+        "answer": 0,
+        "why": "أخت أبي هي عمّتي، وتُستخدم aunt للعمّة والخالة، بينما daughter تعني ابنة."
+      },
+      {
+        "topic": "الاستعداد للرحلة وركوب الحافلة",
+        "tip": "تخيّل رحلتك من الاستيقاظ حتى الوصول، واربط كل عبارة بحركة تؤدّيها في وقتها.",
+        "examples": [
+          {
+            "en": "I get up at six.",
+            "ar": "أستيقظ في السادسة.",
+            "focus": "get up"
+          },
+          {
+            "en": "We get on the bus near our house.",
+            "ar": "نركب الحافلة قرب منزلنا.",
+            "focus": "get on"
+          },
+          {
+            "en": "We get off the bus at the park.",
+            "ar": "ننزل من الحافلة عند الحديقة.",
+            "focus": "get off"
+          }
+        ],
+        "page": 22,
+        "question": "The ride is over. We ___ the bus and walk home.",
+        "choices": [
+          "get on",
+          "get off"
+        ],
+        "answer": 1,
+        "why": "انتهت الرحلة وسنمشي إلى البيت، لذا ننزل من الحافلة باستخدام get off."
+      },
+      {
+        "topic": "أفعال تحكي ما يحدث في القصة",
+        "tip": "مثّل الفعل بحركة أو صوت ثم قل جملة قصيرة تناسب المشهد.",
+        "examples": [
+          {
+            "en": "I carry the little box.",
+            "ar": "أحمل الصندوق الصغير.",
+            "focus": "carry"
+          },
+          {
+            "en": "The monkeys climb the tree.",
+            "ar": "تتسلّق القرود الشجرة.",
+            "focus": "climb"
+          },
+          {
+            "en": "The children laugh at the joke.",
+            "ar": "يضحك الأطفال من النكتة.",
+            "focus": "laugh"
+          }
+        ],
+        "page": 34,
+        "question": "The bag is heavy. Can you help me ___ it?",
+        "choices": [
+          "laugh",
+          "carry"
+        ],
+        "answer": 1,
+        "why": "الحقيبة ثقيلة، فأطلب المساعدة في حملها، والفعل carry يعني يحمل."
+      },
+      {
+        "topic": "أنشطة ما بعد المدرسة",
+        "tip": "احفظ اسم النشاط مع الفعل الذي يسبقه، وتخيّل الأداة التي تستخدمها فيه.",
+        "examples": [
+          {
+            "en": "I take a photo of the sunset.",
+            "ar": "ألتقط صورة لغروب الشمس.",
+            "focus": "take a photo"
+          },
+          {
+            "en": "We play board games after school.",
+            "ar": "نلعب ألعاب الطاولة بعد المدرسة.",
+            "focus": "play board games"
+          },
+          {
+            "en": "We make a model of our school.",
+            "ar": "نصنع مجسّمًا لمدرستنا.",
+            "focus": "make a model"
+          }
+        ],
+        "page": 46,
+        "question": "I use my camera to ___ of my cat.",
+        "choices": [
+          "take a photo",
+          "play board games"
+        ],
+        "answer": 0,
+        "why": "الكاميرا أداة لالتقاط الصور، وعبارة take a photo تعني يلتقط صورة."
+      }
+    ]
+  },
+  "5": {
+    "grammar": [
+      {
+        "topic": "العادة في الحاضر والحدث في الماضي",
+        "tip": "حدّد وقت الفعل أولًا، فعبارة every week قد تدل على عادة مستمرة وعبارة last week تدل على أسبوع انتهى.",
+        "examples": [
+          {
+            "en": "Sara visits the art club every week.",
+            "ar": "تزور سارة نادي الفنون كل أسبوع.",
+            "focus": "visits"
+          },
+          {
+            "en": "Sara visited the science club last week.",
+            "ar": "زارت سارة نادي العلوم الأسبوع الماضي.",
+            "focus": "visited"
+          },
+          {
+            "en": "We played chess yesterday.",
+            "ar": "لعبنا الشطرنج أمس.",
+            "focus": "played"
+          }
+        ],
+        "page": 12,
+        "question": "Last Friday, Huda ___ her grandmother.",
+        "choices": [
+          "visits",
+          "visited"
+        ],
+        "answer": 1,
+        "why": "عبارة Last Friday تحدّد يومًا مضى، لذلك نختار visited."
+      },
+      {
+        "topic": "المستقبل مع will وwon’t",
+        "tip": "للتحدث عن المستقبل نستخدم will للإثبات وwon’t للنفي، ويأتي بعدهما الفعل في صورته الأساسية.",
+        "examples": [
+          {
+            "en": "I will paint my room tomorrow.",
+            "ar": "سأطلي غرفتي غدًا.",
+            "focus": "will paint"
+          },
+          {
+            "en": "I won’t paint the door.",
+            "ar": "لن أطلي الباب.",
+            "focus": "won’t paint"
+          },
+          {
+            "en": "My brother will help me.",
+            "ar": "سيساعدني أخي.",
+            "focus": "will help"
+          }
+        ],
+        "page": 24,
+        "question": "We will ___ the new shelf tomorrow.",
+        "choices": [
+          "install",
+          "installed"
+        ],
+        "answer": 0,
+        "why": "بعد will نضع الفعل بصورته الأساسية install، ومعناه هنا نركّب."
+      },
+      {
+        "topic": "الخطط والاحتمالات في المستقبل",
+        "tip": "عبّر عن خطة اتخذتها باستخدام am أو is أو are مع going to، واستخدم may أو might عندما يكون الأمر محتملًا.",
+        "examples": [
+          {
+            "en": "I am going to study art next year.",
+            "ar": "أخطّط لدراسة الفن العام المقبل.",
+            "focus": "am going to study"
+          },
+          {
+            "en": "I might become a designer.",
+            "ar": "قد أصبح مصمّمًا.",
+            "focus": "might become"
+          },
+          {
+            "en": "Maha may work at an airport.",
+            "ar": "قد تعمل مها في مطار.",
+            "focus": "may work"
+          }
+        ],
+        "page": 36,
+        "question": "I’m not sure yet. I ___ become a pilot.",
+        "choices": [
+          "might to",
+          "might"
+        ],
+        "answer": 1,
+        "why": "عبارة I’m not sure yet تدل على احتمال، وبعد might نستخدم الفعل become مباشرةً دون to."
+      },
+      {
+        "topic": "النصيحة والتحذير",
+        "tip": "قدّم نصيحة باستخدام should، واستخدم had better عندما تنبّه شخصًا إلى نتيجة قد تحدث إن لم يتصرّف سريعًا.",
+        "examples": [
+          {
+            "en": "You should read the recipe first.",
+            "ar": "ينبغي أن تقرأ الوصفة أولًا.",
+            "focus": "should read"
+          },
+          {
+            "en": "You shouldn’t add too much salt.",
+            "ar": "ينبغي ألّا تضيف الكثير من الملح.",
+            "focus": "shouldn’t add"
+          },
+          {
+            "en": "You had better check the cake before it burns.",
+            "ar": "من الأفضل أن تتفقّد الكعكة قبل أن تحترق.",
+            "focus": "had better check"
+          }
+        ],
+        "page": 48,
+        "question": "The bowl is full. You had better ___ pouring now.",
+        "choices": [
+          "stop",
+          "to stop"
+        ],
+        "answer": 0,
+        "why": "بعد had better نستخدم الفعل مباشرةً دون to، وهنا ننبه إلى ضرورة التوقف قبل أن يفيض الوعاء."
+      }
+    ],
+    "vocabulary": [
+      {
+        "topic": "صفات تصف اهتماماتك وتجاربك",
+        "tip": "اختر الصفة بعد أن تذكر دليلًا عليها، مثل صوت تسمعه أو شيء يلفت انتباهك.",
+        "examples": [
+          {
+            "en": "This story is funny. It makes me laugh.",
+            "ar": "هذه القصة مضحكة، فهي تجعلني أضحك.",
+            "focus": "funny"
+          },
+          {
+            "en": "The stadium is noisy. Everyone is cheering.",
+            "ar": "الملعب صاخب، فالجميع يهتف.",
+            "focus": "noisy"
+          },
+          {
+            "en": "My desk is tidy. Everything is in its place.",
+            "ar": "مكتبي مرتّب، وكل شيء في مكانه.",
+            "focus": "tidy"
+          }
+        ],
+        "page": 10,
+        "question": "Everyone wants to join our club. It is very ___.",
+        "choices": [
+          "noisy",
+          "popular"
+        ],
+        "answer": 1,
+        "why": "رغبة الجميع في الانضمام إلى النادي تدل على شعبيته، وpopular تعني محبوبًا أو رائجًا."
+      },
+      {
+        "topic": "أجزاء المنزل والأشياء التي نستخدمها",
+        "tip": "تخيّل أنك تدخل منزلًا وسمِّ ما تراه في طريقك، من البوابة إلى المطبخ.",
+        "examples": [
+          {
+            "en": "We open the garden gate.",
+            "ar": "نفتح بوابة الحديقة.",
+            "focus": "gate"
+          },
+          {
+            "en": "I put my key in the door.",
+            "ar": "أضع مفتاحي في قفل الباب.",
+            "focus": "key"
+          },
+          {
+            "en": "The juice is in the fridge.",
+            "ar": "العصير في الثلاجة.",
+            "focus": "fridge"
+          }
+        ],
+        "page": 22,
+        "question": "We keep milk cold in the ___.",
+        "choices": [
+          "fridge",
+          "oven"
+        ],
+        "answer": 0,
+        "why": "الثلاجة fridge تحفظ الحليب باردًا، بينما نستخدم الفرن oven لتسخين الطعام أو خبزه."
+      },
+      {
+        "topic": "المهن وما يفعله أصحابها",
+        "tip": "اربط كل مهنة بفعل يميّزها، ثم غطِّ اسم المهنة وحاول تخمينه من الفعل.",
+        "examples": [
+          {
+            "en": "A mechanic fixes cars.",
+            "ar": "يصلح الميكانيكي السيارات.",
+            "focus": "mechanic"
+          },
+          {
+            "en": "A pilot flies a plane.",
+            "ar": "يقود الطيّار طائرة.",
+            "focus": "pilot"
+          },
+          {
+            "en": "A journalist writes news reports.",
+            "ar": "يكتب الصحفي تقارير إخبارية.",
+            "focus": "journalist"
+          }
+        ],
+        "page": 34,
+        "question": "A ___ takes pictures for a magazine.",
+        "choices": [
+          "photographer",
+          "mechanic"
+        ],
+        "answer": 0,
+        "why": "عبارة takes pictures تعني يلتقط صورًا، وهي عمل المصوّر photographer."
+      },
+      {
+        "topic": "مكوّنات الوصفة وإعداد الطعام",
+        "tip": "اجمع أسماء المكوّنات في قائمة، ثم ميّزها عن الكلمة التي تدل على تعليمات إعداد الطبق.",
+        "examples": [
+          {
+            "en": "I read the recipe before I start.",
+            "ar": "أقرأ الوصفة قبل أن أبدأ.",
+            "focus": "recipe"
+          },
+          {
+            "en": "We need flour to make bread.",
+            "ar": "نحتاج إلى الدقيق لصنع الخبز.",
+            "focus": "flour"
+          },
+          {
+            "en": "I put honey on my yogurt.",
+            "ar": "أضع العسل على الزبادي.",
+            "focus": "honey"
+          }
+        ],
+        "page": 46,
+        "question": "Flour, eggs and butter are the ___ for this cake.",
+        "choices": [
+          "recipes",
+          "ingredients"
+        ],
+        "answer": 1,
+        "why": "الدقيق والبيض والزبدة مكوّنات ingredients، أمّا recipes فتعني وصفات."
+      }
+    ]
+  },
+  "6": {
+    "grammar": [
+      {
+        "topic": "المبني للمجهول في المضارع البسيط",
+        "tip": "ابدأ بمن يقع عليه الفعل، ثم اختر is للمفرد أو are للجمع وأتبعه بالتصريف الثالث للفعل.",
+        "examples": [
+          {
+            "en": "The rabbit is fed every morning.",
+            "ar": "يُطعَم الأرنب كل صباح.",
+            "focus": "is fed"
+          },
+          {
+            "en": "The rabbits are fed every morning.",
+            "ar": "تُطعَم الأرانب كل صباح.",
+            "focus": "are fed"
+          },
+          {
+            "en": "These animals are protected by law.",
+            "ar": "تُحمى هذه الحيوانات بموجب القانون.",
+            "focus": "are protected"
+          }
+        ],
+        "page": 12,
+        "question": "The baby birds ___ fed by their mother.",
+        "choices": [
+          "are",
+          "is"
+        ],
+        "answer": 0,
+        "why": "كلمة birds جمع، لذلك نقول are fed، وكلمة fed هي التصريف الثالث من feed."
+      },
+      {
+        "topic": "الشرط الصفري والشرط الأول",
+        "tip": "استخدم المضارع البسيط في جزأي الشرط الصفري لحقيقة عامة، ولنتيجة مستقبلية محتملة استخدم المضارع بعد if ثم will مع الفعل الأساسي في جملة النتيجة.",
+        "examples": [
+          {
+            "en": "If you heat ice, it melts.",
+            "ar": "إذا سخّنت الثلج فإنه يذوب.",
+            "focus": "it melts"
+          },
+          {
+            "en": "If it rains tomorrow, we will stay home.",
+            "ar": "إذا هطل المطر غدًا فسنبقى في المنزل.",
+            "focus": "we will stay"
+          },
+          {
+            "en": "I will play football if my knee feels better tomorrow.",
+            "ar": "سألعب كرة القدم إذا خفّ ألم ركبتي غدًا.",
+            "focus": "if my knee feels"
+          }
+        ],
+        "page": 24,
+        "question": "If the weather ___ sunny tomorrow, we will go out.",
+        "choices": [
+          "will be",
+          "is"
+        ],
+        "answer": 1,
+        "why": "رغم أن الجملة عن الغد فإننا نستخدم المضارع البسيط بعد if، ونضع will في النتيجة."
+      },
+      {
+        "topic": "مدة النشاط وبدايته مع for وsince",
+        "tip": "في المضارع التام استخدم for لطول المدة وsince لنقطة بدايتها، مثل يوم محدد أو سنة محددة.",
+        "examples": [
+          {
+            "en": "I have played chess for two years.",
+            "ar": "ألعب الشطرنج منذ سنتين.",
+            "focus": "for two years"
+          },
+          {
+            "en": "Sara has collected stamps since 2023.",
+            "ar": "بدأت سارة جمع الطوابع عام ٢٠٢٣ وما زالت تجمعها.",
+            "focus": "since 2023"
+          },
+          {
+            "en": "We have been in the club for six months.",
+            "ar": "نحن أعضاء في النادي منذ ستة أشهر.",
+            "focus": "for six months"
+          }
+        ],
+        "page": 36,
+        "question": "Ali has been a member of the club ___ last September.",
+        "choices": [
+          "for",
+          "since"
+        ],
+        "answer": 1,
+        "why": "شهر سبتمبر الماضي يحدد بداية العضوية، فنستخدم since، أما عدد الأشهر فيعبّر عن مدة نستخدم معها for."
+      },
+      {
+        "topic": "الماضي البسيط والماضي المستمر",
+        "tip": "صِف الحدث الذي كان مستمرًا باستخدام was أو were مع فعل ينتهي بـ ing، واستخدم الماضي البسيط للحدث الذي وقع أثناءه.",
+        "examples": [
+          {
+            "en": "I was reading when the phone rang.",
+            "ar": "كنت أقرأ عندما رنّ الهاتف.",
+            "focus": "was reading"
+          },
+          {
+            "en": "The rocket took off while we were watching.",
+            "ar": "انطلق الصاروخ بينما كنّا نشاهد.",
+            "focus": "took off"
+          },
+          {
+            "en": "The astronauts were working when a message arrived.",
+            "ar": "كان روّاد الفضاء يعملون عندما وصلت رسالة.",
+            "focus": "were working"
+          }
+        ],
+        "page": 49,
+        "question": "We ___ watching the sky when we saw a bright light.",
+        "choices": [
+          "were",
+          "was"
+        ],
+        "answer": 0,
+        "why": "مع We نستخدم were، وكانت مشاهدة السماء مستمرّة لحظة رؤية الضوء."
+      }
+    ],
+    "vocabulary": [
+      {
+        "topic": "الكائنات الحيّة وصفاتها",
+        "tip": "اختر حيوانًا من الصور، ثم صف غطاء جسمه أو وزنه أو جزءًا يميّزه.",
+        "examples": [
+          {
+            "en": "The rabbit has a furry tail.",
+            "ar": "للأرنب ذيل مكسوّ بالفرو.",
+            "focus": "furry"
+          },
+          {
+            "en": "The elephant is heavy.",
+            "ar": "الفيل ثقيل الوزن.",
+            "focus": "heavy"
+          },
+          {
+            "en": "There is a spot on the butterfly’s wing.",
+            "ar": "توجد بقعة على جناح الفراشة.",
+            "focus": "wing"
+          }
+        ],
+        "page": 10,
+        "question": "A beetle has six legs. It is an ___.",
+        "choices": [
+          "insect",
+          "octopus"
+        ],
+        "answer": 0,
+        "why": "للخنفساء ستّ أرجل وهي من الحشرات، وinsect تعني حشرة، أما octopus فتعني أخطبوطًا."
+      },
+      {
+        "topic": "أعضاء الجسم ووصف الإصابات",
+        "tip": "أشر إلى العضو الذي تسمّيه، ثم ضعه في جملة قصيرة تصف ما حدث له.",
+        "examples": [
+          {
+            "en": "I hurt my knee when I fell.",
+            "ar": "آذيت ركبتي عندما سقطت.",
+            "focus": "knee"
+          },
+          {
+            "en": "My elbow is sore.",
+            "ar": "أشعر بألم في مرفقي.",
+            "focus": "elbow"
+          },
+          {
+            "en": "There is a bandage on my finger.",
+            "ar": "توجد ضمادة على إصبعي.",
+            "focus": "bandage"
+          }
+        ],
+        "page": 22,
+        "question": "I can bend my arm at the ___.",
+        "choices": [
+          "knee",
+          "elbow"
+        ],
+        "answer": 1,
+        "why": "نثني الذراع عند المرفق elbow، بينما الركبة knee جزء من الساق."
+      },
+      {
+        "topic": "الآلات والعروض والمهرجانات",
+        "tip": "صنّف الكلمات إلى اسم آلة واسم مناسبة، ثم تخيّل جملة تجمعهما.",
+        "examples": [
+          {
+            "en": "Ali plays the violin.",
+            "ar": "يعزف علي على الكمان.",
+            "focus": "violin"
+          },
+          {
+            "en": "We saw a large drum at the festival.",
+            "ar": "رأينا طبلًا كبيرًا في المهرجان.",
+            "focus": "drum"
+          },
+          {
+            "en": "Our class received an invitation to the concert.",
+            "ar": "تلقّى صفّنا دعوة إلى الحفل الموسيقي.",
+            "focus": "invitation"
+          }
+        ],
+        "page": 34,
+        "question": "The oud is a traditional ___.",
+        "choices": [
+          "instrument",
+          "invitation"
+        ],
+        "answer": 0,
+        "why": "العود آلة موسيقية، فكلمة instrument تعني آلة هنا، بينما invitation تعني دعوة."
+      },
+      {
+        "topic": "المهن والفضاء",
+        "tip": "اربط كل كلمة بدورها في رحلة فضائية، وحدّد من يسافر وما الذي ينقله وإلى أين يتجه.",
+        "examples": [
+          {
+            "en": "The astronaut wears a white suit.",
+            "ar": "يرتدي رائد الفضاء بدلة بيضاء.",
+            "focus": "astronaut"
+          },
+          {
+            "en": "The rocket carries a satellite.",
+            "ar": "يحمل الصاروخ قمرًا صناعيًا.",
+            "focus": "rocket"
+          },
+          {
+            "en": "Earth is the planet we live on.",
+            "ar": "الأرض هي الكوكب الذي نعيش عليه.",
+            "focus": "planet"
+          }
+        ],
+        "page": 46,
+        "question": "A ___ travels around Earth and sends us weather pictures.",
+        "choices": [
+          "planet",
+          "satellite"
+        ],
+        "answer": 1,
+        "why": "القمر الصناعي satellite يدور حول الأرض ويمكنه إرسال صور الطقس، بينما planet تعني كوكبًا."
+      }
+    ]
+  }
+}

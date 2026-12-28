@@ -21,7 +21,12 @@
   <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap"></noscript>
   <link rel="stylesheet" href="{{ "library-ui.css" | relURL }}?v={{ substr (sha256 (readFile "static/library-ui.css")) 0 12 }}">
-  <script defer src="{{ "resource-ui.js" | relURL }}"></script>
+  <script defer src="{{ "resource-ui.js" | relURL }}?v={{ substr (sha256 (readFile "static/resource-ui.js")) 0 12 }}"></script>
+  {{ if or $info (eq .Params.layout "study") }}
+    {{ $hub := site.GetPage (printf "/top-goal-%d" (sub (int .Params.grade) 3)) }}
+    {{ $trail := slice (dict "@type" "ListItem" "position" 1 "name" site.Title "item" site.Home.Permalink) (dict "@type" "ListItem" "position" 2 "name" $hub.Title "item" $hub.Permalink) (dict "@type" "ListItem" "position" 3 "name" ($info.title | default .Title) "item" .Permalink) }}
+    <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $trail | jsonify | safeJS }}</script>
+  {{ end }}
 </head>
 <body class="resource-page{{ if eq .Params.kind "مقال تربوي" }} reading-page{{ end }}">
   {{ partial "library-header.html" . }}

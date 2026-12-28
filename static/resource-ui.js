@@ -51,3 +51,39 @@
     if (rounds.length) showRound(0, false);
   }
 })();
+
+(() => {
+  const finder = document.querySelector('.page-finder');
+  if (finder) {
+    finder.hidden = false;
+    finder.addEventListener('submit', event => {
+      event.preventDefault();
+      const raw = finder.querySelector('input').value.trim().replace(/[٠-٩]/g, c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+      const page = Number(raw);
+      const msg = finder.querySelector('[role="status"]');
+      if (!/^\d{2}$/.test(raw) || page < 10 || page > 57) {
+        msg.textContent = 'اكتب رقم صفحة من ١٠ إلى ٥٧ للوحدات الأربع الأولى.';
+        return;
+      }
+      const link = [...document.querySelectorAll('.course-links a[data-from]')].find(a=>page>=Number(a.dataset.from) && page<=Number(a.dataset.to));
+      if (link) location.assign(link.href);
+      else msg.textContent = 'لم يتوفر شرح هذه الصفحة بعد. يمكنك فتح كتاب الطالب أو اختيار درس آخر.';
+    });
+  }
+  for (const field of document.querySelectorAll('.try-it')) {
+    const key = field.querySelector('.try-key');
+    key.hidden = true;
+    const msg = field.querySelector('.try-result');
+    for (const button of field.querySelectorAll('button')) {
+      button.addEventListener('click', () => {
+        const ok = button.dataset.correct === 'true';
+        for (const option of field.querySelectorAll('button')) {
+          option.setAttribute('aria-pressed',String(option===button));
+        }
+        msg.textContent = ok ? 'إجابة صحيحة! اقرأ السبب.' : 'حاول مرة أخرى، أو افتح التفسير.';
+        key.hidden = false;
+        key.open = ok;
+      });
+    }
+  }
+})();

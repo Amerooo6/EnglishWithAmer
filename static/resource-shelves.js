@@ -68,7 +68,9 @@
     description:'الوحدة الرابعة · جزيرتان مع أبو عزمة · مفردات وقواعد',
     url:new URL('challenge.html?unit=g'+(i+4)+'-u4&v=11',document.currentScript.src).href
   })));
-  const scoped = [...games,...libraryResources].filter(inScope);
+  const study = JSON.parse(document.getElementById('study-index').textContent);
+  const skillWords = {Grammar:'قواعد قرامر جرامر',Vocabulary:'مفردات كلمات',Reading:'قراءة قراءه فهم المقروء',Spelling:'تهجئة تهجئه املاء'};
+  const scoped = [...games,...study,...libraryResources].filter(inScope);
   const guides = [1,2,3].map(grade => ({
     grade, kind:'lesson', title:'دروس الإنجليزي ومراجعة Top Goal '+grade,
     description:'شرح الوحدات الأربع حسب الصفحة ومراجعة الفصل الأول وقائمة الفيديوهات.',
@@ -171,14 +173,28 @@
     }
     const viewName = kinds[kind]?.label || (gradeView || scope==='all' ? 'كل الموارد' : scopeName);
     title.textContent = (query ? 'نتائج البحث' : viewName)+(gradeView?' · '+scopeName:'');
-    const words = normalize(query).split(/\s+/).filter(Boolean);
+    const words = normalize(query).replace(/(?:^|\s)(?:ص|صفحة|صفحه|page)\s*(?=[0-9])/g,' ').split(/\s+/).filter(Boolean);
     const rows = (query && !kind ? [...guides,...scoped] : scoped).filter(row => {
       if (kind && kind!=='all' && kind!==row.kind) return false;
       const names = row.grade ? 'Top Goal '+row.grade+' TG'+row.grade+' توب قول '+row.grade+' توب جول '+row.grade+' الصف '+gradeNames[row.grade]+' الابتدائي انجليزي اللغة الإنجليزية' : '';
       const intent = row.kind==='clip' ? 'شرح دروس الانجليزي فيديو' : row.kind==='quiz' ? 'مراجعة مراجعات اختبار' : '';
-      const searchable = normalize([row.title,row.description,row.topic,row.subject,kinds[row.kind].label,names,intent].join(' '));
-      return words.every(word=>searchable.includes(word));
+      const searchable = normalize([row.title,row.description,row.topic,row.subject,skillWords[row.subject],kinds[row.kind].label,names,intent].join(' '));
+      return words.every(word=>{
+        if (/^\d{2}$/.test(word) && Number(word)>=10 && Number(word)<=57) {
+          const range = String(row.pages||'').match(/\d+/g);
+          return range ? Number(range[0])<=Number(word) && Number(word)<=Number(range[range.length-1]) : false;
+        }
+        return searchable.includes(word);
+      });
     });
+    if (query && (!kind || kind==='rev' || kind==='all')) {
+      const score = row => {
+        const phrases = skillWords[row.subject];
+        if (!phrases) return 0;
+        return words.some(w=>[...phrases.split(' '),row.subject.toLowerCase()].includes(w)) ? 1 : 0;
+      };
+      rows.sort((a,b)=>score(b)-score(a));
+    }
     // In the video collection, use the same order as the books.
     if (kind==='quiz') rows.sort(byUnit);
     if (kind==='clip') rows.sort((a,b)=>a.grade-b.grade || a.title.localeCompare(b.title,'en',{numeric:true}));

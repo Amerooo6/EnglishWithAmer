@@ -1,0 +1,7 @@
+<nav class="study-nav" aria-label="مراجعة حسب المهارة">
+{{- range slice "grammar" "vocabulary" "reading" "spelling" }}
+  {{- with site.GetPage (printf "/tg%d-%s" (int $.Params.level) .) }}
+    <a href="{{ .RelPermalink }}">{{ .Params.subject }} <bdi lang="en">{{ .Params.english }}</bdi></a>
+  {{ end -}}
+{{- end }}
+</nav>

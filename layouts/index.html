@@ -14,7 +14,7 @@
   {{- $info := partial "lesson-info.html" . -}}
   {{- $description := .Description -}}
   {{- if and (eq $type "essay") (not $description) -}}{{- $description = .Plain | truncate 95 -}}{{- end -}}
-  {{- $rows = $rows | append (dict "kind" $type "grade" $grade "unit" .Params.unit "title" $title "topic" $info.topic "subject" $info.unit "description" $description "url" .RelPermalink) -}}
+  {{- $rows = $rows | append (dict "kind" $type "grade" $grade "unit" .Params.unit "title" $title "pages" .Params.pages "topic" $info.topic "subject" $info.unit "description" $description "url" .RelPermalink) -}}
 {{- end -}}
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -270,6 +270,10 @@ if(daily)document.getElementById("daily").innerHTML='<span class="e">🏆</span>
 var bs=["Hello!","Let's learn!","Great job! ⭐","Ask me! 🦅"],bi=0;setInterval(function(){document.getElementById("bub").textContent=bs[++bi%4]},3000);
 prog();
 </script>
+<script type="application/json" id="study-index">{{- $study := slice -}}
+{{- range where site.RegularPages "Params.layout" "study" -}}
+{{- $study = $study | append (dict "kind" "rev" "grade" (sub (int .Params.grade) 3) "title" .Title "subject" .Params.english "description" .Description "url" .RelPermalink) -}}
+{{- end -}}{{ $study | jsonify | safeJS }}</script>
 <script src="{{ "resource-shelves.js" | relURL }}?v={{ substr (sha256 (readFile "static/resource-shelves.js")) 0 12 }}"></script>
 {{- $practiceData := dict "units" $practice "grades" (transform.Unmarshal (readFile "static/azzam/page-practice.json")) -}}
 {{- $practiceFile := resources.FromString "azzam/lesson-practice.json" ($practiceData | jsonify (dict "noHTMLEscape" true)) | fingerprint -}}

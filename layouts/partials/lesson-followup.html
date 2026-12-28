@@ -1,0 +1,29 @@
+{{ $g := string .Params.grade }}
+{{ $n := sub (int $g) 3 }}
+{{ $p := int (index (findRE "[0-9]+" .Params.pages) 0) }}
+{{ $lessons := partialCached "curriculum.html" $g $g }}
+{{ if and (ge $p 10) (le $p 57) }}
+  {{ $unit := div (sub $p 10) 12 }}
+  {{ $shown := false }}
+  {{ range slice "grammar" "vocabulary" "reading" "spelling" }}
+    {{ $data := hugo.Data.study_notes }}
+    {{ if in (slice "reading" "spelling") . }}{{ $data = hugo.Data.extra_notes }}{{ end }}
+    {{ $card := index $data $g . $unit }}
+    {{ if eq $p (int $card.page) }}
+      {{ if and (not $shown) (ne . "reading") }}
+        {{ partial "try-it.html" $card }}
+        {{ $shown = true }}
+      {{ end }}
+      {{ with site.GetPage (printf "/tg%d-%s" $n .) }}
+        <p><a href="{{ .RelPermalink }}#unit-{{ add $unit 1 }}">راجع {{ .Params.subject }} الوحدة {{ add $unit 1 }} · <bdi>{{ .Params.english }}</bdi></a></p>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ range first 1 (where $lessons "start" "gt" $p) }}
+    {{ with .lesson }}
+      <div class="lesson-next"><a href="{{ .RelPermalink }}">الدرس التالي المتاح · ص <bdi dir="ltr">{{ .Params.pages }}</bdi> · {{ index hugo.Data.lesson_topics .File.ContentBaseName | default .Params.book }} ←</a></div>
+    {{ end }}
+  {{ else }}
+    <div class="lesson-next"><a href="{{ "camp/" | relURL }}?grade={{ $g }}">راجع الوحدات الأربع مع عزّام ←</a></div>
+  {{ end }}
+{{ end }}

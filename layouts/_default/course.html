@@ -1,12 +1,6 @@
 {{ define "main" }}
 {{ $n := int .Params.level }}
-{{ $links := slice }}
-{{ range where site.RegularPages "Section" "resources" }}
-  {{ if and (eq .Params.kind "مقطع تعليمي") (eq (string .Params.grade) $.Params.grade) .Params.pages }}
-    {{ $start := int (index (findRE "[0-9]+" .Params.pages) 0) }}
-    {{ $links = $links | append (dict "start" $start "lesson" .) }}
-  {{ end }}
-{{ end }}
+{{ $links := partialCached "curriculum.html" .Params.grade .Params.grade }}
 <article class="resource course">
 <nav class="trail"><a href="{{ site.Home.RelPermalink }}">الرئيسية</a> ‹ <a href="{{ site.Home.RelPermalink }}?grade={{ $n }}#catalog">موارد الصف ال{{ .Params.short }}</a></nav>
 <header class="resource-intro"><div class="intro-copy">
@@ -19,7 +13,12 @@
 <p>تدرّب على المفردات والقواعد والتهجئة وفهم المقروء، ثم راجع أخطاءك مع عزّام.</p>
 <div class="course-actions"><a href="{{ "camp/" | relURL }}?grade={{ .Params.grade }}">ابدأ المراجعة الشاملة</a><a href="https://www.youtube.com/playlist?list=PLJMEpYJW64WQ">مراجعات الفيديو</a></div>
 </section>
+<h2>اختر مهارة للمراجعة</h2>
+{{ partial "skills-nav.html" . }}
 <h2>شرح دروس <bdi lang="en">Top Goal {{ $n }}</bdi></h2>
+<form class="page-finder" hidden><label for="page-number">افتح شرح صفحة من كتابك</label>
+<div><input type="text" inputmode="numeric" maxlength="3" id="page-number" autocomplete="off" placeholder="مثال ٢٥" required><button>انتقل</button></div>
+<p role="status"></p></form>
 {{ range $i, $name := .Params.units }}
   {{ $u := add $i 1 }}{{ $start := add 10 (mul 12 $i) }}
   <details class="course-unit" {{ if eq $i 0 }}open{{ end }}>
@@ -27,7 +26,7 @@
     <div class="course-links">
     {{ range sort $links "start" }}
       {{ if and (ge .start $start) (lt .start (add $start 12)) }}
-        {{ with .lesson }}<a href="{{ .RelPermalink }}"><span>ص <bdi dir="ltr">{{ .Params.pages }}</bdi></span> {{ index hugo.Data.lesson_topics .File.ContentBaseName | default $name }}</a>{{ end }}
+        {{ $row := . }}{{ with .lesson }}<a data-from="{{ $row.start }}" data-to="{{ $row.end }}" href="{{ .RelPermalink }}"><span>ص <bdi dir="ltr">{{ .Params.pages }}</bdi></span> {{ index hugo.Data.lesson_topics .File.ContentBaseName | default $name }}</a>{{ end }}
       {{ end }}
     {{ end }}
     {{ with site.GetPage (printf "/resources/top-goal-%d-unit-%d-quiz" $n $u) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}

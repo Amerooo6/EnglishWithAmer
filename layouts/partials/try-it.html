@@ -1,0 +1,11 @@
+<fieldset class="try-it">
+  <legend>جرّب بنفسك</legend>
+  <p dir="ltr" lang="en">{{ .question }}</p>
+  <div class="try-choices" dir="ltr">
+    {{ range $i, $answer := .choices }}
+    <button type="button" lang="en" data-correct="{{ eq $i (int $.answer) }}">{{ $answer }}</button>
+    {{ end }}
+  </div>
+  <p class="try-result" role="status"></p>
+  <details class="try-key"><summary>راجع الإجابة بعد المحاولة</summary><p><bdi lang="en" dir="ltr">{{ index .choices (int .answer) }}</bdi> · {{ .why }}</p></details>
+</fieldset>

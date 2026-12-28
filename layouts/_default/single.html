@@ -57,6 +57,7 @@
       <div class="actions"><a href="{{ printf "%sbooks/?level=%d&page=%s" site.Home.RelPermalink $level (index . 0) | safeURL }}">افتح ص {{ index . 0 }} في الكتاب</a><a href="{{ $quizURL | safeURL }}"><span aria-hidden="true">🦅</span> اختبرني يا عزّام في هذا الدرس</a></div>
     {{ end }}
   {{ end }}
+  {{ if $info }}{{ partial "lesson-followup.html" . }}{{ end }}
   </div>
   <nav class="resource-exit" aria-label="متابعة التصفّح"><a href="{{ printf "%s?%s#catalog" site.Home.RelPermalink $filter | safeURL }}"><span aria-hidden="true">→</span> {{ if $essay }}العودة إلى الخواطر{{ else if $grade }}موارد الصف {{ $grade }}{{ else }}العودة إلى {{ $section }}{{ end }}</a>
     {{ if $grade }}

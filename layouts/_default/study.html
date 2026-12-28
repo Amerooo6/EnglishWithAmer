@@ -1,0 +1,47 @@
+{{ define "main" }}
+{{ $level := sub (int .Params.grade) 3 }}
+{{ $course := site.GetPage (printf "/top-goal-%d" $level) }}
+{{ $lessons := partialCached "curriculum.html" .Params.grade .Params.grade }}
+{{ $skill := .Params.skill }}
+{{ $data := hugo.Data.study_notes }}
+{{ if in (slice "reading" "spelling") $skill }}{{ $data = hugo.Data.extra_notes }}{{ end }}
+{{ $rows := index $data .Params.grade $skill }}
+<article class="resource course study">
+  <nav class="trail" aria-label="مسار التصفّح"><a href="{{ site.Home.RelPermalink }}">الرئيسية</a> ‹ <a href="{{ $course.RelPermalink }}">إنجليزي {{ $course.Params.short }} ابتدائي</a></nav>
+  <header class="resource-intro"><div class="intro-copy">
+    <p class="resource-meta"><bdi lang="en">Top Goal {{ $level }} · {{ .Params.english }}</bdi> · الفصل الأول</p>
+    <h1>{{ .Params.subject }} إنجليزي {{ $course.Params.short }} ابتدائي</h1>
+    <p class="resource-description">{{ .Params.lead }}</p>
+  </div></header>
+  <nav class="unit-jumps" aria-label="اختر الوحدة">{{ range $i, $name := $course.Params.units }}<a href="#unit-{{ add $i 1 }}" lang="en" dir="ltr">{{ add $i 1 }} · {{ $name }}</a>{{ end }}</nav>
+  {{ range $i, $card := $rows }}
+    {{ $u := add 1 $i }}
+    {{ $video := where $lessons "start" (int $card.page) }}
+    {{ if ne (len $video) 1 }}{{ errorf "Missing or ambiguous lesson in %s p%v" $.Title $card.page }}{{ end }}
+    <section class="resource-content" id="unit-{{ $u }}">
+      <p class="study-label" lang="en" dir="ltr">Unit {{ $u }} · {{ index $course.Params.units $i }}</p>
+      <h2>{{ .topic }}</h2>
+      <p>{{ .tip }}</p>
+      <div class="example-block" dir="ltr" lang="en">
+      {{ if eq $skill "reading" }}<p>{{ range .examples }}{{ .en }} {{ end }}</p>
+      {{ else }}
+      {{ range .examples }}
+        {{ $chunks := split .en .focus }}
+        <p>{{ index $chunks 0 }}<mark>{{ .focus }}</mark>{{ delimit (after 1 $chunks) .focus }}</p>
+      {{ end }}{{ end }}
+      </div>
+      <details class="translations"><summary>المعنى بالعربية</summary>
+        {{ range .examples }}<p>{{ .ar }}</p>{{ end }}
+      </details>
+      {{ partial "try-it.html" . }}
+      {{ with (index $video 0).lesson }}
+        <a class="from-study" href="{{ .RelPermalink }}">شاهد شرح ص <bdi dir="ltr">{{ .Params.pages }}</bdi> · {{ index hugo.Data.lesson_topics .File.ContentBaseName | default .Params.book }}</a>
+      {{ end }}
+    </section>
+  {{ end }}
+  <div class="course-actions">
+    <a href="{{ "camp/" | relURL }}?grade={{ .Params.grade }}">المراجعة الشاملة للصف ال{{ $course.Params.short }}</a>
+    <a href="{{ $course.RelPermalink }}">كل دروس <bdi lang="en">Top Goal {{ $level }}</bdi></a>
+  </div>
+</article>
+{{ end }}

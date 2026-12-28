@@ -10,3 +10,12 @@ disableKinds = ["section", "taxonomy", "term", "RSS"]
 
 [privacy.youtube]
   privacyEnhanced = true
+
+[outputFormats.PageList]
+  mediaType = "text/plain"
+  baseName = "sitemap-pages"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["HTML", "PageList"]

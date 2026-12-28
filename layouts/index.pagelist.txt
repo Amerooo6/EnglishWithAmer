@@ -1,0 +1,6 @@
+{{- range site.Pages -}}
+{{- if and (or .IsHome .IsPage) (not .Sitemap.Disable) -}}
+{{- printf "%s\n" .Permalink -}}
+{{- end -}}
+{{- end -}}
+{{- printf "%s\n" ("camp/" | absURL) -}}
