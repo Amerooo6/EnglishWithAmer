@@ -33,8 +33,10 @@
     <meta name="twitter:image:alt" content="{{ $image.alt }}">
   {{ end }}
   <link rel="icon" href="{{ "amer-book-mark.webp" | relURL }}" type="image/webp">
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap"></noscript>
+  {{/* Keep grade index text stable when the web font arrives late. */}}
+  {{ $fontDisplay := cond (eq .Params.layout "course") "optional" "swap" }}
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display={{ $fontDisplay }}">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display={{ $fontDisplay }}"></noscript>
   <link rel="stylesheet" href="{{ "library-ui.css" | relURL }}?v={{ substr (sha256 (readFile "static/library-ui.css")) 0 12 }}">
   <script defer src="{{ "resource-ui.js" | relURL }}?v={{ substr (sha256 (readFile "static/resource-ui.js")) 0 12 }}"></script>
   {{ if or $info (eq .Params.layout "study") }}
