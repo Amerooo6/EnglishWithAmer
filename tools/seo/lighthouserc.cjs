@@ -4,7 +4,7 @@ const pages = ['', 'top-goal-1/', 'top-goal-2/', 'top-goal-3/',
 module.exports = {ci:{
   collect: {
     url: pages.map(p=>home+p),
-    numberOfRuns: 1,
+    numberOfRuns: 3,
     settings: {onlyCategories:['performance','seo','accessibility','best-practices'],
       blockedUrlPatterns: ['*youtube-nocookie.com/*','*youtube.com/*','*googlevideo.com/*']}
   },

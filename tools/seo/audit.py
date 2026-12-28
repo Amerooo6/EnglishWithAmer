@@ -14,6 +14,14 @@ import advertools as adv
 from bs4 import BeautifulSoup
 
 ROOT = 'https://amerooo6.github.io/EnglishWithAmer/'
+PREVIEWS = {
+    'resources/top-goal-1-page-22/': 'zN0sS_A3yXU',
+    'resources/top-goal-1-page-24/': 'xoo0myEfk0k',
+    'resources/top-goal-2-page-22/': 'K-yAhH9Y4Wo',
+    'resources/top-goal-2-page-24/': 'y_QmvytT9L0',
+    'resources/top-goal-3-page-22/': 'YaKno3uMdQY',
+    'resources/top-goal-3-page-24/': 'JC3zB5gR3ag',
+}
 SOURCES = json.loads(Path(__file__).with_name('sources.json').read_text())
 parser = argparse.ArgumentParser()
 parser.add_argument('--local', type=Path, help='Built Hugo directory instead of production')
@@ -69,6 +77,7 @@ issues=collections.Counter()
 titles=collections.defaultdict(list)
 reports={}
 fragments=[]
+checked_previews=set()
 bad=[]
 for u in urls:
     path=u[len(ROOT):]
@@ -82,6 +91,17 @@ for u in urls:
         reports[path]={'warnings':codes,'headings':facts['h1_count'],'title_length':facts['title_length']}
         if facts['canonical']!=u or not facts['title'] or facts['jsonld_invalid'] or 'noindex' in str(facts['meta_robots']).lower():
             bad.append(path or '/')
+        if path in PREVIEWS:
+            doc=BeautifulSoup(html,'html.parser')
+            img=doc.select_one('meta[property="og:image"]')['content']
+            expected=ROOT+'previews/'+path.split('/')[1]+'_hu_'
+            if (not img.startswith(expected) or not re.fullmatch('[a-zA-Z0-9_-]+[.]jpg',img[len(expected):])
+                    or img!=doc.select_one('meta[name="twitter:image"]')['content']
+                    or not doc.select_one('iframe[src*="/embed/'+PREVIEWS[path]+'"]')
+                    or not read(img[len(ROOT):]).startswith(b'\xff\xd8\xff')):
+                raise ValueError('Check the lesson image or video')
+            checked_previews.add(path)
+            print('Verified share image and player:',path,img,flush=True)
         if path.endswith('/reading/'):
             doc=BeautifulSoup(html,'html.parser')
             for block in doc.select('.example-block[lang=en]'):
@@ -90,12 +110,20 @@ for u in urls:
                     signals=score_passage(text)
                     fragments.append({'page':path,'words':signals['word_count'],'structure':signals['breakdown']['structural_readability']})
     except Exception as e:
-        bad.append(path or '/')
+        if (path or '/') not in bad: bad.append(path or '/')
         reports[path]={'error':type(e).__name__}
+bad.extend(sorted(set(PREVIEWS)-checked_previews-set(bad)))
 summary={'pages':len(urls),'videos':int(df['video_player_loc'].notna().sum()),
+         'verified_share_images':len(checked_previews),
          'duplicate_titles':[p for p in titles.values() if len(p)>1],
          'warnings':dict(issues),'errors':bad,'reading_passages':len(fragments)}
 print(json.dumps(summary,ensure_ascii=False,indent=2))
+for path, details in reports.items():
+    # List specific, actionable warnings in the run log. Short video text and
+    # the published repository's case-sensitive prefix are reviewed separately.
+    review = [code for code in details.get('warnings',[]) if code not in ('thin-content','url-uppercase')]
+    if review or details.get('error'):
+        print(ROOT+path, details.get('error') or ', '.join(review), details.get('title_length',''))
 (args.out/'report.json').write_text(json.dumps({'summary':summary,'by_path':reports,'english_passages':fragments},ensure_ascii=False,indent=2))
 if bad or len(fragments)<12:
     raise SystemExit('Review the affected pages or reading exercises.')
