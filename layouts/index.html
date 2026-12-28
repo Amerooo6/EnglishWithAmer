@@ -161,7 +161,7 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 #exam-plan b{display:inline-grid;place-items:center;background:#ffda65;border-radius:50%;width:28px;height:28px;margin-inline-end:6px}
 #exam-plan nav{display:flex;flex-wrap:wrap;gap:10px}
 #exam-plan a{background:#07594c;color:white;border:2px solid #07594c;border-radius:14px;font-weight:800;text-align:center;padding:10px 20px;text-decoration:none;flex:1 1 150px}
-#exam-plan a+a{background:white;color:#07594c}
+#exam-plan a{padding-inline:8px;flex:1 1 80px}
 #exam-plan a:hover,#exam-plan a:focus-visible{outline:3px solid #be6010;outline-offset:3px}
 @media(max-width:600px){#exam-plan li{flex-basis:100%}#exam-plan ol{gap:6px}}
 </style>
@@ -172,15 +172,16 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 
 <div id="home-intro">
 <section id="exam-plan" hidden aria-labelledby="exam-heading">
-<h2 id="exam-heading"><span aria-hidden="true">🎯</span> كيف أذاكر لاختبار الإنجليزي؟</h2>
+<h2 id="exam-heading"><span aria-hidden="true">🎯</span> المراجعة الشاملة لاختبار الإنجليزي</h2>
 <ol>
-<li><b aria-hidden="true">١</b>اختر وحدة وراجع كلماتها وقواعدها.</li>
-<li><b aria-hidden="true">٢</b>أغلق الكتاب وحلّ اختبار الوحدة بنفسك.</li>
-<li><b aria-hidden="true">٣</b>راجع كل خطأ، ثم جرّب السؤال مرة أخرى من ذاكرتك.</li>
+<li><b aria-hidden="true">١</b>اختر صفّك لبدء اختبار يشمل الوحدات الأربع.</li>
+<li><b aria-hidden="true">٢</b>أغلق الكتاب وحاول الإجابة بنفسك.</li>
+<li><b aria-hidden="true">٣</b>بعد التسليم، اقرأ شرح أخطائك وجرّب حلّها من جديد.</li>
 </ol>
 <nav aria-label="الاستعداد للاختبار">
-<a href="?kind=rev#catalog">أراجع الوحدات</a>
-<a href="?kind=quiz#catalog">أختبر نفسي</a>
+<a href="{{ "resources/top-goal-1-practice-test-1/" | relURL }}">الصف الرابع</a>
+<a href="{{ "resources/top-goal-2-practice-test-1/" | relURL }}">الصف الخامس</a>
+<a href="{{ "resources/top-goal-3-practice-test-1/" | relURL }}">الصف السادس</a>
 </nav>
 </section>
 <script>
