@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{ $n := int .Params.level }}
+{{ $u := int .Params.unit }}
+{{ $course := site.GetPage (printf "/top-goal-%d" $n) }}
+{{ $grade := $course.Params.grade }}
+{{ $start := add 10 (mul 12 (sub $u 1)) }}
+<article class="resource course">
+<nav class="trail"><a href="{{ site.Home.RelPermalink }}">الرئيسية</a> ‹ <a href="{{ $course.RelPermalink }}">إنجليزي {{ $course.Params.short }}</a> ‹ الوحدة {{ $u }}</nav>
+<header class="resource-intro"><div class="intro-copy">
+<p class="resource-meta">الفصل الدراسي الأول · كتاب الطالب · صفحات <bdi dir="ltr">{{ $start }}–{{ add $start 11 }}</bdi></p>
+<h1>{{ .Title }}</h1>
+<p class="resource-description">{{ .Params.task }}</p>
+</div></header>
+<section class="resource-content">
+<h2>جرّب قبل الشرح</h2>
+<p lang="en" dir="ltr">{{ .Params.prompt }}</p>
+<details class="course-unit"><summary>تحقّق من إجابتك</summary>
+<p lang="en" dir="ltr">{{ .Params.answer }}</p><p>{{ .Params.tip }}</p></details>
+</section>
+<h2>اختر درسًا بحسب رقم الصفحة</h2>
+<div class="course-links">
+{{ range partialCached "curriculum.html" $grade $grade }}
+  {{ if and (ge .start $start) (lt .start (add $start 12)) }}
+  {{ with .lesson }}<a href="{{ .RelPermalink }}"><span>ص <bdi dir="ltr">{{ .Params.pages }}</bdi></span> {{ index hugo.Data.lesson_topics .File.ContentBaseName | default .Title }}</a>{{ end }}
+  {{ end }}
+{{ end }}
+<a href="{{ "books/" | relURL }}?level={{ $n }}&amp;page={{ $start }}">افتح الوحدة في كتاب الطالب</a>
+</div>
+<h2>تدرّب ثم اختبر نفسك</h2>
+<div class="course-actions">
+<a href="{{ "challenge.html" | relURL }}?unit=g{{ $grade }}-u{{ $u }}">رحلة الكنز · مفردات وقواعد</a>
+{{ with site.GetPage (printf "/resources/top-goal-%d-unit-%d-quiz" $n $u) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+</div>
+<h2>مراجعة الفصل الأول حسب المهارة</h2>
+{{ partial "skills-nav.html" . }}
+</article>
+{{ end }}

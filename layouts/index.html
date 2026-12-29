@@ -20,7 +20,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>مكتبة عامر الهلالي | دروس ومراجعة إنجليزي رابع وخامس وسادس</title>
+<title>مكتبة عامر الهلالي التعليمية | دروس ومراجعة إنجليزي رابع وخامس وسادس</title>
 <meta name="description" content="{{ site.Params.description }}">
 <link rel="canonical" href="{{ .Permalink }}">
 <meta property="og:title" content="مكتبة عامر الهلالي التعليمية | EnglishWithAmer">
@@ -225,6 +225,7 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 </section>
 <section aria-labelledby="course-index">
 <h2 id="course-index">دروس الإنجليزي ومراجعة الفصل الأول</h2>
+<p>في مكتبة عامر الهلالي التعليمية <bdi lang="en">EnglishWithAmer</bdi>، اختر صفّك للوصول إلى شرح كل وحدة واختبارها وتحدياتها.</p>
 <nav class="tiles" aria-label="الدروس حسب الوحدة">
 {{ range seq 3 }}{{ with site.GetPage (printf "/top-goal-%d" .) }}
 <a class="tile" href="{{ .RelPermalink }}"><strong>إنجليزي {{ .Params.short }} ابتدائي · <bdi lang="en">Top Goal {{ .Params.level }}</bdi></strong></a>

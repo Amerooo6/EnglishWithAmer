@@ -24,6 +24,7 @@
   <details class="course-unit" {{ if eq $i 0 }}open{{ end }}>
     <summary>الوحدة {{ index (slice "الأولى" "الثانية" "الثالثة" "الرابعة") $i }} · <bdi lang="en">{{ $name }}</bdi></summary>
     <div class="course-links">
+    {{ with site.GetPage (printf "/tg%d-unit-%d" $n $u) }}<a href="{{ .RelPermalink }}">شرح الوحدة {{ $u }} وتدريباتها · <bdi lang="en">{{ $name }}</bdi></a>{{ end }}
     {{ range sort $links "start" }}
       {{ if and (ge .start $start) (lt .start (add $start 12)) }}
         {{ $row := . }}{{ with .lesson }}<a data-from="{{ $row.start }}" data-to="{{ $row.end }}" href="{{ .RelPermalink }}"><span>ص <bdi dir="ltr">{{ .Params.pages }}</bdi></span> {{ index hugo.Data.lesson_topics .File.ContentBaseName | default $name }}</a>{{ end }}
