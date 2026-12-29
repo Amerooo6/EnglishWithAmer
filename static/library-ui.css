@@ -207,6 +207,10 @@
 #essay-filters button,.essay-tools :is(button,a){font:inherit;font-weight:700;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:.35rem .85rem;border-radius:14px;min-height:46px;text-decoration:none;cursor:pointer}
 #essay-filters button[aria-pressed=true],.essay-tools a{background:#09695f;color:white;border-color:#09695f}
 .essay-tools a{display:inline-flex;align-items:center;gap:.35rem}
+.essay-listen{flex:1 1 20rem;min-width:0;display:grid;gap:.35rem}
+.essay-listen audio{display:block;width:100%;min-width:0}
+.essay-tools:has(.essay-listen){align-items:flex-end;gap:.85rem}
+.essay-tools:has(.essay-listen) a{margin-bottom:.25rem}
 .essay-tools button[hidden]{display:none}
 .essay-try{margin:1rem 0;background:var(--well);padding:1rem 1.25rem;line-height:1.95;border-inline-start:4px solid #229783;border-radius:14px}
 @media(max-width:390px){#essay-filters button,.essay-tools :is(button,a){font-size:.92rem;padding-inline:.6rem}}

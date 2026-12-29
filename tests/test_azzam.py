@@ -129,6 +129,22 @@ class AzzamTest(unittest.TestCase):
         self.assertTrue(p.evaluate("""() => new URL(document.querySelector('.essay-tools a').href)
             .searchParams.get('text').endsWith(document.querySelector('link[rel=canonical]').href)"""))
 
+    def test_essay_recordings(self):
+        p = self.page
+        for slug in ("hamsa-tarbawiya", "trust"):
+            with self.subTest(slug=slug):
+                p.goto(self.site + "resources/" + slug + "/")
+                audio = p.locator("#essay-voice")
+                expect(audio).to_be_visible()
+                self.assertIn("/reading/" + slug + ".", audio.get_attribute("src"))
+                self.assertTrue(audio.evaluate("(a) => a.controls && a.paused && !a.autoplay"))
+                self.assertLessEqual(audio.bounding_box()["width"], p.viewport_size["width"])
+                audio.evaluate("(a) => a.play()")
+                p.wait_for_function('document.querySelector("#essay-voice").currentTime > 0')
+                self.assertGreater(audio.evaluate("(a) => a.duration"), 70)
+                audio.evaluate("(a) => a.pause()")
+                self.assertTrue(audio.evaluate("(a) => a.paused"))
+
     def test_grade_treasure(self):
         p = self.page
         p.route("**/notices/eatizaz.json*", lambda route: route.abort())

@@ -1,8 +1,23 @@
+{{ $reading := resources.Get (printf "reading/%s.mp3" .File.ContentBaseName) }}
 <div class="essay-tools">
-  <button type="button" id="read-essay" hidden>🔊 استمع للخاطرة</button>
+  {{ with $reading }}
+    {{ $recording := . | fingerprint }}
+    <div class="essay-listen">
+      <strong id="essay-audio-label">استمع للخاطرة</strong>
+      <audio id="essay-voice" aria-labelledby="essay-audio-label" controls preload="none" src="{{ $recording.RelPermalink }}"></audio>
+    </div>
+  {{ else }}
+    <button type="button" id="read-essay" hidden>🔊 استمع للخاطرة</button>
+  {{ end }}
   {{ $text := printf "%s\n%s\n%s" .Title .Description .Permalink }}
   <a href="https://wa.me/?text={{ $text }}" target="_blank" rel="noopener noreferrer">مشاركة عبر واتساب <span aria-hidden="true">↗</span></a>
 </div>
+{{ if $reading }}
+<script>
+  const essayAudio = document.getElementById('essay-voice');
+  window.addEventListener('pagehide', () => essayAudio.pause());
+</script>
+{{ else }}
 <div role="status" id="essay-status"></div>
 <script>
 (() => {
@@ -58,3 +73,4 @@
   window.addEventListener('pagehide',()=>{if(active)stop()});
 })();
 </script>
+{{ end }}
