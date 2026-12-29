@@ -18,14 +18,14 @@
     </div>
   </section>
   <section class="show-panel" id="show-game">
-    <a class="show-art" href="{{ "challenge.html" | relURL }}?unit=g6-u1&amp;v=9" aria-label="العب رحلة الكنز في جزيرة الحشرات" tabindex="-1">
+    <a class="show-art" href="#key-grades" aria-label="اختر صفّك لرحلة الكنز" tabindex="-1">
       {{ $island | replaceRE "(id=\"|#)(tree|o)(\"|\\))" "${1}show-${2}${3}" | safeHTML }}
     </a>
     <div class="show-copy">
-      <small>الصف السادس، الفصل الأول</small>
-      <h2>ما سرّ جزيرة الحشرات؟</h2>
-      <p>اجمع الكلمات لتفتح جزيرة القواعد.</p>
-      <a class="show-go" href="{{ "challenge.html" | relURL }}?unit=g6-u1&amp;v=9">ابدأ المغامرة</a>
+      <small>الرابع والخامس والسادس، الفصل الأول</small>
+      <h2>أيّ جزيرة تنتظرك؟</h2>
+      <p>اختر صفّك واكتشف معنى كلمة اليوم لتبدأ رحلة الكنز.</p>
+      <a class="show-go" href="#key-grades">اختر صفّك للكنز</a>
     </div>
   </section>
   <section class="show-panel" id="show-peek" tabindex="-1" hidden>

@@ -10,40 +10,130 @@
     </div>
     <div class="first-key">
       <h1 id="treasure-title">هل تستطيع فتح الكنز؟</h1>
-      <p id="treasure-prompt">جرّب أول مفتاح. ما معنى هذه الكلمة؟</p>
+      <p id="treasure-prompt">اختر صفّك لتكتشف مفتاح الكنز!</p>
     </div>
     <div class="guide" id="guide-parrot">
       <div>{{ partial "azma-parrot.html" . }}</div>
       <b>أبو عَزْمة</b>
     </div>
   </div>
-  <div id="treasure-question" role="group" aria-labelledby="treasure-prompt treasure-word">
-    <div id="treasure-word" lang="en" dir="ltr">butterfly</div>
-    <div class="treasure-options">
-      <button type="button">خنفساء</button>
-      <button type="button" data-correct>فراشة</button>
-      <button type="button">نحلة</button>
+  <div id="treasure-question">
+    <div id="key-grades" role="group" aria-labelledby="treasure-prompt">
+      {{ range $index, $label := slice "الرابع" "الخامس" "السادس" }}
+        <button type="button" data-level="{{ add $index 4 }}" aria-controls="key-round" aria-pressed="false">
+          <span aria-hidden="true">{{ index (slice "🧭" "🎒" "🚀") $index }}</span>{{ $label }}
+        </button>
+      {{ end }}
     </div>
-    <p id="treasure-feedback" role="status" aria-atomic="true"></p>
-    <a class="show-go" id="treasure-more" href="{{ "challenge.html" | relURL }}?unit=g6-u1&amp;v=9" hidden>أكمل رحلة الكنز</a>
+    <div id="key-round" hidden>
+      <div aria-live="polite" aria-atomic="true">
+        <p id="key-instruction">ما معنى كلمة اليوم؟</p>
+        <div id="treasure-word" lang="en" dir="ltr"></div>
+      </div>
+      <div class="treasure-options" role="group" aria-labelledby="key-instruction treasure-word">
+        {{ range seq 3 }}<button type="button"></button>{{ end }}
+      </div>
+      <p id="treasure-feedback" role="status" aria-atomic="true"></p>
+      <a class="show-go" id="treasure-more" hidden>أكمل مغامرتك ←</a>
+    </div>
   </div>
-  <a id="choose-grade" href="#grades" hidden>اختر صفّك ↓</a>
+  <a id="choose-grade" href="#grades" hidden>تصفّح الدروس ↓</a>
 </section>
+{{/* Read only the text fields at build time. No game audio is loaded on the homepage. */}}
+{{- $bank := dict -}}
+{{- range $grade := seq 4 6 -}}
+  {{- $units := slice -}}
+  {{- range $unit := seq 4 -}}
+    {{- $key := printf "g%d-u%d" $grade $unit -}}
+    {{- $data := transform.Unmarshal (readFile (printf "static/data/%s.json" $key)) -}}
+    {{- $words := slice -}}
+    {{- range where $data.items "skill" "vocabulary" -}}
+      {{- $hint := index (last 1 (split .explanation " · ")) 0 -}}
+      {{- if eq .target "funny" }}{{ $hint = "يجعلك تضحك." }}{{ end -}}
+      {{- if eq .target "beetle" }}{{ $hint = "حشرة لها غطاء صلب يحمي جناحيها." }}{{ end -}}
+      {{- if eq .target "family" }}{{ $hint = "تضمّ الوالدين والأبناء." }}{{ end -}}
+      {{- $words = $words | append (dict "word" .target "meaning" .meaning "hint" $hint) -}}
+    {{- end -}}
+    {{- if ne (len $words) 5 }}{{ errorf "Expected five treasure words for %s" $key }}{{ end -}}
+    {{- $version := index (slice 9 9 10 11) (sub $unit 1) -}}
+    {{- $url := printf "%s?unit=%s&v=%d" ("challenge.html" | relURL) $key $version -}}
+    {{- $units = $units | append (dict "name" $data.island "url" $url "words" $words) -}}
+  {{- end -}}
+  {{- $bank = merge $bank (dict (string $grade) $units) -}}
+{{- end -}}
 <script>
 (() => {
+  const bank={{ $bank }};
   const intro=document.getElementById('treasure-intro');
+  const grades=intro.querySelectorAll('#key-grades button');
+  const round=intro.querySelector('#key-round');
   const options=intro.querySelectorAll('.treasure-options button');
   const feedback=intro.querySelector('#treasure-feedback');
+  const more=intro.querySelector('#treasure-more');
+  const word=intro.querySelector('#treasure-word');
+  const day=86400000;
+  const start=Date.parse('2026-12-29T00:00:00+03:00');
+  const today=()=>Math.floor((Date.now()-start)/day);
+  let level, date, island, answer, timer;
+
+  function selectGrade(button){
+    const grade=button.dataset.level;
+    if(level===grade && date===today()) return;
+    level=grade;
+    date=today();
+    grades.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    const units=bank[level];
+    // Alternate islands daily. Each group of four days uses a new word per island.
+    const slot=((date%20)+20)%20;
+    island=units[slot%4];
+    const index=(1+Math.floor(slot/4))%5;
+    answer=island.words[index];
+    const correct=(slot+Number(level)+1)%3;
+    let offset=1+slot%4;
+    options.forEach((item,pos)=>{
+      if(pos===correct) item.textContent=answer.meaning;
+      else {
+        item.textContent=island.words[(index+offset)%5].meaning;
+        offset=offset%4+1;
+      }
+      item.classList.remove('picked');
+      item.removeAttribute('aria-disabled');
+    });
+    delete intro.dataset.answer;
+    more.hidden=true;
+    more.removeAttribute('href');
+    feedback.textContent='';
+    round.hidden=false;
+    word.textContent=answer.word;
+    schedule();
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(level) timer=setTimeout(refresh,Math.max(1,start+(date+1)*day-Date.now()));
+  }
+  function refresh(){
+    if(!level) return;
+    if(today()!==date) selectGrade(intro.querySelector('#key-grades [aria-pressed=true]'));
+    else schedule();
+  }
+  document.addEventListener('visibilitychange',refresh);
+  window.addEventListener('pageshow',refresh);
+  grades.forEach(button=>button.addEventListener('click',()=>selectGrade(button)));
   options.forEach(button=>button.addEventListener('click',()=>{
+    if(date!==today()) return refresh();
     if(intro.dataset.answer==='yes') return;
-    const correct=button.hasAttribute('data-correct');
+    const correct=button.textContent===answer.meaning;
     intro.dataset.answer=correct?'yes':'try';
     options.forEach(item=>item.classList.toggle('picked',item===button));
-    feedback.textContent=correct?'⭐ أحسنت! butterfly تعني فراشة.':'جرّب مرة أخرى. لها أجنحة ملوّنة وتحبّ الأزهار.';
-    if(correct){
-      options.forEach(item=>item.setAttribute('aria-disabled','true'));
-      intro.querySelector('#treasure-more').hidden=false;
+    if(!correct){
+      feedback.textContent='جرّب مرة أخرى. '+answer.hint;
+      return;
     }
+    feedback.textContent='⭐ أحسنت! '+answer.word+' تعني «'+answer.meaning+'».';
+    options.forEach(item=>item.setAttribute('aria-disabled','true'));
+    more.href=island.url;
+    more.textContent='أكمل مغامرتك في '+island.name+' ←';
+    more.hidden=false;
   }));
 })();
 </script>

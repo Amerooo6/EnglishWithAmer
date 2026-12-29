@@ -79,6 +79,56 @@ class AzzamTest(unittest.TestCase):
         expect(link).to_have_attribute("href", re.compile(re.escape(source) + rf"&page={page}$"))
         return link
 
+    def test_grade_treasure(self):
+        p = self.page
+        p.route("**/notices/eatizaz.json*", lambda route: route.abort())
+        p.clock.set_fixed_time("2026-12-29T05:00:00Z")
+        for grade, word, answer, island in [
+                (4, "parents", "الوالدان", "جزيرة العائلة"),
+                (5, "interesting", "مثير للاهتمام", "جزيرة الاهتمامات"),
+                (6, "butterfly", "فراشة", "جزيرة الحشرات")]:
+            p.goto(self.site)
+            expect(p.locator("#key-round")).to_be_hidden()
+            choice = p.locator(f"#key-grades [data-level='{grade}']")
+            choice.click()
+            expect(p.locator("#treasure-word")).to_have_text(word)
+            expect(p.locator("#treasure-more")).to_be_hidden()
+            opts = p.locator(".treasure-options button")
+            self.assertEqual(len(set(opts.all_text_contents())), 3)
+            opts.filter(has_not_text=answer).first.click()
+            expect(p.locator("#treasure-feedback")).to_contain_text("جرّب")
+            expect(p.locator("#treasure-more")).to_be_hidden()
+            opts.filter(has_text=answer).click()
+            expect(p.locator("#treasure-feedback")).to_contain_text("أحسنت")
+            more = p.locator("#treasure-more")
+            expect(more).to_have_attribute("href", re.compile(f"challenge.html[?]unit=g{grade}-u1&"))
+            more.click()
+            expect(p.locator("#app")).to_contain_text(island)
+
+    def test_treasure_riyadh_midnight(self):
+        p = self.page
+        p.clock.set_fixed_time("2026-12-31T20:59:59Z")
+        p.goto(self.site)
+        p.locator("#key-grades button").first.click()
+        expect(p.locator("#treasure-word")).to_have_text("climb")
+        p.locator(".treasure-options").get_by_text("أتسلّق", exact=True).click()
+        expect(p.locator("#treasure-more")).to_be_visible()
+        p.locator("#key-grades button").last.click()
+        expect(p.locator("#treasure-more")).to_be_hidden()
+        expect(p.locator("#treasure-word")).to_have_text("violin")
+        p.clock.set_fixed_time("2026-12-31T21:00:00Z")
+        p.evaluate("window.dispatchEvent(new Event('pageshow'))")
+        expect(p.locator("#treasure-word")).to_have_text("rocket")
+        expect(p.locator("#enter-first")).to_be_visible()
+        p.locator(".treasure-options").get_by_text("صاروخ", exact=True).click()
+        expect(p.locator("#treasure-more")).to_have_attribute("href", re.compile("g6-u4&"))
+        p.reload()
+        expect(p.locator("#treasure-word")).to_be_hidden()
+        p.locator("#show-game .show-go").click()
+        expect(p.locator("#key-grades")).to_be_in_viewport()
+        p.locator("#key-grades button").last.click()
+        expect(p.locator("#treasure-word")).to_have_text("rocket")
+
     def test_home_showcase(self):
         p = self.page
         p.route("**/notices/eatizaz.json*", lambda route: route.abort())
@@ -90,21 +140,11 @@ class AzzamTest(unittest.TestCase):
         expect(p.locator(".guide svg")).to_have_count(2)
         expect(p.locator("#choose-grade")).to_be_visible()
         expect(p.locator("#treasure-more")).to_be_hidden()
-        p.get_by_role("button", name="خنفساء", exact=True).click()
-        expect(p.locator("#treasure-feedback")).to_contain_text("أجنحة")
-        expect(p.locator("#treasure-more")).to_be_hidden()
-        p.get_by_role("button", name="فراشة", exact=True).click()
-        expect(p.locator("#treasure-feedback")).to_contain_text("أحسنت")
-        expect(p.locator("#treasure-more")).to_be_visible()
-        expect(p.locator("#treasure-more")).to_have_attribute(
-            "href", p.locator("#show-game .show-go").get_attribute("href"))
+        expect(p.locator("#daily")).to_have_count(0)
         video = "K-yAhH9Y4Wo"
         expect(p.locator("#show-play")).to_have_attribute(
             "href", "https://www.youtube.com/watch?v=" + video)
         expect(p.locator("#show-play")).to_have_attribute("target", "_blank")
-        p.locator("#treasure-more").click()
-        expect(p.locator("#app")).to_contain_text("جزيرة الحشرات")
-        p.goto(self.site)
         p.locator("#show-video .show-go").click()
         expect(p).to_have_url(self.site + "resources/top-goal-2-page-22/")
         expect(p.locator("iframe").first).to_have_attribute("src", re.compile(video))

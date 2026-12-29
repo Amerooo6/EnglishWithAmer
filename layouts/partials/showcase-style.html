@@ -16,7 +16,7 @@
 .treasure-hosts{display:flex;align-items:center;justify-content:center;gap:8px;max-width:740px;margin:auto}
 .first-key h1{margin:0;font-weight:800;font-size:clamp(1.5rem,5vw,2.6rem);line-height:1.4;text-wrap:balance}
 .first-key p{margin:3px 0;line-height:1.45;text-wrap:balance}
-.guide{width:clamp(74px,14vw,134px);position:absolute;top:34%;pointer-events:none;text-align:center;line-height:1.4}
+.guide{width:clamp(74px,14vw,134px);position:absolute;top:52%;transform:translateY(-38%);pointer-events:none;text-align:center;line-height:1.4}
 #guide-parrot{left:4%}
 #guide-falcon{right:4%}
 .guide div{width:100%;aspect-ratio:1;position:relative}
@@ -26,7 +26,16 @@
 .guide b{font-size:1.1em;color:#ffdb71}
 .falcon-eye{transform-origin:105px 50px}
 #treasure-question{max-width:430px;background:white;color:#17244d;border-radius:24px;margin:12px auto 0;padding:12px 14px;box-shadow:0 7px 0 #ffc93c}
-#treasure-word{font:800 2.4rem/1.3 "Baloo Bhaijaan 2",Arial,sans-serif;color:#5b3fa6;margin-bottom:6px}
+#key-grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;scroll-margin-top:140px}
+#key-grades button{display:grid;justify-items:center;align-content:center;gap:5px;font:inherit;font-weight:800;line-height:1.4;min-height:90px;border-radius:15px;cursor:pointer;border:2px solid transparent;background:#e0f1ff;color:#164a7c;padding:8px 1px}
+#key-grades button:nth-child(2){background:#d4f6e6;color:#085c47}
+#key-grades button:nth-child(3){background:#fff0d2;color:#84410d}
+#key-grades span{font-size:1.9rem;line-height:1.25}
+#key-grades button[aria-pressed=true]{background:#17244d;color:#fff;border-color:#ffc93c}
+#key-grades:has([aria-pressed=true]) button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;min-height:46px}
+#key-grades:has([aria-pressed=true]) span{font-size:1.05rem}
+#key-instruction{margin:12px 0 0;font-weight:700}
+#treasure-word{font:800 clamp(1.55rem,7vw,2.25rem)/1.3 "Baloo Bhaijaan 2",Arial,sans-serif;color:#5b3fa6;margin-bottom:6px}
 .treasure-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .treasure-options button,.show-go,#choose-grade{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:15px;font:inherit;font-weight:800;min-height:48px;padding:4px 16px;cursor:pointer;text-decoration:none}
 .treasure-options button{padding-inline:2px;background:#eef0ff;color:#17244d;box-shadow:0 4px 0 #c5c9ee}
@@ -63,7 +72,7 @@
  .show-art{border-radius:28px}
 }
 @media(max-width:819px){
- .guide{position:static;width:clamp(52px,15vw,86px);flex-shrink:0;font-size:.81rem}
+ .guide{position:static;transform:none;width:clamp(52px,15vw,86px);flex-shrink:0;font-size:.81rem}
  .guide b{white-space:nowrap}
  .treasure-hosts{justify-content:space-between;gap:4px}
  .first-key h1{font-size:clamp(1.25rem,5.2vw,2rem)}
@@ -72,7 +81,9 @@
 @media(max-width:440px){
  #treasure-intro{padding:12px 8px 20px}
  #treasure-question{padding:10px}
- .treasure-options{gap:6px}
+ .treasure-options,#key-grades{gap:6px}
+ #key-grades button{font-size:1rem}
+ .treasure-options button{line-height:1.45}
  .treasure-options button{font-size:1rem}
  #home-notices a{font-size:.9rem}
 }
