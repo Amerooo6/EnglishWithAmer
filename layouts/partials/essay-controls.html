@@ -38,7 +38,7 @@
   button.addEventListener('click',()=>{
     if(active) return stop();
     const parts=[];
-    const nodes=document.querySelectorAll('.resource-essay h1,.essay-prose p,.essay-try strong,.essay-try div');
+    const nodes=document.querySelectorAll('.resource-essay h1,.essay-prose p');
     for(const node of nodes){
       const text=node.textContent.replace(/🖊️?/gu,'').trim();
       if(!text) continue;
