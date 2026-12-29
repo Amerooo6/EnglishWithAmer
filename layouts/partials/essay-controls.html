@@ -1,0 +1,60 @@
+<div class="essay-tools">
+  <button type="button" id="read-essay" hidden>🔊 استمع للخاطرة</button>
+  {{ $text := printf "%s\n%s\n%s" .Title .Description .Permalink }}
+  <a href="https://wa.me/?text={{ $text }}" target="_blank" rel="noopener noreferrer">مشاركة عبر واتساب <span aria-hidden="true">↗</span></a>
+</div>
+<div role="status" id="essay-status"></div>
+<script>
+(() => {
+  const button=document.getElementById('read-essay');
+  const status=document.getElementById('essay-status');
+  const synth=window.speechSynthesis;
+  if(!synth || !window.SpeechSynthesisUtterance) return;
+  button.hidden=false;
+  const label=button.textContent;
+  let active, wait;
+  function stop(message=''){
+    clearTimeout(wait);
+    active=null;
+    synth.cancel();
+    button.textContent=label;
+    status.textContent=message;
+  }
+  button.addEventListener('click',()=>{
+    if(active) return stop();
+    const parts=[];
+    const nodes=document.querySelectorAll('.resource-essay h1,.essay-prose p,.essay-try strong,.essay-try div');
+    for(const node of nodes){
+      const text=node.textContent.replace(/🖊️?/gu,'').trim();
+      if(!text) continue;
+      // Short utterances keep longer paragraphs readable on mobile.
+      let chunk='';
+      for(const token of text.split(/\s+/)){
+        if(chunk && chunk.length+token.length>145){parts.push(chunk);chunk=''}
+        chunk=chunk?chunk+' '+token:token;
+        if(/[.؟!؛]$/.test(token) || (chunk.length>70 && token.endsWith('،'))){parts.push(chunk);chunk=''}
+      }
+      if(chunk)parts.push(chunk);
+    }
+    status.textContent='';
+    button.textContent='■ إيقاف القراءة';
+    const voices=synth.getVoices().filter(v=>/^ar(-|_|$)/i.test(v.lang));
+    const arabic=voices.find(v=>v.localService)||voices[0];
+    function speakNext(){
+      if(!parts.length){active=null;button.textContent=label;return}
+      const line=active=new SpeechSynthesisUtterance(parts.shift());
+      line.lang=arabic?.lang||'ar-SA';
+      if(arabic)line.voice=arabic;
+      line.rate=.92;
+      const unavailable=()=>{if(active===line)stop('تعذّرت القراءة. تأكّد من توفر صوت عربي على جهازك.')};
+      wait=setTimeout(unavailable,7000);
+      line.onstart=()=>{if(active===line)clearTimeout(wait)};
+      line.onend=()=>{if(active===line){clearTimeout(wait);speakNext()}};
+      line.onerror=unavailable;
+      synth.speak(line);
+    }
+    speakNext();
+  });
+  window.addEventListener('pagehide',()=>{if(active)stop()});
+})();
+</script>

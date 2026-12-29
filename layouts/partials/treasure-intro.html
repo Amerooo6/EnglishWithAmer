@@ -28,7 +28,13 @@
     <div id="key-round" hidden>
       <div aria-live="polite" aria-atomic="true">
         <p id="key-instruction">ما معنى كلمة اليوم؟</p>
-        <div id="treasure-word" lang="en" dir="ltr"></div>
+        <div class="key-pronounce" dir="ltr">
+          <div id="treasure-word" lang="en"></div>
+          <button type="button" id="key-hear" aria-label="استمع إلى نطق الكلمة" aria-describedby="treasure-word">
+            <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke-linejoin="round"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+          </button>
+        </div>
+        <span id="key-sound-status" dir="rtl"></span>
       </div>
       <div class="treasure-options" role="group" aria-labelledby="key-instruction treasure-word">
         {{ range seq 3 }}<button type="button"></button>{{ end }}
@@ -39,7 +45,7 @@
   </div>
   <a id="choose-grade" href="#grades" hidden>تصفّح الدروس ↓</a>
 </section>
-{{/* Read only the text fields at build time. No game audio is loaded on the homepage. */}}
+{{/* Publish individual clips from the island bank. Only request the selected clip on tap. */}}
 {{- $bank := dict -}}
 {{- range $grade := seq 4 6 -}}
   {{- $units := slice -}}
@@ -52,7 +58,10 @@
       {{- if eq .target "funny" }}{{ $hint = "يجعلك تضحك." }}{{ end -}}
       {{- if eq .target "beetle" }}{{ $hint = "حشرة لها غطاء صلب يحمي جناحيها." }}{{ end -}}
       {{- if eq .target "family" }}{{ $hint = "تضمّ الوالدين والأبناء." }}{{ end -}}
-      {{- $words = $words | append (dict "word" .target "meaning" .meaning "hint" $hint) -}}
+      {{- $prefix := "data:audio/mpeg;base64," -}}
+      {{- if not (hasPrefix .audio $prefix) }}{{ errorf "Missing word audio %s %s" $key .target }}{{ end -}}
+      {{- $clip := resources.FromString (printf "word-audio/%s-%d.mp3" $key (len $words)) (strings.TrimPrefix $prefix .audio | base64Decode) | fingerprint -}}
+      {{- $words = $words | append (dict "audio" $clip.RelPermalink "word" .target "meaning" .meaning "hint" $hint) -}}
     {{- end -}}
     {{- if ne (len $words) 5 }}{{ errorf "Expected five treasure words for %s" $key }}{{ end -}}
     {{- $version := index (slice 9 9 10 11) (sub $unit 1) -}}
@@ -71,6 +80,35 @@
   const feedback=intro.querySelector('#treasure-feedback');
   const more=intro.querySelector('#treasure-more');
   const word=intro.querySelector('#treasure-word');
+  const hear=intro.querySelector('#key-hear');
+  const notice=intro.querySelector('#key-sound-status');
+  let player;
+  function silence(){
+    if(player){
+      player.onended=player.onerror=null;
+      player.pause();
+      player=null;
+    }
+    hear.classList.remove('playing');
+    notice.textContent='';
+  }
+  hear.addEventListener('click',()=>{
+    silence();
+    if(date!==today()) return refresh();
+    const clip=player=new Audio();
+    hear.classList.add('playing');
+    const failed=()=>{
+      if(player!==clip) return;
+      silence();
+      notice.textContent='تعذّر تشغيل الصوت. اضغط للسماع مرة أخرى.';
+    };
+    clip.onerror=failed;
+    clip.onended=silence;
+    clip.src=answer.audio;
+    clip.play().catch(failed);
+  });
+  window.addEventListener('pagehide',silence);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) silence()});
   const day=86400000;
   const start=Date.parse('2026-12-29T00:00:00+03:00');
   const today=()=>Math.floor((Date.now()-start)/day);
@@ -79,6 +117,7 @@
   function selectGrade(button){
     const grade=button.dataset.level;
     if(level===grade && date===today()) return;
+    silence();
     level=grade;
     date=today();
     grades.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));

@@ -22,6 +22,7 @@
     </div>
     {{ if not $essay }}<span class="resource-symbol" aria-hidden="true">{{ $icon }}</span>{{ end }}
   </div>
+  {{ if $essay }}{{ partial "essay-controls.html" . }}{{ end }}
   <div class="resource-content{{ if $essay }} essay-prose{{ end }}">
   {{ if eq .File.ContentBaseName "wildlife-word-detectives" }}
   <p class="activity-caption">نشاط ثنائي · خمس دقائق</p>
@@ -59,6 +60,9 @@
   {{ end }}
   {{ if $info }}{{ partial "lesson-followup.html" . }}{{ end }}
   </div>
+  {{ if $essay }}{{ with .Params.try_today }}
+    <aside class="essay-try"><strong>جرّب اليوم</strong><div>{{ . }}</div></aside>
+  {{ end }}{{ end }}
   <nav class="resource-exit" aria-label="متابعة التصفّح"><a href="{{ printf "%s?%s#catalog" site.Home.RelPermalink $filter | safeURL }}"><span aria-hidden="true">→</span> {{ if $essay }}العودة إلى الخواطر{{ else if $grade }}موارد الصف {{ $grade }}{{ else }}العودة إلى {{ $section }}{{ end }}</a>
     {{ if $grade }}
       {{ $questionURL := printf "%s?grade=%s&ask=1" site.Home.RelPermalink .Params.grade }}

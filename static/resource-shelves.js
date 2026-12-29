@@ -26,6 +26,25 @@
     return;
   }
   const kind = rawKind === 'all' || Object.hasOwn(kinds, rawKind) ? rawKind : '';
+  const essays = scope==='essay' || kind==='essay';
+  const readers = document.getElementById('essay-filters');
+  readers.hidden = !essays;
+  let reader = ['teacher','parent'].includes(params.get('reader')) ? params.get('reader') : 'all';
+  function markReader(){
+    for(const button of readers.children) button.setAttribute('aria-pressed',String(button.dataset.reader===reader));
+  }
+  if(essays){
+    document.querySelector('label[for="find"]').textContent='ابحث في الخواطر التربوية';
+    document.getElementById('chips').hidden=true;
+    markReader();
+    readers.addEventListener('click',event=>{
+      if(!event.target.dataset.reader)return;
+      reader=event.target.dataset.reader;
+      markReader();
+      history.replaceState(null,'',urlFor({type:kind,query:input.value.trim()}));
+      renderPage();
+    });
+  }
   const scopeName = gradeNames[scope] ? 'الصف '+gradeNames[scope] : filters[scope];
   const grid = document.getElementById('grid');
   const pager = document.getElementById('catalog-nav');
@@ -40,6 +59,7 @@
     if (gradeNames[filter]) queryParams.set('grade',filter);
     else if (filter !== 'all') queryParams.set('s',filter);
     if (type) queryParams.set('kind',type);
+    if ((type==='essay'||filter==='essay') && reader!=='all') queryParams.set('reader',reader);
     if (query) queryParams.set('q',query);
     if (page > 1) queryParams.set('pg',page);
     const queryString = queryParams.toString();
@@ -115,7 +135,8 @@
         (text ? '<small>'+esc(text)+'</small>' : '')+'</a>';
     }
     const grade = resource.grade && resource.kind !== 'clip' ? ' · الصف '+gradeNames[resource.grade] : '';
-    const tag = '<span class="tag">'+type.icon+' '+type.label+grade+'</span>';
+    const audience = resource.audience?.map(role=>role==='teacher'?'للمعلم':'لولي الأمر').join(' و');
+    const tag = audience ? '<span class="tag">'+esc(audience)+'</span>' : '<span class="tag">'+type.icon+' '+type.label+grade+'</span>';
     const label = resource.game ? '<span class="treasure-label">'+tag+mascot+'</span>' : tag;
     return '<a class="card'+visited+'"'+attr+' style="--c:'+type.color+'">'+label+'<h3>'+displayTitle(resource)+'</h3>'+
       (text ? '<p>'+esc(text)+'</p>' : '')+'</a>';
@@ -162,6 +183,7 @@
     const words = normalize(query).replace(/(?:^|\s)(?:ص|صفحة|صفحه|page)\s*(?=[0-9])/g,' ').split(/\s+/).filter(Boolean);
     const catalog = query && !kind ? [...guides,...scoped] : scoped;
     const rows = (kind==='rev' || query ? [...reviews,...catalog] : catalog).filter(row => {
+      if (essays && (row.kind!=='essay'||(reader!=='all' && !row.audience?.includes(reader)))) return false;
       if (kind && kind!=='all' && kind!==row.kind) return false;
       const names = row.grade ? 'Top Goal '+row.grade+' TG'+row.grade+' توب قول '+row.grade+' توب جول '+row.grade+' الصف '+gradeNames[row.grade]+' الابتدائي انجليزي اللغة الإنجليزية' : '';
       const intent = row.kind==='clip' ? 'شرح دروس الانجليزي فيديو' : reviews.includes(row) ? 'مراجعة مراجعات اختبار اختبارات الوحدات' : '';

@@ -35,7 +35,11 @@
 #key-grades:has([aria-pressed=true]) button{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;min-height:46px}
 #key-grades:has([aria-pressed=true]) span{font-size:1.05rem}
 #key-instruction{margin:12px 0 0;font-weight:700}
-#treasure-word{font:800 clamp(1.55rem,7vw,2.25rem)/1.3 "Baloo Bhaijaan 2",Arial,sans-serif;color:#5b3fa6;margin-bottom:6px}
+.key-pronounce{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 9px;margin:3px 0 9px}
+#key-hear{display:grid;place-items:center;width:44px;height:44px;padding:0;color:#513594;background:#eee9ff;border:0;border-radius:50%;cursor:pointer}
+#key-hear.playing{color:#fff;background:#5b3fa6}
+#key-sound-status:not(:empty){display:block;color:#902109;font-size:.9rem;margin-bottom:.5rem}
+#treasure-word{font:800 clamp(1.55rem,7vw,2.25rem)/1.3 "Baloo Bhaijaan 2",Arial,sans-serif;color:#5b3fa6;overflow-wrap:anywhere}
 .treasure-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .treasure-options button,.show-go,#choose-grade{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:15px;font:inherit;font-weight:800;min-height:48px;padding:4px 16px;cursor:pointer;text-decoration:none}
 .treasure-options button{padding-inline:2px;background:#eef0ff;color:#17244d;box-shadow:0 4px 0 #c5c9ee}

@@ -18,7 +18,9 @@
   {{- $info := partial "lesson-info.html" . -}}
   {{- $description := .Description -}}
   {{- if and (eq $type "essay") (not $description) -}}{{- $description = .Plain | truncate 95 -}}{{- end -}}
-  {{- $rows = $rows | append (dict "kind" $type "grade" $grade "unit" .Params.unit "title" $title "pages" .Params.pages "topic" $info.topic "subject" $info.unit "description" $description "url" .RelPermalink) -}}
+  {{- $row := dict "kind" $type "grade" $grade "unit" .Params.unit "title" $title "pages" .Params.pages "topic" $info.topic "subject" $info.unit "description" $description "url" .RelPermalink -}}
+  {{- if eq $type "essay" }}{{ $row = merge $row (dict "audience" .Params.audience) }}{{ end -}}
+  {{- $rows = $rows | append $row -}}
 {{- end -}}
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -234,6 +236,11 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
   <a class="review-entry" id="grade-review" href="{{ "camp/" | relURL }}" hidden><span aria-hidden="true">🎯</span> المراجعة الشاملة</a>
   <label for="find">ابحث باسم الدرس أو رقم الصفحة</label><input type="search" id="find" dir="auto">
   <div class="chips" id="chips" role="group" aria-label="تصفية الموارد"></div>
+  <div id="essay-filters" role="group" aria-label="الخواطر حسب القارئ" hidden>
+    <button type="button" data-reader="all">الكل</button>
+    <button type="button" data-reader="teacher">للمعلم</button>
+    <button type="button" data-reader="parent">لولي الأمر</button>
+  </div>
   <div id="grid" class="shelves"></div>
   <nav id="catalog-nav" class="catalog-nav" aria-label="تصفّح بقية الموارد"></nav>
 </section>

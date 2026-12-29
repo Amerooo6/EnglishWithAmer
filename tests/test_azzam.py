@@ -79,6 +79,56 @@ class AzzamTest(unittest.TestCase):
         expect(link).to_have_attribute("href", re.compile(re.escape(source) + rf"&page={page}$"))
         return link
 
+    def test_word_audio_on_request(self):
+        p = self.page
+        p.route("**/notices/eatizaz.json*", lambda route: route.abort())
+        p.clock.set_fixed_time("2026-12-29T05:00:00Z")
+        paths = []
+        p.on("request", lambda req: paths.append(req.url) if "/word-audio/" in req.url else None)
+        p.goto(self.site)
+        p.locator("#key-grades [data-level='4']").click()
+        self.assertFalse(paths)
+        with p.expect_response(re.compile(r"/word-audio/g4-u1-1[.].*mp3")) as response:
+            p.click("#key-hear")
+        self.assertTrue(response.value.ok)
+        p.locator("#key-grades [data-level='6']").click()
+        expect(p.locator("#key-hear")).not_to_have_class("playing")
+        expect(p.locator("#key-sound-status")).to_be_empty()
+
+    def test_repeat_is_optional_and_scoped(self):
+        p = self.page
+        p.goto(self.site + "challenge.html?unit=g4-u1")
+        p.locator("button.go").first.click()
+        p.evaluate("""() => {
+           navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('', 'NotAllowedError'));
+        }""")
+        p.click("#recordWord")
+        expect(p.locator("#micNote")).to_contain_text("المتابعة")
+        p.evaluate("""() => {
+           navigator.mediaDevices.getUserMedia = () => new Promise(resolve => {
+             window.grantLate = () => resolve({getTracks:()=>[{stop:()=>window.wasStopped=true}]});
+           });
+        }""")
+        p.click("#recordWord")
+        p.click(".card-nav .go")
+        p.evaluate("grantLate()")
+        p.wait_for_function("window.wasStopped")
+        expect(p.locator("#myVoice")).to_be_hidden()
+        expect(p.locator("#recordWord")).to_contain_text("سجّل صوتك")
+
+    def test_essay_reader(self):
+        p = self.page
+        p.route("**/notices/eatizaz.json*", lambda route: route.abort())
+        p.goto(self.site + "?s=essay#catalog")
+        p.click("[data-reader=teacher]")
+        expect(p.locator("#grid")).to_contain_text("همسة تربوية")
+        expect(p.locator("#grid")).not_to_contain_text("الثقة التي يجب")
+        p.click("[data-reader=parent]")
+        p.click('#grid a[href*="/trust/"]')
+        expect(p.locator(".essay-try")).to_contain_text("جرّب اليوم")
+        self.assertTrue(p.evaluate("""() => new URL(document.querySelector('.essay-tools a').href)
+            .searchParams.get('text').endsWith(document.querySelector('link[rel=canonical]').href)"""))
+
     def test_grade_treasure(self):
         p = self.page
         p.route("**/notices/eatizaz.json*", lambda route: route.abort())
