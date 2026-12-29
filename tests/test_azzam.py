@@ -85,20 +85,27 @@ class AzzamTest(unittest.TestCase):
         p.clock.set_fixed_time("2026-12-30T20:59:59Z")
         p.goto(self.site)
         expect(p.locator("#show-video")).to_be_visible()
-        expect(p.locator("#showcase iframe")).to_have_count(0)
-        expect(p.locator(".show-menu [aria-controls=show-peek]")).to_be_hidden()
+        expect(p.locator("#show-peek")).to_be_hidden()
+        expect(p.locator("#show-game")).to_be_visible()
+        expect(p.locator(".guide svg")).to_have_count(2)
+        expect(p.locator("#choose-grade")).to_be_visible()
+        expect(p.locator("#treasure-more")).to_be_hidden()
+        p.get_by_role("button", name="خنفساء", exact=True).click()
+        expect(p.locator("#treasure-feedback")).to_contain_text("أجنحة")
+        expect(p.locator("#treasure-more")).to_be_hidden()
+        p.get_by_role("button", name="فراشة", exact=True).click()
+        expect(p.locator("#treasure-feedback")).to_contain_text("أحسنت")
+        expect(p.locator("#treasure-more")).to_be_visible()
+        expect(p.locator("#treasure-more")).to_have_attribute(
+            "href", p.locator("#show-game .show-go").get_attribute("href"))
         video = "K-yAhH9Y4Wo"
-        expect(p.locator("#show-video a").last).to_have_attribute(
+        expect(p.locator("#show-play")).to_have_attribute(
             "href", "https://www.youtube.com/watch?v=" + video)
-        p.locator("#show-play").click()
-        expect(p.locator("#showcase iframe")).to_have_attribute(
-            "src", re.compile(r"^https://www\.youtube-nocookie\.com/embed/" + video + r"\?"))
-        p.locator("[aria-controls=show-game]").click()
-        expect(p.locator("#showcase iframe")).to_have_count(0)
-        p.locator("#show-game .show-actions a").click()
+        expect(p.locator("#show-play")).to_have_attribute("target", "_blank")
+        p.locator("#treasure-more").click()
         expect(p.locator("#app")).to_contain_text("جزيرة الحشرات")
         p.goto(self.site)
-        p.locator("#show-video a").first.click()
+        p.locator("#show-video .show-go").click()
         expect(p).to_have_url(self.site + "resources/top-goal-2-page-22/")
         expect(p.locator("iframe").first).to_have_attribute("src", re.compile(video))
         p.clock.set_fixed_time("2026-12-30T21:00:00Z")
@@ -113,11 +120,19 @@ class AzzamTest(unittest.TestCase):
         p.clock.set_fixed_time("2026-12-31T21:00:00Z")
         p.reload()
         expect(p.locator("#showcase")).to_be_visible()
+        expect(p.locator("#choose-grade")).to_be_hidden()
         expect(p.locator(".door-second a")).to_have_count(0)
+        self.assertTrue(p.evaluate("""() => {
+          const pos = s => document.querySelector(s).getBoundingClientRect()
+          return pos('#treasure-intro').bottom <= pos('.doors').top &&
+                 pos('#enter-first').top === pos('.door-second').top &&
+                 pos('.doors').bottom <= pos('#showcase').top
+        }"""))
         p.locator("#home-notices a").click()
         expect(p.locator("#exam-plan")).to_be_in_viewport()
         p.locator("#enter-first").click()
         expect(p.locator("#showcase")).to_be_hidden()
+        expect(p.locator("#treasure-intro")).to_be_hidden()
         p.goto(self.site + "?grade=4#catalog")
         expect(p.locator("#showcase")).to_be_hidden()
         p.clock.set_fixed_time("2027-01-06T21:00:00Z")

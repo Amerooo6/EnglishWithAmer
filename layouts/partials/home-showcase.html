@@ -4,99 +4,55 @@
 {{ $video := "" }}
 {{ if $videos }}{{ $video = index (index $videos 0) 1 }}{{ end }}
 {{ $island := index (findRE "(?s)<svg viewBox=\"0 0 700 252\".*?</svg>" (readFile "static/challenge.html") 1) 0 }}
-<div id="home-notices" hidden>
-  <a href="#exam-plan">🎯 المراجعة الشاملة ↓</a>
-  <button class="term-teaser" type="button" aria-controls="show-peek"><span aria-hidden="true">✦</span> قريبًا… الفصل الدراسي الثاني</button>
-</div>
 <section id="showcase" hidden aria-label="جولة في المكتبة">
-  <div class="show-menu" role="group" aria-label="ماذا تحب أن تجرّب؟">
-    <button aria-controls="show-video" aria-pressed="true">درس فيديو</button>
-    <button aria-controls="show-game" aria-pressed="false">رحلة الكنز</button>
-    <button aria-controls="show-peek" aria-pressed="false" hidden>✦ تشويقة</button>
-  </div>
-  <div class="show-panel" id="show-video">
-    <div class="show-art">
-      <button id="show-play" aria-label="شغّل درس أجزاء المنزل هنا" data-video="{{ $video }}" {{ if not $video }}hidden{{ end }}>
-        {{ partial "show-house.html" . }}
-        <span aria-hidden="true"><svg viewBox="0 0 36 36" width="32" height="32"><path d="M11 6 31 18 11 30Z" fill="#fff"/></svg></span>
-      </button>
-      <div id="show-player"></div>
-    </div>
+  <section class="show-panel" id="show-video">
+    <a class="show-art" id="show-play" href="{{ if $video }}https://www.youtube.com/watch?v={{ $video }}{{ else }}{{ $lesson.RelPermalink }}{{ end }}" target="_blank" rel="noopener" aria-label="شاهد درس أجزاء المنزل على يوتيوب">
+      {{ partial "show-house.html" . }}
+      <span aria-hidden="true"><svg viewBox="0 0 36 36" width="32" height="32"><path d="M11 6 31 18 11 30Z" fill="#fff"/></svg></span>
+    </a>
     <div class="show-copy">
-      <small>الفصل الأول · الصف الخامس</small>
+      <small>الصف الخامس، الفصل الأول</small>
       <h2>كيف تصف منزلك بالإنجليزية؟</h2>
-      <p>افتح الصفحتين <bdi>22–23</bdi> وجرّب وصف غرفتك.</p>
-      <div class="show-actions">
-        <a href="{{ $lesson.RelPermalink }}">افتح الدرس</a>
-        {{ if $video }}<a href="https://www.youtube.com/watch?v={{ $video }}" target="_blank" rel="noopener">شاهد على يوتيوب ↗</a>{{ end }}
-      </div>
+      <p>شاهد، ثم افتح الصفحتين <bdi>22–23</bdi> وصِف غرفتك.</p>
+      <a class="show-go" href="{{ $lesson.RelPermalink }}">افتح الدرس</a>
     </div>
-  </div>
-  <div class="show-panel" id="show-game" hidden>
+  </section>
+  <section class="show-panel" id="show-game">
     <a class="show-art" href="{{ "challenge.html" | relURL }}?unit=g6-u1&amp;v=9" aria-label="العب رحلة الكنز في جزيرة الحشرات" tabindex="-1">
       {{ $island | replaceRE "(id=\"|#)(tree|o)(\"|\\))" "${1}show-${2}${3}" | safeHTML }}
     </a>
     <div class="show-copy">
-      <small>الفصل الأول · الصف السادس</small>
+      <small>الصف السادس، الفصل الأول</small>
       <h2>ما سرّ جزيرة الحشرات؟</h2>
-      <p>بين الفراشة والخنفساء كلمات تقودك إلى الكنز. اجمعها لتفتح جزيرة القواعد!</p>
-      <div class="show-actions"><a href="{{ "challenge.html" | relURL }}?unit=g6-u1&amp;v=9">ابدأ المغامرة ←</a></div>
+      <p>اجمع الكلمات لتفتح جزيرة القواعد.</p>
+      <a class="show-go" href="{{ "challenge.html" | relURL }}?unit=g6-u1&amp;v=9">ابدأ المغامرة</a>
     </div>
-  </div>
-  <div class="show-panel" id="show-peek" hidden>
+  </section>
+  <section class="show-panel" id="show-peek" tabindex="-1" hidden>
     <div class="show-art">{{ partial "show-falls.html" . }}</div>
     <div class="show-copy">
-      <small>قريبًا في الفصل الثاني · الصف الرابع</small>
+      <small>الصف الرابع، قريبًا في الفصل الثاني</small>
       <h2>إلى أين تأخذنا قطرة الماء؟</h2>
       <div id="show-line" aria-live="polite" aria-atomic="true">
         <p><b lang="en" dir="ltr">mountain</b> · جبل</p>
         <p lang="en" dir="ltr">I start on a mountain.</p>
       </div>
-      <div class="show-actions"><button id="show-next">تتبّع القطرة ←</button></div>
+      <button type="button" class="show-go" id="show-next">تتبّع القطرة</button>
     </div>
-  </div>
+  </section>
 </section>
 <script>
 (() => {
   const root=document.getElementById('showcase');
-  const buttons=root.querySelectorAll('.show-menu button');
-  const teaser=document.querySelector('#home-notices .term-teaser');
-  teaser.addEventListener('click',()=>{
-    const peek=root.querySelector('[aria-controls="show-peek"]');
-    if(!peek.hidden){peek.click();peek.focus();}
-  });
-  const play=root.querySelector('#show-play');
-  const player=root.querySelector('#show-player');
-  function stop() {
-    player.replaceChildren();
-    play.hidden=!play.dataset.video;
-  }
-  root.addEventListener('dismiss',stop);
-  buttons.forEach(button=>button.addEventListener('click',()=>{
-    if(button.getAttribute('aria-pressed')==='true') return;
-    stop();
-    buttons.forEach(item=>{
-      item.setAttribute('aria-pressed',String(item===button));
-      document.getElementById(item.getAttribute('aria-controls')).hidden=item!==button;
-    });
-  }));
-  play.addEventListener('click',()=>{
-    if(!play.dataset.video) return;
-    const screen=document.createElement('iframe');
-    screen.title='أجزاء المنزل وتصميمه · Top Goal 2';
-    screen.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
-    screen.allowFullscreen=true;
-    screen.referrerPolicy='strict-origin-when-cross-origin';
-    screen.src='https://www.youtube-nocookie.com/embed/'+play.dataset.video+'?playsinline=1&autoplay=1';
-    play.hidden=true;
-    player.replaceChildren(screen);
-    screen.focus({preventScroll:true});
+  document.querySelector('.term-teaser').addEventListener('click',()=>{
+    const peek=root.querySelector('#show-peek');
+    if(!peek.hidden){peek.focus({preventScroll:true});peek.scrollIntoView({block:'center'});}
   });
   const line=root.querySelector('#show-line');
   const next=root.querySelector('#show-next');
   const scenes=[
-    ['mountain','جبل','I start on a mountain.','تتبّع القطرة ←'],
-    ['waterfall','شلّال','I rush down a waterfall.','أين تستقرّ القطرة؟ ←'],
+    ['mountain','جبل','I start on a mountain.','تتبّع القطرة'],
+    ['waterfall','شلّال','I rush down a waterfall.','أين تستقرّ القطرة؟'],
     ['lake','بحيرة','I flow into a lake.','أعد الرحلة ↺']
   ];
   let stage=0;

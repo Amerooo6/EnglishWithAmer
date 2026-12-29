@@ -1,20 +1,20 @@
 <main id="term-gate" aria-labelledby="term-title">
   <h1 id="term-title">اختر الفصل الدراسي</h1>
-  <div class="doors">
+  <div class="doors" role="navigation" aria-label="الفصل الدراسي">
     <a class="door door-first" href="?term=1" id="enter-first">
       {{ partial "school-door.html" true }}
       <span class="door-copy">
-        <strong>الفصل الدراسي الأول</strong>
+        <strong>الفصل الأول</strong>
         <span>الوحدات ١ – ٤</span>
-        <b>ادخل واختر صفّك <span aria-hidden="true">←</span></b>
+        <b>ادخل واختر صفّك</b>
       </span>
     </a>
     <div class="door door-second" role="group" aria-disabled="true" aria-label="الفصل الدراسي الثاني، قريبًا">
       {{ partial "school-door.html" false }}
       <span class="door-copy">
-        <strong>الفصل الدراسي الثاني</strong>
+        <strong>الفصل الثاني</strong>
         <span>الوحدات ٥ – ٨</span>
-        <b>قريبًا… نُجهّز الدروس</b>
+        <b>قريبًا</b>
       </span>
     </div>
   </div>

@@ -14,17 +14,18 @@
       || ['#grades','#catalog','#course-index'].includes(location.hash);
     const inside = requested.length ? requested.length===1 && requested[0]==='1' : legacy;
     root.dataset.termView = now < teaser ? 'original' : now < launch ? 'teaser' : inside ? 'first' : 'doors';
+    const home = !requested.length && !legacy;
+    root.toggleAttribute('data-landing',home);
     const feature = document.getElementById('showcase');
     if(feature){
-      const home = !requested.length && !legacy;
-      if(!home && !feature.hidden) feature.dispatchEvent(new Event('dismiss'));
       feature.hidden = !home;
+      document.getElementById('treasure-intro').hidden = !home;
       document.getElementById('home-notices').hidden = !home;
-      const peek = feature.querySelector('[aria-controls="show-peek"]');
-      peek.hidden = now < teaser;
-      if(peek.hidden && peek.getAttribute('aria-pressed')==='true') {
-        feature.querySelector('[aria-controls="show-video"]').click();
-      }
+      document.getElementById('show-peek').hidden = now < teaser;
+      document.getElementById('choose-grade').hidden = now >= launch;
+      // Until the doors open, keep grade selection and exam prep above the trail.
+      const target = document.getElementById(now < launch ? 'home-intro' : 'trail-mount');
+      if(target && feature.parentElement!==target) target.append(feature);
     }
     const poster = document.getElementById('exam-plan');
     if (poster && document.getElementById('bot')) {
@@ -61,23 +62,14 @@
 [data-term-view="doors"] :is(#first-library,#fab,#bot,.resource-index,.library-stars){display:none!important}
 [data-term-view="first"] .term-path{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1rem;margin-bottom:12px;padding:0 .85rem;background:var(--card);border:1px solid var(--line);border-radius:16px}
 .term-path a{display:inline-flex;align-items:center;min-height:46px;text-decoration:underline;text-underline-offset:4px;font-weight:700}
-#term-title{text-align:center;line-height:1.6;font-size:clamp(1.55rem,4vw,2.25rem);margin:clamp(1.5rem,5vh,4rem) 0 1.2rem;font-weight:900}
-.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-bottom:1.5rem}
-.door{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem;padding:clamp(18px,3.5vw,36px) 10px;border:2px solid;border-radius:26px;box-shadow:0 5px 0 var(--edge);text-align:center}
-.door-first{background:linear-gradient(140deg,#f2fff7,#c2efe0);color:#07594c;--edge:#79c5ab;border-color:#3b9e81}
-.door-second{background:linear-gradient(140deg,#faf9ff,#e3e4f8);color:#484979;--edge:#c4c8e3;border-color:#b5b9d9}
+#term-title{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0 30px}
+.door{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:3px solid #0b7a75;border-radius:26px;padding:14px 4px;text-align:center;color:#066965;box-shadow:0 6px 0 #0b7a75}
+.door-second{color:#50547e;border-color:#9196bb;border-style:dashed;box-shadow:none}
 .door-first:focus-visible{outline:4px solid #d7830c;outline-offset:4px}
-.school-door{width:clamp(90px,13vw,136px);flex:none}
-.door-copy{display:grid;justify-items:center;font-size:1rem;font-weight:700}
-.door-copy strong{font-size:clamp(1.13rem,2.2vw,1.45rem);font-weight:900}
-.door-copy b{display:inline-flex;justify-content:center;align-items:center;min-height:44px;gap:.5em;margin-top:.8rem;padding:.25rem .9rem;border-radius:14px;font-weight:800;background:#fff9}
-.door-first b{background:#07594c;color:white}
-@media(max-width:700px){
-  .doors{grid-template-columns:1fr}
-  .door{flex-wrap:nowrap;gap:clamp(.6rem,5vw,2rem);padding:1.2rem .5rem}
-  .door-copy{justify-items:start;text-align:start;font-size:.94rem}
-  .school-door{width:clamp(68px,24vw,108px)}
-  .door-copy b{margin-top:.55rem;padding-inline:.7rem}
-  .term-path{font-size:.9rem}
-}
+.school-door{display:block;width:clamp(70px,21vw,108px);margin:0 auto 5px}
+.door-copy{display:grid;line-height:1.55;font-size:clamp(.88rem,3.7vw,1.08rem)}
+.door-copy strong{font-size:clamp(1.03rem,4.6vw,1.35rem);font-weight:800}
+.door-copy b{font-weight:800}
+@media(max-width:700px){.term-path{font-size:.9rem}}
 </style>

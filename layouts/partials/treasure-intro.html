@@ -1,0 +1,49 @@
+<div id="home-notices" hidden>
+  <a href="#exam-plan">🎯 المراجعة الشاملة ↓</a>
+  <button class="term-teaser" type="button" aria-controls="show-peek"><span aria-hidden="true">✦</span> قريبًا… الفصل الدراسي الثاني</button>
+</div>
+<section id="treasure-intro" aria-labelledby="treasure-title" hidden>
+  <div class="treasure-hosts">
+    <div class="guide" id="guide-falcon">
+      <div>{{ partial "azzam-falcon.html" . }}</div>
+      <b>عزّام</b>
+    </div>
+    <div class="first-key">
+      <h1 id="treasure-title">هل تستطيع فتح الكنز؟</h1>
+      <p id="treasure-prompt">جرّب أول مفتاح. ما معنى هذه الكلمة؟</p>
+    </div>
+    <div class="guide" id="guide-parrot">
+      <div>{{ partial "azma-parrot.html" . }}</div>
+      <b>أبو عَزْمة</b>
+    </div>
+  </div>
+  <div id="treasure-question" role="group" aria-labelledby="treasure-prompt treasure-word">
+    <div id="treasure-word" lang="en" dir="ltr">butterfly</div>
+    <div class="treasure-options">
+      <button type="button">خنفساء</button>
+      <button type="button" data-correct>فراشة</button>
+      <button type="button">نحلة</button>
+    </div>
+    <p id="treasure-feedback" role="status" aria-atomic="true"></p>
+    <a class="show-go" id="treasure-more" href="{{ "challenge.html" | relURL }}?unit=g6-u1&amp;v=9" hidden>أكمل رحلة الكنز</a>
+  </div>
+  <a id="choose-grade" href="#grades" hidden>اختر صفّك ↓</a>
+</section>
+<script>
+(() => {
+  const intro=document.getElementById('treasure-intro');
+  const options=intro.querySelectorAll('.treasure-options button');
+  const feedback=intro.querySelector('#treasure-feedback');
+  options.forEach(button=>button.addEventListener('click',()=>{
+    if(intro.dataset.answer==='yes') return;
+    const correct=button.hasAttribute('data-correct');
+    intro.dataset.answer=correct?'yes':'try';
+    options.forEach(item=>item.classList.toggle('picked',item===button));
+    feedback.textContent=correct?'⭐ أحسنت! butterfly تعني فراشة.':'جرّب مرة أخرى. لها أجنحة ملوّنة وتحبّ الأزهار.';
+    if(correct){
+      options.forEach(item=>item.setAttribute('aria-disabled','true'));
+      intro.querySelector('#treasure-more').hidden=false;
+    }
+  }));
+})();
+</script>
