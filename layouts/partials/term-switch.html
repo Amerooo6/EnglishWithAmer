@@ -14,6 +14,18 @@
       || ['#grades','#catalog','#course-index'].includes(location.hash);
     const inside = requested.length ? requested.length===1 && requested[0]==='1' : legacy;
     root.dataset.termView = now < teaser ? 'original' : now < launch ? 'teaser' : inside ? 'first' : 'doors';
+    const feature = document.getElementById('showcase');
+    if(feature){
+      const home = !requested.length && !legacy;
+      if(!home && !feature.hidden) feature.dispatchEvent(new Event('dismiss'));
+      feature.hidden = !home;
+      document.getElementById('home-notices').hidden = !home;
+      const peek = feature.querySelector('[aria-controls="show-peek"]');
+      peek.hidden = now < teaser;
+      if(peek.hidden && peek.getAttribute('aria-pressed')==='true') {
+        feature.querySelector('[aria-controls="show-video"]').click();
+      }
+    }
     const poster = document.getElementById('exam-plan');
     if (poster && document.getElementById('bot')) {
       const gate = root.dataset.termView==='doors';
@@ -37,7 +49,7 @@
 </script>
 <style>
 .term-teaser,#term-gate,.term-path{display:none}
-[data-term-view="teaser"] .term-teaser{display:flex;gap:.5em;align-items:center;width:fit-content;max-width:100%;margin:0 auto .6rem 0;padding:.28rem .85rem;border:1px solid #bcb6ea;background:#f3efff;color:#443687;border-radius:30px;font-size:.9rem;font-weight:800}
+[data-term-view="teaser"] .term-teaser{display:flex;gap:.5em;align-items:center;width:fit-content;max-width:100%;margin:0;font:inherit;cursor:pointer;padding:.28rem .85rem;border:1px solid #bcb6ea;background:#f3efff;color:#443687;border-radius:30px;font-size:.9rem;font-weight:800}
 .term-teaser span{font-size:1.2rem}
 @media(prefers-reduced-motion:no-preference){
   .term-teaser span{animation:term-spark 1.6s ease-in-out 2}

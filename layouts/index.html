@@ -176,11 +176,13 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 @media(max-width:600px){#exam-plan li{flex-basis:100%}#exam-plan ol{gap:6px}}
 </style>
 {{ partial "term-switch.html" . }}
+{{ partial "showcase-style.html" . }}
 </head>
 <body>
 <div class="wrap">
 {{ partial "library-header.html" . }}
 
+{{ partial "home-showcase.html" . }}
 {{ partial "term-doors.html" . }}
 <main id="first-library">
 <div id="home-intro">
@@ -206,6 +208,7 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
     clearTimeout(timer);
     const left=end-Date.now();
     poster.hidden=left<=0;
+    document.querySelector('#home-notices a').hidden=poster.hidden;
     if(left>0) timer=setTimeout(updatePoster,Math.min(left,86400000));
   }
   updatePoster();

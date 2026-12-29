@@ -79,6 +79,52 @@ class AzzamTest(unittest.TestCase):
         expect(link).to_have_attribute("href", re.compile(re.escape(source) + rf"&page={page}$"))
         return link
 
+    def test_home_showcase(self):
+        p = self.page
+        p.route("**/notices/eatizaz.json*", lambda route: route.abort())
+        p.clock.set_fixed_time("2026-12-30T20:59:59Z")
+        p.goto(self.site)
+        expect(p.locator("#show-video")).to_be_visible()
+        expect(p.locator("#showcase iframe")).to_have_count(0)
+        expect(p.locator(".show-menu [aria-controls=show-peek]")).to_be_hidden()
+        video = "K-yAhH9Y4Wo"
+        expect(p.locator("#show-video a").last).to_have_attribute(
+            "href", "https://www.youtube.com/watch?v=" + video)
+        p.locator("#show-play").click()
+        expect(p.locator("#showcase iframe")).to_have_attribute(
+            "src", re.compile(r"^https://www\.youtube-nocookie\.com/embed/" + video + r"\?"))
+        p.locator("[aria-controls=show-game]").click()
+        expect(p.locator("#showcase iframe")).to_have_count(0)
+        p.locator("#show-game .show-actions a").click()
+        expect(p.locator("#app")).to_contain_text("جزيرة الحشرات")
+        p.goto(self.site)
+        p.locator("#show-video a").first.click()
+        expect(p).to_have_url(self.site + "resources/top-goal-2-page-22/")
+        expect(p.locator("iframe").first).to_have_attribute("src", re.compile(video))
+        p.clock.set_fixed_time("2026-12-30T21:00:00Z")
+        p.goto(self.site)
+        p.locator(".term-teaser").click()
+        expect(p.locator("#show-peek")).to_be_visible()
+        expect(p.locator("#show-peek a")).to_have_count(0)
+        for word in ["mountain", "waterfall", "lake", "mountain"]:
+            expect(p.locator("#show-line b")).to_have_text(word)
+            expect(p.locator("#show-line p[lang=en]")).to_contain_text(word)
+            p.locator("#show-next").click()
+        p.clock.set_fixed_time("2026-12-31T21:00:00Z")
+        p.reload()
+        expect(p.locator("#showcase")).to_be_visible()
+        expect(p.locator(".door-second a")).to_have_count(0)
+        p.locator("#home-notices a").click()
+        expect(p.locator("#exam-plan")).to_be_in_viewport()
+        p.locator("#enter-first").click()
+        expect(p.locator("#showcase")).to_be_hidden()
+        p.goto(self.site + "?grade=4#catalog")
+        expect(p.locator("#showcase")).to_be_hidden()
+        p.clock.set_fixed_time("2027-01-06T21:00:00Z")
+        p.goto(self.site)
+        expect(p.locator("#home-notices a")).to_be_hidden()
+        expect(p.locator("#showcase")).to_be_visible()
+
     def test_term_doors_riyadh_and_existing_shortcuts(self):
         p = self.page
         p.clock.set_fixed_time('2026-12-30T20:59:59Z')
