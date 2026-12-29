@@ -78,9 +78,6 @@ h2{font-size:1.3rem;font-weight:900;margin:30px 0 12px}
 .tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .tile{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:var(--sh);transition:transform .2s}
 .tile:hover{transform:translateY(-3px)}.tile .e{font-size:2rem}.tile b{display:block}.tile small{color:var(--mute)}
-.daily{background:var(--card);border:3px dashed #9b51e0;border-radius:24px;padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.daily .e{font-size:2.6rem}.daily div{flex:1;min-width:200px}.daily small{color:#9b51e0;font-weight:800}.daily b{display:block;font-size:1.15rem}
-.daily .go{background:#9b51e0;color:#fff;padding:10px 22px;border-radius:99px;font-weight:800}
 .prog{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px;box-shadow:var(--sh)}
 .bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#f2994a);border-radius:99px;transition:width .6s}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
@@ -110,7 +107,7 @@ footer{text-align:center;color:var(--mute);margin:40px 0 90px;font-size:.9rem}fo
 #f button{background:#7b5cf0;color:#fff;border:0;border-radius:99px;font:inherit;font-weight:800;padding:0 16px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 #find{display:block;width:100%;padding:.7rem 1rem;margin:.4rem 0 1rem;border-radius:1rem;border:2px solid var(--line);color:var(--ink);background:var(--card);font:inherit}
-@media(max-width:600px){.hero{padding:16px;gap:8px}.owl{width:76px}.bubble,.fl{display:none}.grades{grid-template-columns:1fr}.grade{padding:12px 18px}.grade .em{float:left;font-size:2rem}.grade i{margin-top:2px}.daily div{min-width:0}.grid{grid-template-columns:1fr}#bot{max-height:72dvh}}
+@media(max-width:600px){.hero{padding:16px;gap:8px}.owl{width:76px}.bubble,.fl{display:none}.grades{grid-template-columns:1fr}.grade{padding:12px 18px}.grade .em{float:left;font-size:2rem}.grade i{margin-top:2px}.grid{grid-template-columns:1fr}#bot{max-height:72dvh}}
 #f[hidden]{display:none}.qs{max-height:23dvh;overflow-y:auto}.qs button{min-height:44px}.m a{text-decoration:underline}.m[lang=en]{text-align:left}.book-sources{margin-block:1.6rem}.book-sources summary{cursor:pointer;font-weight:800;padding:.7rem}.book-sources nav{margin-top:.5rem}#msgs{min-height:5rem}.m{flex:none}#bot{max-height:min(37rem,76dvh)}
 footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:.2em}#reader{width:min(64rem,96vw);max-width:96vw;padding:.75rem;border:0;border-radius:1rem;color:inherit}#reader::backdrop{background:#16283dd9}#reader header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}#reader header>*{margin:.25rem}#reader iframe{width:100%;height:68vh;height:68dvh;border:0}#reader button{font:inherit;cursor:pointer;padding:.55rem .8rem}
 /* Compact resource previews and the focused list reached by “المزيد”. */
@@ -255,7 +252,6 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 <h2>🏆 رحلتك</h2>
 <div class="prog"><b id="lvl"></b><div class="bar"><i id="bar" style="width:0"></i></div><small id="nxt"></small></div>
 
-<h2>🌟 تحدّي اليوم</h2><div class="daily" id="daily"></div>
 </div>
 </main>
 <footer><details class="resource-index" style="text-align:start;margin-block:1rem"><summary>فهرس الدروس والموارد التعليمية</summary><ul>{{ range sort $firstIndex "Title" }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></details><p><a href="{{ printf "%s?direct" site.Params.telegram }}">💬 ملاحظات واقتراحات وإبلاغ عن خطأ</a></p><p><a class="support-link" href="#support-choices" data-support-chooser>للمساهمة في دعم المحتوى التعليمي الرقمي</a></p><bdi lang="en">English with teacher Amer Alhelali</bdi></footer>
@@ -284,8 +280,6 @@ function prog(){var n=done.length,l=LV[0],nx=null;LV.forEach(function(v){if(n>=v
  document.getElementById("bar").style.width=(nx?Math.round((n-l[0])/(nx[0]-l[0])*100):100)+"%";
  document.getElementById("nxt").textContent=nx?"باقي "+(nx[0]-n)+" نجوم لتصل إلى «"+nx[1].replace(/^\S+\s/,"")+"»":"أنت في القمة! 🎊"}
 document.getElementById("grid").addEventListener("click",function(e){var a=e.target.closest("a[data-s]");if(a&&done.indexOf(a.dataset.s)<0){done.push(a.dataset.s);save();prog();confetti()}});
-var activities=libraryResources.filter(r=>r.kind==="gift"),daily=activities[Math.floor(Date.now()/864e5)%activities.length];
-if(daily)document.getElementById("daily").innerHTML='<span class="e">🏆</span><div><b>'+esc(daily.title)+'</b><span>'+esc(daily.description)+'</span></div><a class="go" href="'+esc(daily.url)+'">جرّب الآن</a>';
 var bs=["Hello!","Let's learn!","Great job! ⭐","Ask me! 🦅"],bi=0;setInterval(function(){document.getElementById("bub").textContent=bs[++bi%4]},3000);
 prog();
 </script>
