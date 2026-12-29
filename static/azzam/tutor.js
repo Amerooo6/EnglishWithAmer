@@ -24,7 +24,7 @@
     [6,53,'متى أستخدم who وwhich؟','who|which|that|relative|الموصول|وصل','تساعدنا جملة الوصل على تحديد شخص أو شيء. نستخدم who للشخص وwhich للشيء، ويمكن استخدام that لكليهما في هذا النوع من الجمل.','The teacher who helped me is here.','انظر إلى الاسم قبل الفراغ: إذا كان إنسانًا يمكنك اختيار who.','The truck ___ carries water is red.',['which','who'],0,'الشاحنة شيء، لذا نختار which.'],
     [6,24,'الشرط الأول','first conditional|الشرط الاول|will','للتحدث عن احتمال حقيقي في المستقبل، يأتي المضارع بعد if، ثم will مع أصل الفعل في النتيجة.','If it rains tomorrow, we will stay home.','تخيّل أن الغد لم يأت بعد. النتيجة المتوقعة نعبر عنها بـ will.','If I finish early tomorrow, I ___ you.',['will call','called'],0,'النتيجة متوقعة في المستقبل، فنقول will call.'],
     [6,24,'الشرط الصفري','zero conditional|الشرط الصفري|شرط|conditional|if','لوصف حقيقة عامة نستخدم المضارع البسيط في الشرط والنتيجة.','If ice gets warm enough, it melts.','فكّر فيما يحدث للجليد كلما ارتفعت حرارته بما يكفي.','If water freezes, it ___ into ice.',['turned','turns'],1,'الجملة تصف حقيقة عامة فنستخدم turns.']
-  ];
+  ].filter(row=>row[1]>=10 && row[1]<=57);
   // If the learner names a vocabulary word, keep both the explanation and the check on that word.
   const vocabulary = [
     [4,'quickly','بسرعة','ببطء','The rabbit runs quickly.'],[4,'slowly','ببطء','بسرعة','The turtle moves slowly.'],
@@ -245,8 +245,8 @@
   const pastSources = {
     4:[{page:48,regular:['play:played','watch:watched'],irregular:['go:went']},
        {page:50,regular:['ask:asked'],irregular:['see:saw','come:came']}],
-    5:[{page:84,regular:['visit:visited','pack:packed'],irregular:['buy:bought','bring:brought']},
-       {page:72,regular:[],irregular:['hear:heard','see:saw']}],
+    5:[{page:13,regular:['play:played','watch:watched'],irregular:['go:went']},
+       {page:26,regular:[],irregular:['hear:heard','see:saw']}],
     6:[{page:48,regular:['start:started','wait:waited'],irregular:['send:sent','go:went']},
        {page:50,regular:['visit:visited'],irregular:['hear:heard','tell:told']}]
   };
@@ -373,7 +373,7 @@
     if (!bookCache.has(g)) {
       const request = fetch(new URL('book-'+g+'.json',indexBase)).then(response => {
         if (!response.ok) throw new Error('book index unavailable');
-        return response.json();
+        return response.json().then(pages=>pages.filter(item=>item.p>=10 && item.p<=57));
       }).catch(error => { bookCache.delete(g); throw error; });
       bookCache.set(g,request);
     }
@@ -725,6 +725,11 @@
       : /(?:^| )(?:مثال|امثل[ةه]|examples)(?: |$)/.test(cleaned) ? 'example' : 'explain';
     const page = cleaned.match(/(?:صفحة|صفحه|الصفحة|الصفحه|ص|page|\bp)\s*(\d{1,3})\b/) || cleaned.match(/^(\d{1,3})$/);
     const pageNumber = page ? Number(page[1]) : null;
+    if (pageNumber!==null && pageNumber>=58 && pageNumber<=105) {
+      activePage = current = null;
+      say('هذه الصفحة من الفصل الدراسي الثاني. اختر صفحة من 10 إلى 57 لمراجعة الفصل الأول.');
+      return options([['سؤال جديد',newQuestion],['تغيير الصف',chooseGrade]],true);
+    }
     const pool = lessons.filter(row=>row[0]===grade && (pageNumber===null || row[1]===pageNumber));
     const matchText = cleaned.replace(/(?:^| )و(?=[a-z])/g,' ').replace(/ (?:وب|ب|و)(الافعال|الفعل|غير) /g,' $1 ');
     const pastTypes = pastVerbTerms.some(term=>contains(matchText,term));

@@ -79,6 +79,60 @@ class AzzamTest(unittest.TestCase):
         expect(link).to_have_attribute("href", re.compile(re.escape(source) + rf"&page={page}$"))
         return link
 
+    def test_term_doors_riyadh_and_existing_shortcuts(self):
+        p = self.page
+        p.clock.set_fixed_time('2026-12-30T20:59:59Z')
+        p.goto(self.site)
+        expect(p.locator('.term-teaser')).to_be_hidden()
+        expect(p.locator('#grades')).to_be_visible()
+        p.clock.set_fixed_time('2026-12-30T21:00:00Z')
+        p.reload()
+        expect(p.locator('.term-teaser')).to_be_visible()
+        expect(p.locator('#term-gate')).to_be_hidden()
+        p.clock.set_fixed_time('2026-12-31T20:59:59Z')
+        p.reload()
+        expect(p.locator('.term-teaser')).to_be_visible()
+        p.clock.set_fixed_time('2026-12-31T21:00:00Z')
+        p.reload()
+        expect(p.locator('#term-gate')).to_be_visible()
+        expect(p.locator('#gate-reminder #exam-plan')).to_be_visible()
+        expect(p.locator('#first-library')).to_be_hidden()
+        expect(p.locator('.term-teaser')).to_be_hidden()
+        expect(p.locator('.door-second')).to_have_attribute('aria-disabled','true')
+        expect(p.locator('.doors a')).to_have_count(1)
+        self.assertFalse(p.evaluate('document.documentElement.scrollWidth > innerWidth'))
+        p.locator('#enter-first').click()
+        expect(p.locator('#grades')).to_be_visible()
+        expect(p.locator('#term-gate')).to_be_hidden()
+        expect(p.locator('.term-path')).to_contain_text('الفصل الدراسي الأول')
+        p.locator('#find').fill('Weather Quick Review')
+        expect(p.locator('#grid a')).to_have_count(0)
+        p.locator('#find').fill('١٠٥')
+        expect(p.locator('#grid a')).to_have_count(0)
+        p.locator('#find').fill('')
+        p.reload()
+        expect(p.locator('#first-library')).to_be_visible()
+        p.locator('.term-path a').click()
+        expect(p.locator('#term-gate')).to_be_visible()
+        for query in ['?term=2','?term=2&grade=4#catalog','?term=2&kind=quiz']:
+            p.goto(self.site + query)
+            expect(p.locator('#term-gate')).to_be_visible()
+            expect(p.locator('#first-library')).to_be_hidden()
+        for slug in ['get-ready-for-a-trip','travel-card-detective','weather-quick-review','wildlife-word-detectives']:
+            p.goto(self.site + 'resources/' + slug + '/')
+            expect(p).to_have_url(self.site)
+            expect(p.locator('#term-gate')).to_be_visible()
+        p.goto(self.site + '?grade=5&ask=1&p=96')
+        self.see('هذه الصفحة من الفصل الدراسي الثاني')
+        self.ask('صفحة 26')
+        self.book_link(5,26)
+
+    def test_production_has_no_second_term_preview(self):
+        public = Path(__file__).resolve().parents[1] / 'public'
+        self.assertFalse((public / 'term-2').exists())
+        for path in ('sitemap.xml', 'sitemap-pages.txt', 'index.html'):
+            self.assertNotIn('/term-2/', (public/path).read_text())
+
     def test_review_navigation_and_legacy_unit_links(self):
         page = self.page
         page.clock.set_fixed_time("2027-01-06T20:59:59Z")
@@ -87,6 +141,7 @@ class AzzamTest(unittest.TestCase):
         page.clock.set_fixed_time("2027-01-06T21:00:01Z")
         page.reload()
         expect(page.locator("#exam-plan")).to_be_hidden()
+        page.locator("#enter-first").click()
         expect(page.locator("#home-intro .review-entry")).to_be_visible()
         expect(page.locator('a[href*="-quiz/"],[data-kind="quiz"]')).to_have_count(0)
         for level in (1, 2, 3):
@@ -209,7 +264,7 @@ class AzzamTest(unittest.TestCase):
                 expect(page.locator("#practice-exam button:enabled")).to_have_count(0)
 
     def test_fourth_grade_verb_list(self):
-        self.page.goto(self.site)
+        self.page.goto(self.site + "?term=1")
         self.page.locator("#fab").click()
         for grade in ["الرابع", "الخامس", "السادس"]:
             expect(self.choices.get_by_role("button", name=grade, exact=True)).to_be_visible()

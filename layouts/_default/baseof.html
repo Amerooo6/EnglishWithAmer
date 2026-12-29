@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   {{ $info := partial "lesson-info.html" . }}
   {{ $display := $info.title | default .Title }}
+  {{ if and (eq hugo.Environment "production") (eq (partial "semester.html" .) 2) }}
+  {{/* Existing second-term bookmarks remain stable but do not open a locked course. */}}
+  <meta name="robots" content="noindex">
+  <script>
+  (() => {
+    const start=Date.parse('2027-01-01T00:00:00+03:00');
+    function checkTerm(){
+      if (Date.now()>=start) location.replace({{ site.Home.RelPermalink }});
+    }
+    checkTerm();
+    window.addEventListener('pageshow',checkTerm);
+    document.addEventListener('visibilitychange',checkTerm);
+  })();
+  </script>
+  {{ end }}
   <title>{{ $display }}{{ if le (strings.RuneCount $display) 29 }} | {{ site.Title }}{{ end }}</title>
   {{ $description := $info.description | default .Description }}{{ if not $description }}{{ $description = .Summary | plainify | truncate 160 | default site.Params.description }}{{ end }}
   {{ if and $info (gt (strings.RuneCount $description) 160) }}{{ $description = printf "%s من كتاب %s ص %s. شاهد شرح النشاط، ثم افتح الصفحة وجرّب أسئلة عزّام." $info.topic .Params.book .Params.pages }}{{ end }}

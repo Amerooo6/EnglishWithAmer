@@ -20,7 +20,7 @@
   const rawKind = params.get('kind');
   const review = document.getElementById('grade-review');
   if (gradeNames[scope]) review.search = '?grade='+(Number(scope)+3);
-  if (rawKind==='quiz') {
+  if (rawKind==='quiz' && (!params.has('term') || params.get('term')==='1')) {
     // Old bookmarks used the catalog's course number, not the school grade.
     location.replace(review.href);
     return;
@@ -36,6 +36,7 @@
 
   function urlFor({filter=scope, type='', query='', page=1}={}) {
     const queryParams = new URLSearchParams();
+    if (params.get('term')==='1') queryParams.set('term','1');
     if (gradeNames[filter]) queryParams.set('grade',filter);
     else if (filter !== 'all') queryParams.set('s',filter);
     if (type) queryParams.set('kind',type);
@@ -189,7 +190,7 @@
       const intent = row.kind==='clip' ? 'شرح دروس الانجليزي فيديو' : reviews.includes(row) ? 'مراجعة مراجعات اختبار اختبارات الوحدات' : '';
       const searchable = normalize([row.title,row.description,row.topic,row.subject,skillWords[row.subject],kinds[row.kind].label,names,intent].join(' '));
       return words.every(word=>{
-        if (/^\d{2}$/.test(word) && Number(word)>=10 && Number(word)<=57) {
+        if (/^\d{2,3}$/.test(word) && Number(word)>=10 && Number(word)<=105) {
           const range = String(row.pages||'').match(/\d+/g);
           return range ? Number(range[0])<=Number(word) && Number(word)<=Number(range[range.length-1]) : false;
         }

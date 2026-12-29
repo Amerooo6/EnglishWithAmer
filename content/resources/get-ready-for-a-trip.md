@@ -1,4 +1,7 @@
 +++
+unit = 7
+semester = 2
+sitemap = { disable = true }
 title = "Get Ready for a Trip"
 description = "مراجعة تجريبية لمفردات السفر للصف الخامس."
 date = 2026-11-29

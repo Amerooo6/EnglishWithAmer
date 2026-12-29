@@ -1,4 +1,7 @@
 +++
+unit = 8
+semester = 2
+sitemap = { disable = true }
 title = "Weather Quick Review"
 description = "نشاط تجريبي قصير للصف الرابع للتدرب على وصف الطقس."
 date = 2026-11-29

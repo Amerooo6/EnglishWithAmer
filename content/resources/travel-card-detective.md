@@ -1,4 +1,7 @@
 +++
+unit = 7
+semester = 2
+sitemap = { disable = true }
 title = "محقّق السفر"
 description = "المس البطاقة التي تناسب الصورتين."
 date = 2026-12-03

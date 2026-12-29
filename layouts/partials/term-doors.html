@@ -1,0 +1,29 @@
+<aside class="term-teaser" aria-label="إعلان الفصل الدراسي الثاني">
+  <span aria-hidden="true">✦</span> قريبًا… الفصل الدراسي الثاني
+</aside>
+<main id="term-gate" aria-labelledby="term-title">
+  <h1 id="term-title">اختر الفصل الدراسي</h1>
+  <div class="doors">
+    <a class="door door-first" href="?term=1" id="enter-first">
+      {{ partial "school-door.html" true }}
+      <span class="door-copy">
+        <strong>الفصل الدراسي الأول</strong>
+        <span>الوحدات ١ – ٤</span>
+        <b>ادخل واختر صفّك <span aria-hidden="true">←</span></b>
+      </span>
+    </a>
+    <div class="door door-second" role="group" aria-disabled="true" aria-label="الفصل الدراسي الثاني، قريبًا">
+      {{ partial "school-door.html" false }}
+      <span class="door-copy">
+        <strong>الفصل الدراسي الثاني</strong>
+        <span>الوحدات ٥ – ٨</span>
+        <b>قريبًا… نُجهّز الدروس</b>
+      </span>
+    </div>
+  </div>
+  <div id="gate-reminder"></div>
+</main>
+<nav class="term-path" aria-label="مسار الفصل الدراسي">
+  <a href="{{ site.Home.RelPermalink }}">→ اختيار الفصل</a>
+  <strong>الفصل الدراسي الأول</strong>
+</nav>

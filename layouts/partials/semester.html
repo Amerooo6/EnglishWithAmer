@@ -1,0 +1,8 @@
+{{- /* Printed pages and unit numbers also classify old cards without semester metadata. */ -}}
+{{- $second := or (eq (string .Params.semester) "2") (in (slice "5" "6" "7" "8") (string .Params.unit)) -}}
+{{- with .Params.pages -}}
+  {{- range findRE "[0-9]+" (string .) -}}
+    {{- if and (ge (int .) 58) (le (int .) 105) }}{{ $second = true }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (cond $second 2 1) -}}
