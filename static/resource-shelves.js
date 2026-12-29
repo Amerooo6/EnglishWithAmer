@@ -4,7 +4,6 @@
   // The catalog is supplied by Hugo in newest-first order.
   const kinds = {
     clip:   {label:'مقاطع الدروس', icon:'▶️', color:'#2f80ed'},
-    quiz:   {label:'اختبارات الوحدات', icon:'📝', color:'#216c62'},
     gift:   {label:'تحديات وألعاب', icon:'🧩', color:'#9051c5'},
     lesson: {label:'الدروس', icon:'📖', color:'#d1517e'},
     act:    {label:'الأنشطة', icon:'✏️', color:'#c98228'},
@@ -19,6 +18,13 @@
   scope = ({'4':'1','5':'2','6':'3',gifted:'gift',essays:'essay'})[scope] || scope;
   if (!Object.hasOwn(filters, scope)) scope = 'all';
   const rawKind = params.get('kind');
+  const review = document.getElementById('grade-review');
+  if (gradeNames[scope]) review.search = '?grade='+(Number(scope)+3);
+  if (rawKind==='quiz') {
+    // Old bookmarks used the catalog's course number, not the school grade.
+    location.replace(review.href);
+    return;
+  }
   const kind = rawKind === 'all' || Object.hasOwn(kinds, rawKind) ? rawKind : '';
   const scopeName = gradeNames[scope] ? 'الصف '+gradeNames[scope] : filters[scope];
   const grid = document.getElementById('grid');
@@ -70,6 +76,11 @@
   })));
   const study = JSON.parse(document.getElementById('study-index').textContent);
   const skillWords = {Grammar:'قواعد قرامر جرامر',Vocabulary:'مفردات كلمات',Reading:'قراءة قراءه فهم المقروء',Spelling:'تهجئة تهجئه املاء'};
+  const reviews = [1,2,3].map(grade=>({
+    grade, kind:'rev', title:'المراجعة الشاملة · الصف '+gradeNames[grade],
+    description:'تدرّب على المفردات والقواعد والتهجئة وفهم المقروء، ثم راجع أخطاءك مع عزّام.',
+    url:review.pathname+'?grade='+(grade+3)
+  })).filter(inScope);
   const scoped = [...games,...study,...libraryResources].filter(inScope);
   const guides = [1,2,3].map(grade => ({
     grade, kind:'lesson', title:'دروس الإنجليزي ومراجعة Top Goal '+grade,
@@ -131,12 +142,8 @@
     return '<a class="card'+visited+'"'+attr+' style="--c:'+type.color+'">'+label+'<h3>'+displayTitle(resource)+'</h3>'+
       (text ? '<p>'+esc(text)+'</p>' : '')+'</a>';
   }
-  function byUnit(a,b) {
-    return a.grade-b.grade || a.unit-b.unit;
-  }
   function renderShelf(key) {
     const rows = scoped.filter(row=>row.kind===key);
-    if (key==='quiz') rows.sort(byUnit);
     if (!rows.length) return '';
     const type = kinds[key];
     let sample = rows[0];
@@ -156,6 +163,7 @@
     const query = input.value.trim();
     const overview = !kind && !query && (scope==='all' || gradeNames[scope]);
     const gradeView = Boolean(gradeNames[scope]);
+    review.hidden = !(overview && gradeView);
     grid.className = overview ? 'shelves' : 'grid';
     document.getElementById('home-intro').hidden = scope!=='all' || Boolean(kind);
     document.getElementById('home-extras').hidden = !overview || scope!=='all';
@@ -174,10 +182,11 @@
     const viewName = kinds[kind]?.label || (gradeView || scope==='all' ? 'كل الموارد' : scopeName);
     title.textContent = (query ? 'نتائج البحث' : viewName)+(gradeView?' · '+scopeName:'');
     const words = normalize(query).replace(/(?:^|\s)(?:ص|صفحة|صفحه|page)\s*(?=[0-9])/g,' ').split(/\s+/).filter(Boolean);
-    const rows = (query && !kind ? [...guides,...scoped] : scoped).filter(row => {
+    const catalog = query && !kind ? [...guides,...scoped] : scoped;
+    const rows = (kind==='rev' || query ? [...reviews,...catalog] : catalog).filter(row => {
       if (kind && kind!=='all' && kind!==row.kind) return false;
       const names = row.grade ? 'Top Goal '+row.grade+' TG'+row.grade+' توب قول '+row.grade+' توب جول '+row.grade+' الصف '+gradeNames[row.grade]+' الابتدائي انجليزي اللغة الإنجليزية' : '';
-      const intent = row.kind==='clip' ? 'شرح دروس الانجليزي فيديو' : row.kind==='quiz' ? 'مراجعة مراجعات اختبار' : '';
+      const intent = row.kind==='clip' ? 'شرح دروس الانجليزي فيديو' : reviews.includes(row) ? 'مراجعة مراجعات اختبار اختبارات الوحدات' : '';
       const searchable = normalize([row.title,row.description,row.topic,row.subject,skillWords[row.subject],kinds[row.kind].label,names,intent].join(' '));
       return words.every(word=>{
         if (/^\d{2}$/.test(word) && Number(word)>=10 && Number(word)<=57) {
@@ -196,7 +205,6 @@
       rows.sort((a,b)=>score(b)-score(a));
     }
     // In the video collection, use the same order as the books.
-    if (kind==='quiz') rows.sort(byUnit);
     if (kind==='clip') rows.sort((a,b)=>a.grade-b.grade || a.title.localeCompare(b.title,'en',{numeric:true}));
     const last = Math.max(1,Math.ceil(rows.length/pageSize));
     const page = Math.min(last,Math.max(1,parseInt(requestedPage,10)||1));
@@ -218,8 +226,7 @@
     chip.textContent = filters[filter];
     const gradeGames = filter==='gift' && Boolean(gradeNames[scope]);
     chip.setAttribute('aria-pressed',String(kind==='gift' ? filter==='gift' : scope===filter));
-    const type = kind==='quiz' && (filter==='all' || gradeNames[filter]) ? 'quiz' : '';
-    chip.onclick = () => location.assign(urlFor({filter:gradeGames?scope:filter,type:gradeGames?'gift':type,query:input.value.trim()}));
+    chip.onclick = () => location.assign(urlFor({filter:gradeGames?scope:filter,type:gradeGames?'gift':'',query:input.value.trim()}));
     chips.append(chip);
   }
   input.addEventListener('input', () => {

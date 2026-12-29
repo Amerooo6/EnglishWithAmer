@@ -3,7 +3,8 @@
   "description": "اختبار قصير في المهن والمسارات الوظيفية للوحدة 3 من Top Goal 2 للصف الخامس: ثلاثة أسئلة في المفردات والقواعد والفهم، مع شرح للإجابات.",
   "grade": "5",
   "book": "Top Goal 2",
-  "kind": "اختبار قصير",
+  "layout": "unit-practice",
+  "sitemap": {"disable": true},
   "questions": [
     {
       "prompt": "Who asks people questions and writes news stories?",
@@ -33,5 +34,3 @@
   ],
   "unit": 3
 }
-
-{{< unit-quiz >}}

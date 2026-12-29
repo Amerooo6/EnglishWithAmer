@@ -3,7 +3,8 @@
   "description": "اختبار قصير في الأعمال المنزلية للوحدة 2 من Top Goal 1 للصف الرابع: ثلاثة أسئلة في المفردات والقواعد والفهم، مع شرح للإجابات.",
   "grade": "4",
   "book": "Top Goal 1",
-  "kind": "اختبار قصير",
+  "layout": "unit-practice",
+  "sitemap": {"disable": true},
   "questions": [
     {
       "prompt": "Dinner is over. The plates are dirty. I ___.",
@@ -33,5 +34,3 @@
   ],
   "unit": 2
 }
-
-{{< unit-quiz >}}

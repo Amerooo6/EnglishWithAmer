@@ -79,6 +79,42 @@ class AzzamTest(unittest.TestCase):
         expect(link).to_have_attribute("href", re.compile(re.escape(source) + rf"&page={page}$"))
         return link
 
+    def test_review_navigation_and_legacy_unit_links(self):
+        page = self.page
+        page.clock.set_fixed_time("2027-01-06T20:59:59Z")
+        page.goto(self.site)
+        expect(page.locator("#exam-plan")).to_be_visible()
+        page.clock.set_fixed_time("2027-01-06T21:00:01Z")
+        page.reload()
+        expect(page.locator("#exam-plan")).to_be_hidden()
+        expect(page.locator("#home-intro .review-entry")).to_be_visible()
+        expect(page.locator('a[href*="-quiz/"],[data-kind="quiz"]')).to_have_count(0)
+        for level in (1, 2, 3):
+            grade = level + 3
+            review = self.site + f"camp/?grade={grade}"
+            page.goto(self.site + f"?grade={level}#catalog")
+            page.locator("#grade-review").click()
+            expect(page).to_have_url(review)
+            expect(page.locator("#app .tile")).to_have_count(4)
+            expect(page.locator("#app .cta")).to_have_attribute(
+                "href", f"../resources/top-goal-{level}-practice-test-1/")
+            page.goto(self.site + f"?grade={level}&kind=quiz#catalog")
+            expect(page).to_have_url(review)
+            for unit in range(1, 5):
+                page.goto(self.site + f"resources/top-goal-{level}-unit-{unit}-quiz/")
+                expect(page).to_have_url(review)
+
+    def test_unit_questions_still_reach_tutor(self):
+        self.page.goto(self.site)
+        path = self.page.locator("[data-practice-url]").get_attribute("data-practice-url")
+        bank = self.page.request.get(self.origin + path).json()
+        for grade in (4, 5, 6):
+            for start in (10, 22, 34, 46):
+                items = [q for q in bank["units"]
+                         if q["grade"] == grade and start <= q["page"] < start + 12]
+                self.assertGreaterEqual(len(items), 3)
+                self.assertTrue(all(q["prompt"] and q["answer"] and q["why"] for q in items))
+
     def test_follow_two_report_links_in_same_tab(self):
         start = self.site + "?ask=1&grade=4#ticket-"
         self.page.goto(start + "4227a8e0")

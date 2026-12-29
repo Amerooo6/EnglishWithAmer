@@ -3,7 +3,8 @@
   "description": "اختبار قصير في الاهتمامات الشخصية للوحدة 1 من Top Goal 2 للصف الخامس: ثلاثة أسئلة في المفردات والقواعد والفهم، مع شرح للإجابات.",
   "grade": "5",
   "book": "Top Goal 2",
-  "kind": "اختبار قصير",
+  "layout": "unit-practice",
+  "sitemap": {"disable": true},
   "questions": [
     {
       "prompt": "Nora smiles at the new student and invites her to play. Nora is ___.",
@@ -33,5 +34,3 @@
   ],
   "unit": 1
 }
-
-{{< unit-quiz >}}

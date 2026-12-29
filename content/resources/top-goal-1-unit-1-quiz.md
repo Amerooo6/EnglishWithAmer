@@ -3,7 +3,8 @@
   "description": "اختبار قصير في المناسبات العائلية للوحدة 1 من Top Goal 1 للصف الرابع: ثلاثة أسئلة في المفردات والقواعد والفهم، مع شرح للإجابات.",
   "grade": "4",
   "book": "Top Goal 1",
-  "kind": "اختبار قصير",
+  "layout": "unit-practice",
+  "sitemap": {"disable": true},
   "questions": [
     {
       "prompt": "My mother's sister is my ___.",
@@ -33,5 +34,3 @@
   ],
   "unit": 1
 }
-
-{{< unit-quiz >}}

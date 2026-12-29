@@ -1,0 +1,13 @@
+{{- /* Keep shared unit quiz URLs usable. The questions now appear only in the tutor. */ -}}
+{{- $target := printf "%s?grade=%s" ("camp/" | relURL) .Params.grade -}}
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المراجعة الشاملة مع عزّام</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0;url={{ $target }}">
+</head>
+<body><p><a href="{{ $target }}">انتقل إلى المراجعة الشاملة لصفّك</a></p></body>
+</html>

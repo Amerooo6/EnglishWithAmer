@@ -3,7 +3,8 @@
   "description": "اختبار قصير في الهوايات والاهتمامات للوحدة 3 من Top Goal 3 للصف السادس: ثلاثة أسئلة في المفردات والقواعد والفهم، مع شرح للإجابات.",
   "grade": "6",
   "book": "Top Goal 3",
-  "kind": "اختبار قصير",
+  "layout": "unit-practice",
+  "sitemap": {"disable": true},
   "questions": [
     {
       "prompt": "Which instrument do you usually play with a bow?",
@@ -33,5 +34,3 @@
   ],
   "unit": 3
 }
-
-{{< unit-quiz >}}

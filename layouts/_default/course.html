@@ -30,7 +30,6 @@
         {{ $row := . }}{{ with .lesson }}<a data-from="{{ $row.start }}" data-to="{{ $row.end }}" href="{{ .RelPermalink }}"><span>ص <bdi dir="ltr">{{ .Params.pages }}</bdi></span> {{ index hugo.Data.lesson_topics .File.ContentBaseName | default $name }}</a>{{ end }}
       {{ end }}
     {{ end }}
-    {{ with site.GetPage (printf "/resources/top-goal-%d-unit-%d-quiz" $n $u) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
     </div>
   </details>
 {{ end }}

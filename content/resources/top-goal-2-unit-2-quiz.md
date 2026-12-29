@@ -3,7 +3,8 @@
   "description": "اختبار قصير في تصميم المنازل للوحدة 2 من Top Goal 2 للصف الخامس: ثلاثة أسئلة في المفردات والقواعد والفهم، مع شرح للإجابات.",
   "grade": "5",
   "book": "Top Goal 2",
-  "kind": "اختبار قصير",
+  "layout": "unit-practice",
+  "sitemap": {"disable": true},
   "questions": [
     {
       "prompt": "Dad uses a ___ to unlock the front door.",
@@ -33,5 +34,3 @@
   ],
   "unit": 2
 }
-
-{{< unit-quiz >}}

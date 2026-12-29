@@ -3,7 +3,8 @@
   "description": "اختبار قصير في الأنشطة بعد المدرسة للوحدة 4 من Top Goal 1 للصف الرابع: ثلاثة أسئلة في المفردات والقواعد والفهم، مع شرح للإجابات.",
   "grade": "4",
   "book": "Top Goal 1",
-  "kind": "اختبار قصير",
+  "layout": "unit-practice",
+  "sitemap": {"disable": true},
   "questions": [
     {
       "prompt": "The baby is asleep. Please speak ___.",
@@ -33,5 +34,3 @@
   ],
   "unit": 4
 }
-
-{{< unit-quiz >}}

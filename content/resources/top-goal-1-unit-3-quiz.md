@@ -3,7 +3,8 @@
   "description": "اختبار قصير في القصص للوحدة 3 من Top Goal 1 للصف الرابع: ثلاثة أسئلة في المفردات والقواعد والفهم، مع شرح للإجابات.",
   "grade": "4",
   "book": "Top Goal 1",
-  "kind": "اختبار قصير",
+  "layout": "unit-practice",
+  "sitemap": {"disable": true},
   "questions": [
     {
       "prompt": "The books are heavy. Can you ___ them for me?",
@@ -33,5 +34,3 @@
   ],
   "unit": 3
 }
-
-{{< unit-quiz >}}

@@ -26,10 +26,10 @@
 {{ end }}
 <a href="{{ "books/" | relURL }}?level={{ $n }}&amp;page={{ $start }}">افتح الوحدة في كتاب الطالب</a>
 </div>
-<h2>تدرّب ثم اختبر نفسك</h2>
+<h2>التدريب والمراجعة</h2>
 <div class="course-actions">
 <a href="{{ "challenge.html" | relURL }}?unit=g{{ $grade }}-u{{ $u }}">رحلة الكنز · مفردات وقواعد</a>
-{{ with site.GetPage (printf "/resources/top-goal-%d-unit-%d-quiz" $n $u) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+<a href="{{ "camp/" | relURL }}?grade={{ $grade }}">المراجعة الشاملة للوحدات الأربع</a>
 </div>
 <h2>مراجعة الفصل الأول حسب المهارة</h2>
 {{ partial "skills-nav.html" . }}

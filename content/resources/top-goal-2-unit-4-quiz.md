@@ -3,7 +3,8 @@
   "description": "اختبار قصير في الطعام للوحدة 4 من Top Goal 2 للصف الخامس: ثلاثة أسئلة في المفردات والقواعد والفهم، مع شرح للإجابات.",
   "grade": "5",
   "book": "Top Goal 2",
-  "kind": "اختبار قصير",
+  "layout": "unit-practice",
+  "sitemap": {"disable": true},
   "questions": [
     {
       "prompt": "The juice is in the jug. ___ it into a glass.",
@@ -33,5 +34,3 @@
   ],
   "unit": 4
 }
-
-{{< unit-quiz >}}

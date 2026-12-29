@@ -1,14 +1,15 @@
 {{- $rows := slice -}}
 {{- $practice := slice -}}
-{{- $types := dict "درس" "lesson" "موهبة وإثراء" "gift" "مقال تربوي" "essay" "نشاط" "act" "مقطع تعليمي" "clip" "مراجعة" "rev" "اختبار قصير" "quiz" -}}
+{{- $types := dict "درس" "lesson" "موهبة وإثراء" "gift" "مقال تربوي" "essay" "نشاط" "act" "مقطع تعليمي" "clip" "مراجعة" "rev" "اختبار شامل" "rev" -}}
 {{- range (where site.RegularPages "Section" "resources").ByDate.Reverse -}}
-  {{- $type := index $types .Params.kind | default "lesson" -}}
   {{- $grade := index (dict "4" 1 "5" 2 "6" 3) (string .Params.grade) | default 0 -}}
-  {{- if eq $type "quiz" -}}
+  {{- if eq .Params.layout "unit-practice" -}}
     {{- range .Params.questions -}}
       {{- $practice = $practice | append (merge . (dict "grade" (add $grade 3))) -}}
     {{- end -}}
+    {{- continue -}}
   {{- end -}}
+  {{- $type := index $types .Params.kind | default "lesson" -}}
   {{- $title := .Title -}}
   {{- if and (eq $type "clip") .Params.pages -}}{{- $title = printf "صفحة %v" .Params.pages -}}{{- end -}}
   {{- $info := partial "lesson-info.html" . -}}
@@ -115,6 +116,11 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 .catalog-head h2{margin:.25rem 0 .65rem;scroll-margin-block-start:10px}
 .catalog-head a,.catalog-nav a,.shelf-more{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:var(--ink);text-decoration:underline;text-underline-offset:.24em}
 .catalog-head a,.shelf-more,.catalog-nav a{font-size:.88rem}
+#home-intro .catalog-head{margin:1.5rem 0 .8rem}
+.wrap a.review-entry{display:inline-flex;justify-content:center;align-items:center;gap:.4rem;padding:.35rem .85rem;min-height:44px;background:#07594c;color:white;font-size:1rem;font-weight:800;border-radius:14px;text-decoration:none}
+.wrap a.review-entry:hover,.wrap a.review-entry:focus-visible{outline:3px solid #df9826;outline-offset:3px}
+#grade-review{width:100%;margin:.1rem 0 .8rem}
+@media(max-width:420px){#grades{font-size:1.16rem}.wrap a.review-entry{font-size:.94rem;padding-inline:.65rem}}
 .catalog .chips{margin-block:.6rem .65rem}
 .shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 .resource-shelf{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-inline-start:4px solid var(--c);border-radius:16px;background:var(--card);padding:.5rem 1rem .75rem}
@@ -173,13 +179,13 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 
 <div id="home-intro">
 <section id="exam-plan" hidden aria-labelledby="exam-heading">
-<h2 id="exam-heading"><span aria-hidden="true">🎯</span> معسكر الاختبار النهائي مع عزّام</h2>
+<h2 id="exam-heading"><span aria-hidden="true">🎯</span> استعدّ للاختبار النهائي مع عزّام</h2>
 <ol>
 <li><b aria-hidden="true">١</b>اختر صفّك وابدأ بالمفردات أو القواعد أو التهجئة أو القراءة.</li>
 <li><b aria-hidden="true">٢</b>تدرّب في جولات قصيرة وراجع أخطاءك.</li>
 <li><b aria-hidden="true">٣</b>جرّب الاختبار الشامل للوحدات الأربع عندما تستعد.</li>
 </ol>
-<nav aria-label="اختر صفك لمعسكر الاختبار">
+<nav aria-label="اختر صفك للمراجعة الشاملة">
 <a href="{{ "camp/" | relURL }}?grade=4">الصف الرابع</a>
 <a href="{{ "camp/" | relURL }}?grade=5">الصف الخامس</a>
 <a href="{{ "camp/" | relURL }}?grade=6">الصف السادس</a>
@@ -208,7 +214,7 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 <svg viewBox="0 0 150 160" role="img" aria-label="عزّام الصقر"><path fill="#785032" d="M26 146q9-18 13-53Q42 31 83 20q26-7 44 12l-12 8q12 9 12 25l-13 16-3 44 11 26-41-8-31 5z"/><path fill="#f3e0b3" d="M73 53q24-15 47-4l-9 25-7 48-22 15-16-34z"/><path fill="#382e30" d="m80 49 43-7-11 13-10 28-11-6 3-20z"/><circle cx="105" cy="50" r="6" fill="#f9bc45"/><circle cx="106" cy="50" r="3"/><path fill="#eab245" d="m119 54 17 8-3 17-7-9-15-5z"/><path fill="#533e34" d="M30 141q7-57 44-77 0 49-24 69l8-25z"/><path fill="none" stroke="#98724b" stroke-width="4" stroke-linecap="round" d="m82 99 4 5 4-6m4 17 4 4 3-6"/></svg></div>
 </section>
 
-<div class="catalog-head"><h2 id="grades">📚 اختر صفّك</h2><a href="?kind=quiz#catalog" aria-label="Quizzes · اختبارات الوحدات"><span aria-hidden="true">📝&nbsp;</span><bdi lang="en">Quizzes</bdi></a></div>
+<div class="catalog-head"><h2 id="grades">📚 اختر صفّك</h2><a class="review-entry" href="{{ "camp/" | relURL }}"><span aria-hidden="true">🎯</span> المراجعة الشاملة</a></div>
 <div class="grades">
 <a class="grade g1" href="?grade=1#catalog"><span class="n">1</span><span class="em">🧭</span><b>الصف الرابع</b><small>Top Goal 1</small><br><i lang="en" dir="ltr">Let’s go!</i></a>
 <a class="grade g2" href="?grade=2#catalog"><span class="n">2</span><span class="em">🎒</span><b>الصف الخامس</b><small>Top Goal 2</small><br><i lang="en" dir="ltr">Let’s go!</i></a>
@@ -218,6 +224,7 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 </div>
 <section class="catalog" aria-labelledby="catalog">
   <div class="catalog-head"><h2 id="catalog" tabindex="-1">مختارات من المكتبة</h2><a id="to-grades" href="?s=all#grades" hidden>اختيار صف آخر</a></div>
+  <a class="review-entry" id="grade-review" href="{{ "camp/" | relURL }}" hidden><span aria-hidden="true">🎯</span> المراجعة الشاملة</a>
   <label for="find">ابحث باسم الدرس أو رقم الصفحة</label><input type="search" id="find" dir="auto">
   <div class="chips" id="chips" role="group" aria-label="تصفية الموارد"></div>
   <div id="grid" class="shelves"></div>
@@ -225,7 +232,7 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 </section>
 <section aria-labelledby="course-index">
 <h2 id="course-index">دروس الإنجليزي ومراجعة الفصل الأول</h2>
-<p>في مكتبة عامر الهلالي التعليمية <bdi lang="en">EnglishWithAmer</bdi>، اختر صفّك للوصول إلى شرح كل وحدة واختبارها وتحدياتها.</p>
+<p>في مكتبة عامر الهلالي التعليمية <bdi lang="en">EnglishWithAmer</bdi>، اختر صفّك للوصول إلى شرح الدروس وتحديات الوحدات والمراجعة الشاملة.</p>
 <nav class="tiles" aria-label="الدروس حسب الوحدة">
 {{ range seq 3 }}{{ with site.GetPage (printf "/top-goal-%d" .) }}
 <a class="tile" href="{{ .RelPermalink }}"><strong>إنجليزي {{ .Params.short }} ابتدائي · <bdi lang="en">Top Goal {{ .Params.level }}</bdi></strong></a>
@@ -240,7 +247,7 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 
 <h2>🌟 تحدّي اليوم</h2><div class="daily" id="daily"></div>
 </div>
-<footer><details class="resource-index" style="text-align:start;margin-block:1rem"><summary>فهرس الدروس والموارد التعليمية</summary><ul>{{ range (where site.RegularPages "Section" "resources").ByTitle }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></details><p><a href="{{ printf "%s?direct" site.Params.telegram }}">💬 ملاحظات واقتراحات وإبلاغ عن خطأ</a></p><p><a class="support-link" href="#support-choices" data-support-chooser>للمساهمة في دعم المحتوى التعليمي الرقمي</a></p><bdi lang="en">English with teacher Amer Alhelali</bdi></footer>
+<footer><details class="resource-index" style="text-align:start;margin-block:1rem"><summary>فهرس الدروس والموارد التعليمية</summary><ul>{{ range (where (where site.RegularPages "Section" "resources") "Params.layout" "ne" "unit-practice").ByTitle }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></details><p><a href="{{ printf "%s?direct" site.Params.telegram }}">💬 ملاحظات واقتراحات وإبلاغ عن خطأ</a></p><p><a class="support-link" href="#support-choices" data-support-chooser>للمساهمة في دعم المحتوى التعليمي الرقمي</a></p><bdi lang="en">English with teacher Amer Alhelali</bdi></footer>
 </div>
 
 <dialog id="reader" aria-labelledby="reader-title"><header><strong id="reader-title">كتاب الطالب</strong><button type="button" id="reader-close">إغلاق الكتاب</button></header><p id="reader-page"></p><p><a id="reader-external" target="_blank" rel="noopener">فتح الصفحة في نافذة مستقلة ↗</a></p><div id="reader-frame"></div></dialog>

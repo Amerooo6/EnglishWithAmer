@@ -3,7 +3,8 @@
   "description": "اختبار قصير في أنماط الحياة للوحدة 2 من Top Goal 3 للصف السادس: ثلاثة أسئلة في المفردات والقواعد والفهم، مع شرح للإجابات.",
   "grade": "6",
   "book": "Top Goal 3",
-  "kind": "اختبار قصير",
+  "layout": "unit-practice",
+  "sitemap": {"disable": true},
   "questions": [
     {
       "prompt": "We wrap it around an injured arm. What is it?",
@@ -33,5 +34,3 @@
   ],
   "unit": 2
 }
-
-{{< unit-quiz >}}

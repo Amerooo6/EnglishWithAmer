@@ -3,7 +3,8 @@
   "description": "اختبار قصير في الكائنات الحية للوحدة 1 من Top Goal 3 للصف السادس: ثلاثة أسئلة في المفردات والقواعد والفهم، مع شرح للإجابات.",
   "grade": "6",
   "book": "Top Goal 3",
-  "kind": "اختبار قصير",
+  "layout": "unit-practice",
+  "sitemap": {"disable": true},
   "questions": [
     {
       "prompt": "A creature that has died out everywhere is ___.",
@@ -33,5 +34,3 @@
   ],
   "unit": 1
 }
-
-{{< unit-quiz >}}

@@ -3,7 +3,8 @@
   "description": "اختبار قصير في المهن للوحدة 4 من Top Goal 3 للصف السادس: ثلاثة أسئلة في المفردات والقواعد والفهم، مع شرح للإجابات.",
   "grade": "6",
   "book": "Top Goal 3",
-  "kind": "اختبار قصير",
+  "layout": "unit-practice",
+  "sitemap": {"disable": true},
   "questions": [
     {
       "prompt": "Where does a fire truck return after its work is done?",
@@ -33,5 +34,3 @@
   ],
   "unit": 4
 }
-
-{{< unit-quiz >}}
