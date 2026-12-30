@@ -1,15 +1,11 @@
 +++
-title = "Top Goal 1 | الصف الرابع الابتدائي | الصفحتان 48–49"
+title = "Top Goal 1 | الصف الرابع الابتدائي | صفحة 48"
 date = 2026-12-01
-description = "درس اللغة الإنجليزية للصف الرابع الابتدائي."
+description = "تعرّف إلى الماضي البسيط للأفعال المنتظمة وغير المنتظمة، وتدرّب على السؤال والإثبات والنفي في الوحدة الرابعة."
 grade = "4"
 kind = "مقطع تعليمي"
 book = "Top Goal 1"
-pages = "48–49"
+pages = "48"
 +++
 
-{{< youtube kn2Gz6ekuEE >}}
-
-[مشاهدة الدرس على YouTube](https://www.youtube.com/watch?v=kn2Gz6ekuEE)
-
-[ابدأ الصفحة 49 عند 4:01](https://www.youtube.com/watch?v=kn2Gz6ekuEE&t=241s)
+{{< local-video src="videos/Top_Goal_1_Page_48_Standalone.mp4" >}}
