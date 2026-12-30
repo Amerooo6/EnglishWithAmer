@@ -1,0 +1,58 @@
+/* One compact search entry; the catalog remains the single search engine. */
+a.library-search-trigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  vertical-align: middle;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  text-decoration: none;
+  box-shadow: none;
+}
+a.library-search-trigger:hover {background: #16766b16}
+a.library-search-trigger:focus-visible {outline: 3px solid #9164cf; outline-offset: 2px}
+.library-search-trigger svg {display: block; width: 22px; height: 22px; flex: none}
+.library-search-trigger span {position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+.library-search-links {display: inline-flex; flex-wrap: wrap; align-items:center; gap: .35rem}
+#library-search-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(92vw, 30rem);
+  max-width: calc(100vw - 1rem);
+  max-height: 85dvh;
+  overflow: auto;
+  margin: auto;
+  padding: 1rem;
+  border: 1px solid var(--line, #e1ddce);
+  border-radius: 22px;
+  color: var(--ink, #17244d);
+  background: var(--card, #fff);
+  font: 600 1rem/1.6 Cairo,Tahoma,system-ui,sans-serif;
+  text-align: start;
+  box-shadow: 0 12px 48px #17244d35;
+}
+#library-search-dialog:not([open]) {display:none!important}
+#library-search-dialog::backdrop {background:#17244d69}
+#library-search-dialog * {box-sizing:border-box}
+#library-search-dialog .library-search-top {display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem}
+#library-search-dialog h2 {margin:0;font-weight:800;font-size:1.2rem;line-height:1.5}
+#library-search-dialog form {display:grid;gap:.6rem;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+#library-search-dialog label {display:block;margin:0;color:inherit;font:inherit}
+#library-search-dialog input[type=search] {display:block;width:100%;max-width:100%;min-height:48px;margin:0;padding:.55rem .8rem;color:inherit;background:var(--card,#fff);border:1px solid #8996a6;border-radius:12px;font:inherit;font-size:16px;text-align:start}
+#library-search-dialog button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin:0;padding:.35rem .9rem;border-radius:12px;font:inherit;color:#fff;background:#0b7065;border:0;box-shadow:none;cursor:pointer;width:auto}
+#library-search-dialog .library-search-close {padding:0;background:transparent;color:inherit;font-size:1.5rem}
+#library-search-dialog small {font-size:.83rem;color:var(--mute,#536078);margin:0}
+#library-search-dialog :is(input,button):focus-visible {outline:3px solid #9468d3;outline-offset:2px}
+@media(max-width:350px){.masthead-row .library-brand img{width:32px;height:32px}.masthead-row .library-brand{gap:.25rem}}
+@media print{.library-search-trigger,#library-search-dialog{display:none!important}}

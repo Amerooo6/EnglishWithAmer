@@ -5,8 +5,10 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#173e36;font:1rem/1.5 system-ui,sans-serif}main{max-width:56rem;margin:auto;padding:.5rem}header,form,nav{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:1.15rem;margin:.3rem 0}form{margin:.4rem 0}button,input{font:inherit;border:1px solid #8ca59b;border-radius:.5rem;background:white;color:inherit;padding:.4rem .6rem;min-height:44px}button{cursor:pointer}button:disabled{opacity:.45}input{width:4.5rem;text-align:center}img{display:block;background:white;width:100%;height:auto}figure{margin:.4rem 0}a{color:#195b4a}nav{justify-content:space-between}footer{padding:.6rem 0}footer a{margin-inline-end:1rem}
 </style>
+<link rel="stylesheet" href="../library-search.css?v=1">
+<script defer src="../library-search.js?v=1"></script>
 <main>
-<header><h1 id="title">كتاب الطالب</h1><a href="../" target="_top">المكتبة</a></header>
+<header><h1 id="title">كتاب الطالب</h1><span class="library-search-links"><a href="../" target="_top">المكتبة</a><a class="library-search-trigger" href="../?term=1#catalog" target="_blank" rel="noopener" title="البحث في المكتبة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.4 4.4"/></svg><span>البحث في المكتبة</span></a></span></header>
 <form id="jump"><label for="number">رقم الصفحة في الكتاب</label><input id="number" inputmode="numeric" required><button>انتقل</button></form>
 <nav aria-label="التنقل بين الصفحات"><button id="prev">السابق</button><span id="status" aria-live="polite"></span><button id="next">التالي</button></nav>
 <figure><img id="paper" alt=""></figure>

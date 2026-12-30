@@ -71,7 +71,9 @@ header{position:sticky;top:0;z-index:12;background:#e4f5fc;padding:4px 8px;borde
 #keepPlaying,#stay{background:#006c65;color:white;border-color:#006c65}
 @media print{#routes{display:none!important}}
 </style>
-<main><header><button id="brand" disabled aria-haspopup="dialog" aria-label="رجوع، خيارات اللعبة" aria-controls="exitGame"><b>↪ رجوع</b><span>🧭 EnglishWithAmer</span></button><span id="coins" class="gold"></span></header><nav id="routes" hidden aria-label="ألعاب الصف">
+<link rel="stylesheet" href="./library-search.css?v=1">
+<script defer src="./library-search.js?v=1"></script>
+<main><header><button id="brand" disabled aria-haspopup="dialog" aria-label="رجوع، خيارات اللعبة" aria-controls="exitGame"><b>↪ رجوع</b><span>🧭 EnglishWithAmer</span></button><span id="coins" class="gold"></span><a class="library-search-trigger" href="./?term=1#catalog" target="_blank" rel="noopener" title="البحث في المكتبة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.4 4.4"/></svg><span>البحث في المكتبة</span></a></header><nav id="routes" hidden aria-label="ألعاب الصف">
 <a id="similar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4l6-2 6 3 6-2v16l-6 2-6-3zM9 2v16m6-13v16"/></svg><span id="otherUnit"></span></a>
 <button id="siteHome" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11l10-9 10 9M5 9v12h5v-7h4v7h5V9"/></svg><span>الرئيسية</span></button></nav>
 <dialog id="exitGame" aria-labelledby="exitTitle" aria-describedby="exitNote">
