@@ -1,0 +1,18 @@
+{{- /* Top Goal 1–3: checked student-book sections, printed pages 10–57.
+     Each unit follows the same 12-page sequence. Index only the actual
+     page range of an existing clip; merged lessons keep both headings.
+     The home catalog separately excludes semester 2. */ -}}
+{{- $sections := slice -}}
+{{- $pages := findRE "[0-9]+" (string .Params.pages) -}}
+{{- if and (eq .Params.kind "مقطع تعليمي") (in (slice "4" "5" "6") (string .Params.grade)) $pages -}}
+  {{- $start := int (index $pages 0) -}}
+  {{- $end := int (index (last 1 $pages) 0) -}}
+  {{- if and (ge $start 10) (le $end 57) (le $start $end) -}}
+    {{- $labels := slice "Vocabulary" "Vocabulary" "Grammar" "Grammar" "Story" "Listening and Speaking" "Vocabulary" "Grammar" "Reading" "Word Work and Writing" "Integrated Learning" "Unit Review and Project" -}}
+    {{- range seq $start $end -}}
+      {{- $label := index $labels (mod (sub . 10) 12) -}}
+      {{- if not (in $sections $label) -}}{{- $sections = $sections | append $label -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $sections -}}

@@ -19,6 +19,7 @@
   {{- $description := .Description -}}
   {{- if and (eq $type "essay") (not $description) -}}{{- $description = .Plain | truncate 95 -}}{{- end -}}
   {{- $row := dict "kind" $type "grade" $grade "unit" .Params.unit "title" $title "pages" .Params.pages "topic" $info.topic "subject" $info.unit "description" $description "url" .RelPermalink -}}
+  {{- if eq $type "clip" -}}{{- $row = merge $row (dict "sections" (partial "lesson-sections.html" .)) -}}{{- end -}}
   {{- if eq $type "essay" }}{{ $row = merge $row (dict "audience" .Params.audience) }}{{ end -}}
   {{- $rows = $rows | append $row -}}
 {{- end -}}

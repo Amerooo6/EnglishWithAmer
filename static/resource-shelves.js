@@ -96,7 +96,19 @@
     url:new URL('challenge.html?unit=g'+(i+4)+'-u4&v=11',document.currentScript.src).href
   })));
   const study = JSON.parse(document.getElementById('study-index').textContent);
-  const skillWords = {Grammar:'قواعد قرامر جرامر',Vocabulary:'مفردات كلمات',Reading:'قراءة قراءه فهم المقروء',Spelling:'تهجئة تهجئه املاء'};
+  const skillWords = {
+    Grammar:'قواعد قرامر جرامر',
+    Vocabulary:'مفردات كلمات فوكابولاري',
+    Story:'قصة قصه قصص',
+    'Listening and Speaking':'استماع الاستماع تحدث التحدث محادثة محادثه listening speaking',
+    Reading:'قراءة قراءه فهم المقروء',
+    'Word Work and Writing':'كتابة كتابه كلمات عمل الكلمات تهجئة writing word work',
+    'Integrated Learning':'تعلم متكامل التعلم المتكامل تعلم تكاملي',
+    'Unit Review and Project':'مراجعة الوحدة مراجعة الوحده مشروع project unit review',
+    Spelling:'تهجئة تهجئه املاء'
+  };
+  const sectionText = row => (row.sections || []).join(' and ');
+  const sectionAliases = row => (row.sections || []).map(label=>skillWords[label] || '').join(' ');
   const reviews = [1,2,3].map(grade=>({
     grade, kind:'rev', title:'المراجعة الشاملة · الصف '+gradeNames[grade],
     description:'تدرّب على المفردات والقواعد والتهجئة وفهم المقروء، ثم راجع أخطاءك مع عزّام.',
@@ -108,8 +120,8 @@
     description:'شرح الوحدات الأربع حسب الصفحة ومراجعة الفصل الأول وقائمة الفيديوهات.',
     url:new URL('top-goal-'+grade+'/',document.currentScript.src).href
   })).filter(inScope);
-  function displayTitle(resource) {
-    if (resource.kind === 'clip') return '<bdi lang="en">Top Goal '+resource.grade+'</bdi> · '+esc(resource.title);
+  function displayTitle(resource, showSection=false) {
+    if (resource.kind === 'clip') return '<bdi lang="en">Top Goal '+resource.grade+'</bdi> · '+esc(resource.title)+(showSection && resource.sections?.length ? ' · <bdi lang="en">'+esc(sectionText(resource))+'</bdi>' : '');
     return '<bdi>'+esc(resource.title)+'</bdi>';
   }
   function blurb(resource) {
@@ -125,7 +137,7 @@
       else if (intersectionRatio >= .55) target.classList.add('greet');
     }
   }, {threshold:[0,.55]}) : null;
-  function sampleLink(resource, fullCard=false) {
+  function sampleLink(resource, fullCard=false, showSection=false) {
     const type = kinds[resource.kind];
     const visited = done.includes(resource.url) ? ' done' : '';
     const attr = ' data-s="'+esc(resource.url)+'" href="'+esc(resource.url)+'"';
@@ -138,7 +150,7 @@
     const audience = resource.audience?.map(role=>role==='teacher'?'للمعلم':'لولي الأمر').join(' و');
     const tag = audience ? '<span class="tag">'+esc(audience)+'</span>' : '<span class="tag">'+type.icon+' '+type.label+grade+'</span>';
     const label = resource.game ? '<span class="treasure-label">'+tag+mascot+'</span>' : tag;
-    return '<a class="card'+visited+'"'+attr+' style="--c:'+type.color+'">'+label+'<h3>'+displayTitle(resource)+'</h3>'+
+    return '<a class="card'+visited+'"'+attr+' style="--c:'+type.color+'">'+label+'<h3>'+displayTitle(resource,showSection)+'</h3>'+
       (text ? '<p>'+esc(text)+'</p>' : '')+'</a>';
   }
   function renderShelf(key) {
@@ -180,14 +192,18 @@
     }
     const viewName = kinds[kind]?.label || (gradeView || scope==='all' ? 'كل الموارد' : scopeName);
     title.textContent = (query ? 'نتائج البحث' : viewName)+(gradeView?' · '+scopeName:'');
-    const words = normalize(query).replace(/(?:^|\s)(?:ص|صفحة|صفحه|page)\s*(?=[0-9])/g,' ').split(/\s+/).filter(Boolean);
+    const queryText = normalize(query);
+    const coursePattern = /(?:^|\s)(?:top\s*goal|tg|توب\s*(?:قول|جول))\s*([123])(?=\s|$)/;
+    const course = queryText.match(coursePattern)?.[1];
+    const words = queryText.replace(coursePattern,' ').replace(/(?:^|\s)(?:ص|صفحة|صفحه|page)\s*(?=[0-9])/g,' ').split(/\s+/).filter(Boolean);
     const catalog = query && !kind ? [...guides,...scoped] : scoped;
     const rows = (kind==='rev' || query ? [...reviews,...catalog] : catalog).filter(row => {
+      if (course && String(row.grade)!==course) return false;
       if (essays && (row.kind!=='essay'||(reader!=='all' && !row.audience?.includes(reader)))) return false;
       if (kind && kind!=='all' && kind!==row.kind) return false;
       const names = row.grade ? 'Top Goal '+row.grade+' TG'+row.grade+' توب قول '+row.grade+' توب جول '+row.grade+' الصف '+gradeNames[row.grade]+' الابتدائي انجليزي اللغة الإنجليزية' : '';
       const intent = row.kind==='clip' ? 'شرح دروس الانجليزي فيديو' : reviews.includes(row) ? 'مراجعة مراجعات اختبار اختبارات الوحدات' : '';
-      const searchable = normalize([row.title,row.description,row.topic,row.subject,skillWords[row.subject],kinds[row.kind].label,names,intent].join(' '));
+      const searchable = normalize([row.title,row.description,row.topic,row.subject,skillWords[row.subject],sectionText(row),sectionAliases(row),kinds[row.kind].label,names,intent].join(' '));
       return words.every(word=>{
         if (/^\d{2,3}$/.test(word) && Number(word)>=10 && Number(word)<=105) {
           const range = String(row.pages||'').match(/\d+/g);
@@ -198,9 +214,12 @@
     });
     if (query && (!kind || kind==='rev' || kind==='all')) {
       const score = row => {
+        // A textbook-section match should show lesson clips before drills.
+        const sections = normalize(sectionText(row)+' '+sectionAliases(row)).split(/\s+/);
+        if (row.kind==='clip' && row.sections?.length && words.some(w=>w!=='and' && w.length>2 && sections.some(t=>t.includes(w)))) return 3;
         const phrases = skillWords[row.subject];
         if (!phrases) return 0;
-        return words.some(w=>[...phrases.split(' '),row.subject.toLowerCase()].includes(w)) ? 1 : 0;
+        return words.some(w=>[...normalize(phrases).split(' '),normalize(row.subject)].includes(w)) ? 1 : 0;
       };
       rows.sort((a,b)=>score(b)-score(a));
     }
@@ -208,7 +227,7 @@
     if (kind==='clip') rows.sort((a,b)=>a.grade-b.grade || a.title.localeCompare(b.title,'en',{numeric:true}));
     const last = Math.max(1,Math.ceil(rows.length/pageSize));
     const page = Math.min(last,Math.max(1,parseInt(requestedPage,10)||1));
-    grid.innerHTML = rows.length ? rows.slice((page-1)*pageSize,page*pageSize).map(row=>sampleLink(row,true)).join('') :
+    grid.innerHTML = rows.length ? rows.slice((page-1)*pageSize,page*pageSize).map(row=>sampleLink(row,true,Boolean(query))).join('') :
       '<p class="empty" role="status">لم نجد موردًا مطابقًا. جرّب اسم الدرس أو رقم الصفحة.</p>';
     grid.querySelectorAll(".azma").forEach(bird=>greetings?.observe(bird.closest(".card")));
     const links = [];
