@@ -263,7 +263,7 @@ footer .support-link{display:inline-flex;align-items:center;gap:.3em;min-height:
 
 </div>
 </main>
-<footer><details class="resource-index" style="text-align:start;margin-block:1rem"><summary>فهرس الدروس والموارد التعليمية</summary><ul>{{ range sort $firstIndex "Title" }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></details><p><a href="{{ printf "%s?direct" site.Params.telegram }}">💬 ملاحظات واقتراحات وإبلاغ عن خطأ</a></p><p><a class="support-link" href="#support-choices" data-support-chooser>للمساهمة في دعم المحتوى التعليمي الرقمي</a></p><bdi lang="en">English with teacher Amer Alhelali</bdi></footer>
+<footer><details class="resource-index" style="text-align:start;margin-block:1rem"><summary>فهرس الدروس والموارد التعليمية</summary><ul>{{ range sort $firstIndex "Title" }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></details><p><a href="{{ printf "%s?direct" site.Params.telegram }}">💬 ملاحظات واقتراحات وإبلاغ عن خطأ</a></p><bdi lang="en">English with teacher Amer Alhelali</bdi></footer>
 </div>
 
 <dialog id="reader" aria-labelledby="reader-title"><header><strong id="reader-title">كتاب الطالب</strong><button type="button" id="reader-close">إغلاق الكتاب</button></header><p id="reader-page"></p><p><a id="reader-external" target="_blank" rel="noopener">فتح الصفحة في نافذة مستقلة ↗</a></p><div id="reader-frame"></div></dialog>
