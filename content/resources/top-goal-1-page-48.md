@@ -1,15 +1,13 @@
 +++
-title = "Top Goal 1 | الصف الرابع الابتدائي | الصفحتان 48–49"
-date = 2026-12-01
-description = "درس اللغة الإنجليزية للصف الرابع الابتدائي."
+title = "Top Goal 1 | الصف الرابع الابتدائي | صفحة 48"
+date = 2027-01-01T00:00:00+03:00
+description = "تدرّب على تكوين الماضي البسيط، وتعرّف إلى صيغة الفعل بعد Did وdidn’t في السؤال والنفي."
 grade = "4"
 kind = "مقطع تعليمي"
 book = "Top Goal 1"
-pages = "48–49"
+pages = "48"
 +++
 
-{{< youtube kn2Gz6ekuEE >}}
+{{< youtube iZxlxfV0UFE >}}
 
-[مشاهدة الدرس على YouTube](https://www.youtube.com/watch?v=kn2Gz6ekuEE)
-
-[ابدأ الصفحة 49 عند 4:01](https://www.youtube.com/watch?v=kn2Gz6ekuEE&t=241s)
+[مشاهدة الدرس على YouTube](https://www.youtube.com/watch?v=iZxlxfV0UFE)
