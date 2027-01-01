@@ -15,6 +15,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#163b43;font:18px/1.65 Tahoma,Arial,sans-serif}main{max-width:760px;margin:auto;padding:16px}header,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}header{margin-bottom:18px}a,button{font:inherit;font-weight:bold;color:#075b50;cursor:pointer;text-decoration:none}button,.cta{background:white;border:2px solid #c4ded6;padding:10px 14px;border-radius:16px;min-height:48px;overflow-wrap:anywhere}button:hover:enabled,a:hover{border-color:#087767}button:focus-visible,a:focus-visible{outline:3px solid #dd7716}button:disabled{cursor:default;color:inherit;opacity:1}.primary,.cta,[aria-pressed=true]{background:#076454;color:white;border-color:#076454}h1,h2,p{margin:6px 0 14px}h1{font-size:clamp(24px,5vw,34px)}h2{font-size:23px}section{background:white;border:1px solid #e2e7de;border-radius:24px;padding:clamp(14px,4vw,26px);margin:14px 0;box-shadow:0 5px 0 #163b4309}.hero{background:#ffedb1;border-color:#edcf76}nav>*{flex:1;padding-inline:6px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.tile{text-align:start;border:0;box-shadow:0 3px 0 #153d3918;padding:16px;background:#d9f3e6}.tile:nth-child(2){background:#e6eaff;color:#303e80}.tile:nth-child(3){background:#ffe5d4;color:#843b13}.tile:nth-child(4){background:#e0efff;color:#134972}.tile b,.tile small{display:block}.tile b{font-size:clamp(17px,4vw,23px)}small{font-size:14px;font-weight:400}progress{width:100%;accent-color:#087364;height:14px}.cta{display:block;text-align:center;margin:14px 0}.en,[lang=en]{direction:ltr;font-family:Arial,sans-serif}.en{font-size:22px;line-height:1.6;text-align:left}.choice{width:100%;margin:5px 0;font-size:21px}.good{background:#dbf7df;border-color:#219367}.bad{background:#ffebe6;border-color:#c15c41}mark{background:#ffe28b}.note{background:#fff5d7;padding:12px;border-radius:14px;margin:12px 0}.answer{background:#f0f6f6;border-radius:12px;padding:12px;min-height:55px;margin:10px 0}.row button{flex:auto}.parts{display:flex;gap:7px;flex-wrap:wrap}.parts button{padding:9px;min-width:42px}.parts button:disabled{opacity:.25}#next{width:100%} @media(max-width:430px){.tile{padding:12px}.grid{gap:8px}body{font-size:16px}}
+ .reader{display:flex;gap:6px;margin:12px 0 4px;flex-wrap:wrap}
+.reader button{font-size:16px;min-height:44px;padding:6px 10px;border-radius:12px}
+#guide{color:#405d60}#pass{line-height:1.85}
+#pass span{cursor:pointer;border-radius:4px;padding:4px 0}
+#pass span:focus-visible{outline:2px solid #087767}
+#pass .speaking{background:#c0f2e4;color:#073e35}
+#pass .evidence{background:#ffe28b}
+#pass .speaking.evidence{text-decoration:underline #087767 3px;text-underline-offset:4px}
 </style>
 <link rel="stylesheet" href="../library-search.css?v=1">
 <script defer src="../library-search.js?v=1"></script><main><header><a href="../">↗ مكتبة عامر الهلالي</a><span class="library-search-links"><strong>🦅 مع عزّام</strong><a class="library-search-trigger" href="../?term=1#catalog" target="_blank" rel="noopener" title="البحث في المكتبة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.4 4.4"/></svg><span>البحث في المكتبة</span></a></span></header><div id="app"><section class="hero"><h1>مراجعة إنجليزي الابتدائي للفصل الأول</h1><p>اختر صفّك للمراجعة الشاملة مع عزّام في المفردات والقواعد والتهجئة وفهم المقروء.</p><nav><a href="../top-goal-1/">دروس رابع</a> · <a href="../top-goal-2/">دروس خامس</a> · <a href="../top-goal-3/">دروس سادس</a></nav></section></div><small id="storage">يُحفظ تقدّم كل صف على هذا المتصفح.</small></main>
@@ -38,7 +46,76 @@ add(2,{p,t:m+(missing?' · '+en(w.slice(0,pos)+'_'+w.slice(pos+1)):''),a:missing
 rules.forEach(([t,a,o,why,p,order])=>add(1,{t:t||'رتّب الجملة',a,b:o[0],parts:order?o:null,why,hint:why}));
 read.forEach(([t,a,b,line])=>add(3,{t,a,b,pass,line:+line,why:'الدليل في الجملة المظللة رقم '+(+line+1)+' من النص.',hint:'اقرأ الجملة رقم '+(+line+1)+' مرة أخرى.'}))
 });home()}
-function show(s){app.innerHTML=s;window.scrollTo(0,0)}
+const timings={"41": [0, 3.082, 5.484, 8.051, 10.218], "42": [0, 1.675, 4.5, 6.972, 9.163], "43": [0, 2.543, 4.265, 7.371, 9.679], "44": [0, 2.074, 5.25, 7.418, 9.749], "51": [0, 2.801, 5.625, 9.27, 11.883], "52": [0, 2.402, 4.875, 7.535, 11.859], "53": [0, 2.215, 4.711, 8.215, 11.062], "54": [0, 2.402, 5.32, 7.886, 10.898], "61": [0, 3.856, 6.352, 9.879, 13.618], "62": [0, 2.73, 5.39, 7.535, 11.742], "63": [0, 3.246, 6.047, 9.832, 14.368], "64": [0, 5.239, 8.579, 12.059, 15.516]};
+let stopReading=()=>{},slowReading=false;
+function reading(q){
+  return '<div class="reader"><button id="listen" class="primary">▶ استمع</button><button id="again">↻ إعادة</button><button id="slow" aria-pressed="'+slowReading+'">ببطء</button></div>'+
+    '<small id="guide" role="status">اقرأ أولًا، ثم استمع للنص أو اضغط على جملة لسماعها.</small>'+
+    '<p class="en" lang="en" id="pass">'+q.pass.map(s=>'<span role="button" tabindex="0">'+s+'</span>').join(' ')+'</p>';
+}
+function bindReading(q){
+  const key=''+g+q.u, times=timings[key], player=new Audio();
+  const lines=[...document.querySelectorAll('#pass span')];
+  const play=document.getElementById('listen'), slow=document.getElementById('slow'), guide=document.getElementById('guide'), tip=guide.textContent;
+  let single=-1, frame, disposed=false, active=-1, pending=null;
+  function highlight(n){
+    if(n===active)return;
+    lines[active]?.classList.remove('speaking');
+    lines[n]?.classList.add('speaking');
+    active=n;
+  }
+  function idle(){
+    cancelAnimationFrame(frame);
+    play.textContent='▶ استمع';
+    highlight(-1);
+  }
+  function finish(){
+    player.pause();idle();single=-1;pending=null;
+    if(player.readyState)player.currentTime=0;
+  }
+  function tick(){
+    if(disposed||player.paused)return;
+    const t=player.currentTime;
+    if(single>=0 && t>=times[single+1]-.06){finish();return}
+    let n=0;while(n<lines.length-1 && times[n+1]<=t+.015)n++;highlight(n);
+    frame=requestAnimationFrame(tick);
+  }
+  function fail(){
+    if(disposed)return;
+    finish();player.removeAttribute('src');
+    guide.textContent='تعذّر تشغيل الصوت. تحقق من الاتصال وحاول من جديد.';
+  }
+  function seek(){
+    if(pending!==null && player.readyState){player.currentTime=pending;pending=null}
+  }
+  player.onloadedmetadata=seek;
+  player.onended=finish;
+  player.onplaying=()=>{cancelAnimationFrame(frame);tick()};
+  player.onpause=()=>{if(player.paused){idle();if(player.currentTime&&!player.ended)play.textContent='▶ تابع'}};
+  function startAt(i){
+    guide.textContent=tip;
+    if(!player.hasAttribute('src'))player.src='audio/fenrir-'+key+'.mp3';
+    if(i!==undefined){single=i;pending=times[Math.max(0,i)];seek()}
+    player.defaultPlaybackRate=player.playbackRate=slowReading ? 0.8 : 1;
+    play.textContent='Ⅱ إيقاف مؤقت';
+    player.play().catch(e=>{if(e.name!=='AbortError')fail()});
+  }
+  play.onclick=()=>player.paused?startAt():player.pause();
+  document.getElementById('again').onclick=()=>startAt(-1);
+  slow.onclick=()=>{
+    slowReading=!slowReading;slow.setAttribute('aria-pressed',slowReading);
+    player.defaultPlaybackRate=player.playbackRate=slowReading ? 0.8 : 1;
+  };
+  lines.forEach((line,i)=>{
+    line.onclick=()=>startAt(i);
+    line.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();line.click()}};
+  });
+  window.addEventListener("pagehide",finish);
+  stopReading=()=>{
+    window.removeEventListener("pagehide",finish);disposed=true;player.pause();idle();player.removeAttribute('src');player.load();stopReading=()=>{};
+  };
+}
+function show(s){stopReading();app.innerHTML=s;window.scrollTo(0,0)}
 function stats(k){let a=all.filter(q=>q.k===k),ok=a.filter(q=>state[q.id]===1).length;return [ok,a.length,Math.round(ok*100/a.length)]}
 function home(){
 let valid=grades[g-4],errors=all?.filter(q=>state[q.id]===-1).length||0;
@@ -54,14 +131,14 @@ function begin(k){mode=k;let pool=all.filter(q=>k===4?state[q.id]===-1:q.k===k);
 let fresh=pool.filter(q=>!state[q.id]),miss=pool.filter(q=>state[q.id]===-1);queue=shuffle(fresh.length?fresh:miss.length?miss:pool).slice(0,10);if(k===3)queue.sort((a,b)=>a.u-b.u);score=index=0;ask()}
 function ask(){
 let q=queue[index];locked=false;used=[];parts=q.parts?shuffle(q.parts):[];if(q.parts&&parts.join('')===q.parts.join(''))parts.push(parts.shift());
-show('<div class="row">'+btn('العودة للمراجعة','home()')+en(names[q.k])+'<span>الوحدة '+q.u+(q.p?' · ص '+q.p:'')+'</span></div><section><small>السؤال '+(index+1)+' من '+queue.length+'</small><progress value="'+(index+1)+'" max="'+queue.length+'"></progress>'+(q.pass?'<p class="en" id="pass">'+q.pass.join(' ')+'</p>':'')+'<h2>'+(q.parts?q.k===2?'رتّب الحروف':'رتّب الكلمات':q.k===0?'اختر المفردة المناسبة':q.k===2?'اختر التهجئة الصحيحة':'اختر الإجابة الصحيحة')+'</h2><div dir="auto" style="font-size:22px">'+q.t+'</div><div id="options">'+(q.parts?'<div id="built" class="answer en"></div><div class="parts en">'+parts.map((x,i)=>btn(x,'pick('+i+')')).join('')+'</div><div class="row">'+btn('تراجع','undo()')+btn('تحقّق','checkBuilt()','primary')+'</div>':shuffle([q.a,q.b]).map(x=>btn(en(x),'answer(this.innerText,this)','choice')).join(''))+'</div><details class="note"><summary>🦅 تلميح عزّام</summary>'+q.hint+'</details><div aria-live="polite" id="result"></div></section>')}
+show('<div class="row">'+btn('العودة للمراجعة','home()')+en(names[q.k])+'<span>الوحدة '+q.u+(q.p?' · ص '+q.p:'')+'</span></div><section><small>السؤال '+(index+1)+' من '+queue.length+'</small><progress value="'+(index+1)+'" max="'+queue.length+'"></progress>'+(q.pass?reading(q):'')+'<h2>'+(q.parts?q.k===2?'رتّب الحروف':'رتّب الكلمات':q.k===0?'اختر المفردة المناسبة':q.k===2?'اختر التهجئة الصحيحة':'اختر الإجابة الصحيحة')+'</h2><div dir="auto" style="font-size:22px">'+q.t+'</div><div id="options">'+(q.parts?'<div id="built" class="answer en"></div><div class="parts en">'+parts.map((x,i)=>btn(x,'pick('+i+')')).join('')+'</div><div class="row">'+btn('تراجع','undo()')+btn('تحقّق','checkBuilt()','primary')+'</div>':shuffle([q.a,q.b]).map(x=>btn(en(x),'answer(this.innerText,this)','choice')).join(''))+'</div><details class="note"><summary>🦅 تلميح عزّام</summary>'+q.hint+'</details><div aria-live="polite" id="result"></div></section>');if(q.pass)bindReading(q)}
 function build(){document.querySelector('#built').innerText=used.map(i=>parts[i]).join(queue[index].k===2?'':' ');document.querySelectorAll('.parts button').forEach((el,i)=>el.disabled=used.includes(i))}
 function pick(i){if(!locked){used.push(i);build()}}
 function undo(){if(!locked){used.pop();build()}}
 function checkBuilt(){if(used.length!==parts.length){document.querySelector('#result').innerText='استخدم جميع البطاقات أولًا.';return}answer(document.querySelector('#built').innerText)}
 function answer(val,el){if(locked)return;locked=true;let q=queue[index],ok=val.trim()===q.a;score+=Number(ok);state[q.id]=ok?1:-1;try{localStorage.setItem(key,JSON.stringify(state))}catch{document.querySelector('#storage').innerText='الحفظ متاح لهذه الجلسة فقط.'}
 document.querySelectorAll('#options button').forEach(b=>{if(!q.parts&&b.innerText===q.a)b.classList.add('good');b.disabled=true});if(el&&!ok)el.classList.add('bad');
-if(q.pass)document.querySelector('#pass').innerHTML=q.pass.map((s,i)=>i===q.line?'<mark>'+s+'</mark>':s).join(' ');
+if(q.pass)document.querySelectorAll('#pass span')[q.line].classList.add('evidence');
 document.querySelector('details').hidden=true;document.querySelector('#result').innerHTML='<div class="note '+(ok?'good':'bad')+'">'+(ok?'أحسنت! ':'الإجابة الصحيحة هي ')+en(q.a)+'<br>'+q.why+'</div>'+btn(index+1===queue.length?'نتيجة الجولة':'التالي ←','advance()','primary');document.querySelector('#result button').scrollIntoView({block:'nearest'})}
 function advance(){if(++index<queue.length)return ask();show('<section><h1>نتيجتك '+score+' من '+queue.length+'</h1><p>'+(score===queue.length?'أحسنت يا بطل!':'راجع أخطاءك ثم حاول من جديد.')+'</p><div class="row">'+btn('جولة أخرى','start('+mode+')','primary')+btn('راجع أخطائي','start(4)')+btn('تقرير تقدّمي','report()')+btn('العودة للمراجعة','home()')+'</div></section>')}
 if(grades[g-4])choose(g);else home()
